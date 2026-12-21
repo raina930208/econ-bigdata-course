@@ -1,0 +1,9 @@
+# 不要提交 token 等敏感信息
+github token.txt
+
+# 不要提交给学生的操作指南草稿
+每次修改完课程都需要在终端里面执行.txt
+
+# 系统文件
+.DS_Store
+Thumbs.db
