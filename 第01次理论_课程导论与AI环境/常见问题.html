@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第01次理论｜常见问题与排错</title><style>*{box-sizing:border-box}body{margin:0;color:#172f45;background:#eef3f6;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.7}a{color:#087388}button{font:inherit;cursor:pointer}.toolbar{position:sticky;top:0;z-index:3;background:#102f49;color:#fff;display:flex;gap:.6rem;align-items:center;padding:.55rem 1rem;flex-wrap:wrap}.toolbar button{border:1px solid #9bcbd2;background:transparent;color:white;border-radius:6px;padding:.2rem .7rem}.toolbar a{color:#bceff1}.deck{max-width:1200px;margin:auto;padding:1rem}.slide{background:white;border-radius:14px;margin:1rem auto;padding:clamp(1.3rem,3.5vw,3rem);min-height:50vh;box-shadow:0 4px 24px #17324d14}.slide h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.25}.slide h2{font-size:clamp(1.5rem,2.8vw,2.3rem);color:#125f70;line-height:1.3}.kicker{color:#ad681a;font-weight:bold;letter-spacing:.08em}.lead{font-size:1.18rem}.box{background:#eef8f7;border-left:5px solid #168575;padding:.8rem 1rem;margin:1rem 0}.warn{background:#fff6e8;border-left-color:#d6942d}.tip{background:#f0edff;border-left-color:#6b4ce6}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142b3d;color:#f4fafb;border-radius:8px;padding:1rem;line-height:1.5;font-size:.94rem}code{font-family:Consolas,monospace}details{background:#f0f6f9;padding:.6rem 1rem;border-radius:8px;margin:.6rem 0}.note{color:#506779}.small{font-size:.9rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.split>div{background:#f4f8fa;padding:1rem;border-radius:8px}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid #cbd5e0;padding:.5rem .8rem;text-align:left}th{background:#e8f0f6}ul,ol{margin:.4rem 0;padding-left:1.3rem}footer{max-width:1100px;margin:auto;padding:2rem;color:#536c7b}.hidden{display:none!important}@media(max-width:700px){.split{grid-template-columns:1fr}.slide{min-height:45vh}}@media print{.toolbar{display:none}.slide{display:block!important;min-height:0;break-after:page;box-shadow:none}}</style></head><body><nav class="toolbar"><a href="本课导航.html">← 本课导航</a> <a href="在线演示课件.html">在线演示课件</a> <a href="上机材料.html">上机材料</a> <a href="常见问题.html">常见问题</a></nav><main class="deck">
+
+<section class="slide"><h1>第01次理论 · 常见问题与排错</h1><p class="lead">按问题类别查找。先定位症状，再按步骤排查。</p><div class="split"><div><h3>问题分类导航</h3><ul><li><a href="#env">🌐 环境安装类</a>（Python/路径/内核）</li><li><a href="#code">💻 代码运行类</a>（报错/数据读不到）</li><li><a href="#logic">🧠 逻辑理解类</a>（概念/AI边界）</li><li><a href="#submit">📤 提交与平台类</a>（雨课堂/格式）</li></ul></div><div><h3>快速诊断</h3><ol><li>打开学生Notebook</li><li>运行第一个cell: <code>import pandas as pd; print('ok')</code></li><li>如果报错 → 看<a href="#env">环境类</a></li><li>如果ok但读不到数据 → 看<a href="#code">代码类</a></li><li>如果都ok但不理解 → 看<a href="#logic">逻辑类</a></li></ol></div></div></section>
+
+<!-- ====== 环境安装类 ====== -->
+<section class="slide" id="env"><div class="kicker">环境安装</div><h2>🌐 环境安装类问题</h2><p class="lead">Python、pandas、Jupyter、Cline的安装和连接。</p></section>
+
+<section class="slide"><div class="kicker">FAQ E01</div><h2>运行import pandas报ModuleNotFoundError</h2><p class="lead">Python找不到pandas库。</p><p><strong>排查步骤：</strong></p><ol><li>确认Python已安装：终端输入<code>python --version</code>。如果没有 → 安装Python 3.9+。</li><li>检查pandas是否安装：终端输入<code>pip list | findstr pandas</code>（Windows）或<code>pip list | grep pandas</code>（Mac）。</li><li>没有的话安装：<code>pip install pandas</code>。</li><li>如果装了还报错：检查VS Code右下角选的Python解释器是否是你装了pandas的那个。</li></ol><div class="box"><strong>原因：</strong>可能选了系统自带Python而非你装包的Python。Ctrl+Shift+P → "Python: Select Interpreter" 选正确的。</div></section>
+
+<section class="slide"><div class="kicker">FAQ E02</div><h2>Notebook找不到Python内核</h2><p class="lead">VS Code的Notebook右上角显示"No Kernel"或选不到Python。</p><p><strong>排查步骤：</strong></p><ol><li>确认安装了Jupyter扩展：VS Code扩展商店搜索"Jupyter"并安装。</li><li>确认安装了ipykernel：终端运行<code>pip install ipykernel</code>。</li><li>重启VS Code。</li><li>如果还不行：Ctrl+Shift+P → "Notebook: Select Notebook Kernel" → 选择你的Python解释器。</li></ol><div class="box tip">如果看不到Python选项：检查Python扩展（ms-python.python）是否已安装并启用。</div></section>
+
+<section class="slide"><div class="kicker">FAQ E03</div><h2>Cline连接不上/不回复</h2><p class="lead">Cline（VS Code里的AI助手）没有反应或报错。</p><p><strong>排查步骤：</strong></p><ol><li>确认Cline扩展已安装并启用。</li><li>确认API Key已正确配置（教师安全分发后，按配置手册设置）。</li><li>检查网络：Cline需要访问模型服务商（如DeepSeek）的API。</li><li>检查模型选择：在Cline设置中选择正确的模型（如deepseek-chat）。</li><li>确认API账户余额充足。</li></ol><div class="box warn"><strong>不要做：</strong>在群里或课件中粘贴API Key截图求助。私聊教师或按学校流程处理。</div></section>
+
+<section class="slide"><div class="kicker">FAQ E04</div><h2>Cline/API不可用，能完成作业吗？</h2><p class="lead">可以。API不可用时不影响数据处理的练习。</p><p><strong>操作：</strong></p><ol><li>所有数据读写、计算、绘图练习都可以独立完成——不需要API。</li><li>AI协作部分：可以不提交AI记录，或手写"假如问AI这个问题，你预期它会怎么回答"。</li><li>向教师报告API故障情况，以便统一处理。</li></ol><div class="box tip">未来第14次课需要大模型的部分，会提供预生成的模型输出供离线使用。</div></section>
+
+<section class="slide"><div class="kicker">FAQ E05</div><h2>macOS用户安装注意事项</h2><p class="lead">Mac系统安装Python时的常见差异。</p><ul><li>推荐用Homebrew安装：<code>brew install python@3.11</code></li><li>或者从python.org下载macOS安装包</li><li>终端用<code>python3</code>而非<code>python</code>（macOS自带的python是旧版本）</li><li>pip用<code>pip3 install pandas</code></li><li>如果权限不够：<code>pip3 install --user pandas</code></li></ul></section>
+
+<!-- ====== 代码运行类 ====== -->
+<section class="slide" id="code"><div class="kicker">代码运行</div><h2>💻 代码运行类问题</h2><p class="lead">读取数据、运行代码时的报错和异常。</p></section>
+
+<section class="slide"><div class="kicker">FAQ C01</div><h2>FileNotFoundError: 找不到CSV文件</h2><p class="lead">最常遇到的错误：Python在当前目录找不到数据文件。</p><pre><code>FileNotFoundError: [Errno 2] No such file or directory: '数据/电商平台销售数据.csv'</code></pre><p><strong>排查三步：</strong></p><ol><li><strong>检查工作目录：</strong><pre><code>import os; print(os.getcwd())</code></pre>输出应该是本课文件夹的路径（末尾是"第01次理论_课程导论与AI环境"）。</li><li><strong>不是的话：</strong>在VS Code中"File → Open Folder"选择本课文件夹，然后重新打开Notebook。</li><li><strong>如果在Jupyter Lab中：</strong>在Notebook开头运行<code>%cd 本课文件夹的完整路径</code>切换工作目录。</li></ol><div class="box"><strong>原理：</strong>相对路径'数据/...'以<strong>当前工作目录</strong>为起点。工作目录不对，路径就对不上。</div></section>
+
+<section class="slide"><div class="kicker">FAQ C02</div><h2>UnicodeDecodeError: 编码错误</h2><p class="lead">CSV文件的编码与Python默认编码不一致。</p><pre><code>UnicodeDecodeError: 'utf-8' codec can't decode byte ...</code></pre><p><strong>解决：</strong>尝试常见的编码方式：</p><pre><code>df = pd.read_csv('数据/电商平台销售数据.csv', encoding='gbk')
+# 或者
+df = pd.read_csv('数据/电商平台销售数据.csv', encoding='utf-8-sig')
+# 或者
+df = pd.read_csv('数据/电商平台销售数据.csv', encoding='gb2312')</code></pre><p>本课教材数据用<code>utf-8</code>编码，一般不会出这个错。如果出错了，先确认文件是否被错误地用Excel打开并另存过（Excel会改编码）。</p></section>
+
+<section class="slide"><div class="kicker">FAQ C03</div><h2>df.shape输出不是(5000, 8)</h2><p class="lead">读取的数据行数或列数不对。</p><p><strong>可能原因：</strong></p><ul><li><strong>文件被修改过：</strong>检查数据文件是否在Excel中打开后被意外编辑。从材料清单中的SHA-256校验值核对文件完整性。</li><li><strong>分隔符错误：</strong>某个版本的CSV用了其他分隔符。试试<code>pd.read_csv(..., sep=';')</code>或者<code>sep='\t'</code>。</li><li><strong>标题行被读成数据行：</strong>有些CSV第一行不是列名。但本课文件第一行是列名，不会出现此问题。</li></ul></section>
+
+<section class="slide"><div class="kicker">FAQ C04</div><h2>print(df[['order_id','amount','region']])输出为None</h2><p class="lead">列名写错了（大小写或拼写）。</p><p><strong>检查：</strong></p><pre><code>print(df.columns.tolist())  # 看实际列名
+# 输出：['order_id', 'order_date', 'user_id', 'amount', ...]
+# 确保你写的列名和这里完全一致（包括大小写和下划线）</code></pre><p>常见写错：orderId（驼峰）vs order_id（下划线）、Amount（大写A）vs amount（全小写）。</p></section>
+
+<section class="slide"><div class="kicker">FAQ C05</div><h2>...head(3).to_string(index=False) 报错</h2><p class="lead">to_string()的写法问题。</p><pre><code># 正确写法：
+print(df[['order_id','amount','region']].head(3).to_string(index=False))
+
+# 也等价于（更简单）：
+print(df[['order_id','amount','region']].head(3))</code></pre><p>to_string(index=False)只是去掉最左边的行号，让输出更干净。不加也没关系。</p></section>
+
+<!-- ====== 逻辑理解类 ====== -->
+<section class="slide" id="logic"><div class="kicker">逻辑理解</div><h2>🧠 逻辑理解类问题</h2><p class="lead">概念理解、AI边界、数据分析思维。</p></section>
+
+<section class="slide"><div class="kicker">FAQ L01</div><h2>"5000行≠5000个订单"是什么意思？</h2><p class="lead">同一个订单编号（order_id）可能在数据中出现多次。</p><p><strong>举例：</strong></p><ul><li>order_id = "ORD-001" 在第3行和第87行各出现一次</li><li>5000条记录中有N条是重复编号的</li><li>实际独立订单数 = 5000 - 重复数 或去重后统计</li></ul><p>这意味着：如果你想分析"每个订单"的特征，必须先按order_id去重。如果只是分析"每条记录"的特征（如研究记录的分布），可以不去重——但你得<strong>明确声明你的分析口径</strong>。</p><div class="box tip">未来课程中几乎每次分析都要面对这个问题——"我的统计单位到底是什么？"每次都要先确认。</div></section>
+
+<section class="slide"><div class="kicker">FAQ L02</div><h2>Cline能否代替我决定观察单位？</h2><p class="lead">不能。AI可提出候选方案，决定和核验必须由你完成。</p><p>AI可以帮你：</p><ul><li>列出可能的观察单位选项（记录vs订单vs用户）</li><li>分析每种选项对结果的影响</li><li>给出建议代码</li></ul><p>但最终选择哪个、为什么选、有什么局限——这些需要你的经济学专业判断和对数据来源的了解。</p></section>
+
+<section class="slide"><div class="kicker">FAQ L03</div><h2>AI写的代码需要检查什么？</h2><p class="lead">四个检查点，按顺序来。</p><table><tr><th>检查点</th><th>具体做什么</th></tr><tr><td>1. 文件改动</td><td>先看diff（文件差异），AI改了哪些文件、改了什么</td></tr><tr><td>2. 数据路径</td><td>数据文件路径对不对？相对路径的起点是哪里？</td></tr><tr><td>3. 筛选和分母</td><td>有没有过滤掉不该过滤的数据？统计分母用的是什么？</td></tr><tr><td>4. 输出核验</td><td>运行后抽查：手算几条记录验证结果。数字能对上吗？</td></tr></table><div class="box warn"><strong>不要做什么：</strong>不要自动批准你不理解的代码修改。先读、再问、再批准。</div></section>
+
+<section class="slide"><div class="kicker">FAQ L04</div><h2>教材数据是否代表真实情况？</h2><p class="lead">它们是教材配套的教学数据，不代表总体真实情况。</p><p><strong>你可以说什么：</strong>"在该样本的5000条记录中，amount的均值为X。"</p><p><strong>你不能说什么：</strong>"该地区居民的消费水平为X。"</p><p><strong>为什么：</strong>我们不知道这些数据来自哪个平台、什么时间、有没有抽样偏差。它们是教学练习用的数据。这个意识贯穿整门课——每次分析都要说清样本范围和局限。</p></section>
+
+<section class="slide"><div class="kicker">FAQ L05</div><h2>为什么"经济问题"要先写出来再写代码？</h2><p class="lead">因为代码是跟着问题走的。问题变了，代码就变了。</p><p><strong>反面例子（不建议）：</strong>打开数据，随便跑了一堆describe/filter/groupby，然后说"我发现A比B大"——这叫探索，不是分析。你不知道你要回答什么问题，也就不知道结果是否有效。</p><p><strong>正面例子（本课要求）：</strong>先写"在这个样本中，不同地区的记录金额分布如何？"——然后你才知道：需要按region分组、用amount计算描述统计、图表上要标明样本量和计量单位。</p></section>
+
+<section class="slide"><div class="kicker">FAQ L06</div><h2>什么是"数据口径"？</h2><p class="lead">口径 = 分子是什么 ÷ 分母是什么。</p><p>同一个"平均金额"可以有不同口径：</p><ul><li>口径A：所有5000条记录的amount之和 ÷ 5000</li><li>口径B：去重后的N个订单的amount之和 ÷ N</li><li>口径C：只算amount>0的记录的amount之和 ÷ amount>0的记录数</li></ul><p>三种口径算出三个不同的"平均数"。没有对错——但你必须<strong>说清楚你用的是哪个口径</strong>。</p></section>
+
+<!-- ====== 提交与平台类 ====== -->
+<section class="slide" id="submit"><div class="kicker">提交平台</div><h2>📤 提交与平台类问题</h2><p class="lead">雨课堂的使用、作业格式、提交流程。</p></section>
+
+<section class="slide"><div class="kicker">FAQ S01</div><h2>雨课堂怎么提交Notebook？</h2><p class="lead">雨课堂支持上传文件。具体步骤以学校实际版本为准。</p><ol><li>登录雨课堂（微信/网页），进入本课程班级。</li><li>找到本次作业入口。</li><li>上传完成的.ipynb文件，或打包成ZIP后上传。</li><li>在文本框中粘贴你的结果说明（100-300字）。</li><li>确认提交。</li></ol><div class="box"><strong>注意：</strong>雨课堂不运行Notebook，也不自动判分。你提交的是代码+输出+说明，教师人工审阅和批注。</div></section>
+
+<section class="slide"><div class="kicker">FAQ S02</div><h2>能不能直接把API密钥写在Notebook里提交？</h2><p class="lead"><strong>绝对不能。</strong></p><p>API密钥相当于你的账户密码。写在Notebook里提交意味着：</p><ul><li>教师能看到（教师不应管理学生个人的密钥）</li><li>如果课件被分享，密钥就泄露了</li><li>密钥可能被恶意使用，产生费用</li></ul><p>正确的做法：密钥存储在本地环境变量或Cline的配置文件中，不在Notebook中出现。提交前全文搜索无密钥字符。</p></section>
+
+<section class="slide"><div class="kicker">FAQ S03</div><h2>Notebook文件太大，雨课堂传不了</h2><p class="lead">Notebook文件通常很小（几十KB），不会超限。如果很大：</p><ol><li><strong>检查输出：</strong>是不是有超大的打印输出？Clear All Outputs后再Run All，输出应该还是小。</li><li><strong>检查图片：</strong>如果嵌入了很多大图，考虑用压缩图或把图单独保存为PNG。</li><li><strong>压缩提交：</strong>Notebook + 图片打包成ZIP，通常也在几MB内。</li></ol><div class="box tip">清除输出后再保存：Kernel → Restart & Clear Output，然后仅保存Notebook（不要运行）。教师会自己运行看结果。</div></section>
+
+<section class="slide"><div class="kicker">FAQ S04</div><h2>错过了提交截止日期怎么办？</h2><p class="lead">按学校规定和教师安排处理。</p><p>一般情况：</p><ul><li>雨课堂可设置允许迟交或不允</li><li>有正当理由提前联系教师</li><li>不建议拖到最后几分钟提交——网络和设备都可能出问题</li></ul></section>
+
+<section class="slide"><h2>其他问题？</h2><p class="lead">以上没覆盖到的问题：</p><ol><li><strong>先自查：</strong>重启内核，重新从第一个cell运行。很多玄学问题重启就解决了。</li><li><strong>搜报错信息：</strong>把报错的那一行英文复制到搜索引擎（或问Cline）</li><li><strong>问同学：</strong>你遇到的问题大概率别人也遇到了</li><li><strong>问教师/助教：</strong>带上报错的完整信息和你的Python版本、操作系统，以便快速定位</li></ol><p><a href="在线演示课件.html">返回课件</a> · <a href="上机材料.html">返回上机材料</a> · <a href="本课导航.html">返回本课导航</a></p></section>
+
+</main><footer>经济大数据分析本科课程｜参考郭峰教材配套数据；教学示例仅对所附文件有效。</footer></body></html>

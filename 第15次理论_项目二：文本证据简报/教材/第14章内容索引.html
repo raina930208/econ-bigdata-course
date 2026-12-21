@@ -1,0 +1,384 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第14章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第14章内容索引</h1></header><main><section><p>来源：第14章_大语言模型数据处理.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第14章_大语言模型数据处理.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第14章-大语言模型数据处理"><h2>第14章 大语言模型数据处理</h2><h3>教材说明</h3><pre><code>本章目录：    
+14.1 大语言模型的简介与应用场景    
+14.2 大语言模型的输入与输出    
+14.3 大语言模型数据处理典型任务    
+14.4 大语言模型的API调用    
+14.5 实战案例：大语言模型识别文本情绪</code></pre></section><section id="14.1-大语言模型的简介与应用场景"><h2>14.1 大语言模型的简介与应用场景</h2></section><section id="14.1.1-大语言模型简介"><h2>14.1.1 大语言模型简介</h2><h3>教材代码单元</h3><pre><code># 大语言模型（Large Language Model, LLM）是当代人工智能领域中最具变革性的技术突破之一。</code></pre><h3>教材代码单元</h3><pre><code># 当今最主流且功能最强大的大语言模型几乎全部采用了2017年推出的Transformer架构</code></pre></section><section id="14.1.2-大语言模型应用场景"><h2>14.1.2 大语言模型应用场景</h2><h3>教材代码单元</h3><pre><code># 第一，文本分类与情感分析。
+# 第二，信息提取与结构化。
+# 第三，文本摘要与浓缩。
+# 第四，内容生成与创作。
+# 第五，数据格式转换与翻译。</code></pre></section><section id="14.1.3-大语言模型的局限性"><h2>14.1.3 大语言模型的局限性</h2><h3>教材代码单元</h3><pre><code># 第一，事实准确性与“幻觉”问题。
+# 第二，成本与资源消耗的现实制约。
+# 第三，数据偏见与公平性困境。
+# 第四，领域知识的时效性与专业深度局限。
+# 第五，可解释性与可控性的欠缺。
+# 第六，安全与滥用风险。</code></pre></section><section id="14.2-大语言模型的输入与输出"><h2>14.2 大语言模型的输入与输出</h2></section><section id="14.2.1-大语言模型的输入-提示词工程"><h2>14.2.1 大语言模型的输入：提示词工程</h2><h3>教材代码单元</h3><pre><code># SRGCD原则
+# 维度1：Scene，情境锚定与语境重构。
+# 维度2：Role，主体身份设定与认知模拟。
+# 维度3：Goal，任务指向与核心诉求。
+# 维度4：Constraint，边界划定与质量控制。
+# 维度5：Debug，迭代诊断与反馈。</code></pre><h3>教材说明</h3><pre><code>【例14-1】“鸡兔同笼”辅助编程的不同提示词设计。</code></pre><h3>教材代码单元</h3><pre><code># 提示词1：
+# 编写一个Python代码，求解鸡兔同笼问题。</code></pre><h3>教材代码单元</h3><pre><code># 提示词1返回的代码
+def solve_chicken_rabbit(total_heads, total_legs):
+    &quot;&quot;&quot;
+    解决鸡兔同笼问题
+    参数:
+        total_heads: 总头数
+        total_legs: 总腿数
+    返回:
+        (鸡的数量, 兔的数量) 或 错误信息
+    &quot;&quot;&quot;
+    
+    # 检查输入是否合法
+    if total_heads &lt;= 0 or total_legs &lt;= 0:
+        return &quot;头数和腿数必须是正整数&quot;
+    
+    if total_legs % 2 != 0:
+        return &quot;腿数必须是偶数&quot;
+    
+    if total_legs &lt; 2 * total_heads or total_legs &gt; 4 * total_heads:
+        return &quot;无解：腿数必须在2倍到4倍头数之间&quot;
+    
+    # 计算方法一：假设全是鸡，然后调整
+    # 鸡有2条腿，兔有4条腿
+    # 公式：兔的数量 = (总腿数 - 2 * 总头数) / 2
+    #      鸡的数量 = 总头数 - 兔的数量
+    
+    rabbits = (total_legs - 2 * total_heads) // 2
+    chickens = total_heads - rabbits
+    
+    # 验证结果
+    if rabbits &lt; 0 or chickens &lt; 0:
+        return &quot;无解&quot;
+    
+    if chickens * 2 + rabbits * 4 != total_legs:
+        return &quot;计算错误&quot;
+    
+    return chickens, rabbits
+
+# 使用方法
+if __name__ == &quot;__main__&quot;:
+    # 示例1：经典问题（35头，94腿）
+    heads = 35
+    legs = 94
+    
+    result = solve_chicken_rabbit(heads, legs)
+    
+    if isinstance(result, tuple):
+        chickens, rabbits = result
+        print(f&quot;总头数: {heads}, 总腿数: {legs}&quot;)
+        print(f&quot;鸡的数量: {chickens}&quot;)
+        print(f&quot;兔的数量: {rabbits}&quot;)
+    else:
+        print(result)</code></pre><h3>教材代码单元</h3><pre><code># 提示词2 
+# 编写一个Python代码，使用for循环，求解鸡兔同笼问题，其中共有头50，脚110，求鸡兔各有多少只，代码要尽可能简洁，关键代码都要有注释，方便初学者学习。</code></pre><h3>教材代码单元</h3><pre><code># 指令2返回的代码
+
+# 鸡兔同笼问题求解
+head = 50  # 总头数
+feet = 110  # 总脚数
+
+# 遍历所有可能的鸡的数量（从0到总头数）
+for chicken in range(head + 1):
+    rabbit = head - chicken  # 根据总头数计算兔子数量
+    # 检查当前组合是否满足总脚数条件
+    if chicken * 2 + rabbit * 4 == feet:
+        print(f&#x27;鸡有{chicken}只，兔有{rabbit}只&#x27;)
+        break  # 找到答案后退出循环
+else:
+    # 如果循环正常结束（未找到答案）
+    print(&#x27;无解&#x27;)</code></pre><h3>教材代码单元</h3><pre><code># 提示词3：
+# 你是一个专业的程序开发者，编写一个Python代码，求解鸡兔同笼问题，每次使用者告知头、脚各有多少，就能求解鸡兔各有多少只。
+# 其中使用者在使用这个代码时，各种可能出现的各种错误都要考虑到，比如说如果读者输入的头、脚不是一个数字，需要提醒读者重新输入。</code></pre><h3>教材代码单元</h3><pre><code># 指令3返回的代码
+def solve_chicken_rabbit():
+    &quot;&quot;&quot;
+    求解鸡兔同笼问题的函数
+    鸡有2只脚，兔有4只脚
+    &quot;&quot;&quot;
+    print(&quot;=== 鸡兔同笼问题求解器 ===&quot;)
+    print(&quot;已知总头数和总脚数，求鸡和兔各有多少只&quot;)
+    print(&quot;鸡有2只脚，兔有4只脚\n&quot;)
+    
+    while True:
+        # 获取用户输入
+        try:
+            heads_input = input(&quot;请输入总头数（或输入 &#x27;q&#x27; 退出）: &quot;).strip()
+            if heads_input.lower() == &#x27;q&#x27;:
+                print(&quot;程序已退出。&quot;)
+                return
+            
+            feet_input = input(&quot;请输入总脚数（或输入 &#x27;q&#x27; 退出）: &quot;).strip()
+            if feet_input.lower() == &#x27;q&#x27;:
+                print(&quot;程序已退出。&quot;)
+                return
+            
+            # 尝试转换为整数
+            heads = int(heads_input)
+            feet = int(feet_input)
+            
+        except ValueError:
+            print(&quot;错误：请输入有效的整数！\n&quot;)
+            continue
+        
+        # 验证输入值的合理性
+        if heads &lt;= 0 or feet &lt;= 0:
+            print(&quot;错误：头数和脚数必须是正整数！\n&quot;)
+            continue
+        
+        if feet % 2 != 0:
+            print(&quot;错误：脚数必须是偶数（因为鸡和兔的脚数都是偶数）！\n&quot;)
+            continue
+        
+        if feet &lt; 2 * heads:
+            print(f&quot;错误：脚数太少！至少需要 {2 * heads} 只脚（全是鸡）。\n&quot;)
+            continue
+        
+        if feet &gt; 4 * heads:
+            print(f&quot;错误：脚数太多！最多只有 {4 * heads} 只脚（全是兔）。\n&quot;)
+            continue
+        
+        # 计算鸡和兔的数量
+        # 方程组：
+        # x + y = heads
+        # 2x + 4y = feet
+        # 其中 x 是鸡的数量，y 是兔的数量
+        
+        # 解法：从第一个方程得 x = heads - y
+        # 代入第二个方程：2(heads - y) + 4y = feet
+        # 2heads - 2y + 4y = feet
+        # 2heads + 2y = feet
+        # y = (feet - 2*heads) / 2
+        # x = heads - y
+        
+        rabbits = (feet - 2 * heads) // 2
+        chickens = heads - rabbits
+        
+        # 验证计算结果
+        if rabbits &lt; 0 or chickens &lt; 0:
+            print(&quot;错误：无解！请检查输入数据是否合理。\n&quot;)
+            continue
+        
+        # 验证脚数是否正确
+        if chickens * 2 + rabbits * 4 != feet:
+            print(&quot;错误：无整数解！请检查输入数据。\n&quot;)
+            continue
+        
+        # 输出结果
+        print(&quot;\n&quot; + &quot;=&quot;*40)
+        print(&quot;求解结果：&quot;)
+        print(f&quot;总头数：{heads}&quot;)
+        print(f&quot;总脚数：{feet}&quot;)
+        print(f&quot;鸡的数量：{chickens} 只&quot;)
+        print(f&quot;兔的数量：{rabbits} 只&quot;)
+        print(&quot;=&quot;*40 + &quot;\n&quot;)
+        
+        # 询问是否继续
+        while True:
+            continue_choice = input(&quot;是否继续求解其他问题？(y/n): &quot;)
+            if continue_choice in [&#x27;y&#x27;, &#x27;yes&#x27;, &#x27;是&#x27;]:
+                print()  # 空行
+                break
+            elif continue_choice in [&#x27;n&#x27;, &#x27;no&#x27;, &#x27;否&#x27;]:
+                print(&quot;感谢使用鸡兔同笼问题求解器！&quot;)
+                return
+            else:
+                print(&quot;请输入 y/n 或 是/否&quot;)
+
+def main():
+    &quot;&quot;&quot;主函数&quot;&quot;&quot;
+    try:
+        solve_chicken_rabbit()
+    except KeyboardInterrupt:
+        print(&quot;\n\n程序被用户中断。&quot;)
+    except Exception as e:
+        print(f&quot;程序发生未知错误: {e}&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></section><section id="14.2.2-大语言模型的输出-结构化输出"><h2>14.2.2 大语言模型的输出：结构化输出</h2><h3>教材说明</h3><pre><code>【例14-2】大模型数据处理的结构化输出示例。</code></pre><h3>教材代码单元</h3><pre><code># 原始评论：
+# 昨晚和家人在“悦来轩”聚餐，点了他们的招牌烤鸭（238元）和清蒸鲈鱼，味道非常惊艳。服务生小李很周到。我们大概是2023年10月15日去的，以后肯定会常来。</code></pre><h3>教材代码单元</h3><pre><code># 请从以下用户评论中提取信息，并以一个严格的JSON对象返回，该对象必须包含且仅包含以下字段：restaurant_name(字符串，餐厅名)，mentioned_dishes(数组，每个元素是一个对象，包含dish_name（菜名）和price（价格）字段，价格若未提及则记为null)， visit_date (字符串，用餐日期，格式为YYYY-MM-DD)，service_staff(字符串，服务员，若无提及则返回空字符串)。请确保只输出JSON，无需任何解释。
+# 原始文本：{此处插入上述原始文本}</code></pre><h3>教材代码单元</h3><pre><code># 通义千问输出
+{
+  &quot;restaurant_name&quot;: &quot;悦来轩&quot;,
+  &quot;mentioned_dishes&quot;: [
+    {&quot;dish_name&quot;: &quot;招牌烤鸭&quot;, &quot;price&quot;: 238},
+    {&quot;dish_name&quot;: &quot;清蒸鲈鱼&quot;, &quot;price&quot;: null}
+  ],
+  &quot;visit_date&quot;: &quot;2023-10-15&quot;,
+  &quot;service_staff&quot;: &quot;小李&quot;
+}</code></pre></section><section id="14.3-大语言模型数据处理典型任务"><h2>14.3 大语言模型数据处理典型任务</h2></section><section id="14.3.1-文本分类"><h2>14.3.1 文本分类</h2><h3>教材说明</h3><pre><code>【例14-3】利用大语言模型进行文本分类。</code></pre><h3>教材代码单元</h3><pre><code># 股吧评论文本：
+# 原本以为跟着这波人工智能的热度能吃个大肉，结果今天开盘直接反手一个“闷杀”，这主力操作真是“绝了”，我这刚进去的几万块钱，怕不是又要给市场“捐款”了。虽然大环境看起来还在回调，但这票的走势简直是温水煮青蛙，散户们还是长点心吧，别最后落得个两手空空。</code></pre><h3>教材代码单元</h3><pre><code># 请对下述股吧评论进行多维度分类分析。任务要求包括：1. 情感分类：判断发帖者的情绪状态，划分为“消极”、“积极”或“中性”；2. 意图分类：识别该帖属于“行情吐槽”、“经验分享”、“逻辑分析”还是“个股咨询”；3. 讽刺识别：判定文本是否包含反讽表达，并输出布尔值True或False；4. 核心关注点：提取评论者最关心的对象，如“主力动向”、“行业板块”或“资金安全”。输出示例：情感分类：中性；意图分类：行情吐槽；讽刺识别：True；核心关注点：主力动向。
+# 原始文本：{此处插入上述原始文本}</code></pre><h3>教材代码单元</h3><pre><code># 通义千问输出
+# 情感分类：消极；意图分类：行情吐槽；讽刺识别：True；核心关注点：主力动向。</code></pre></section><section id="14.3.2-数据格式转换"><h2>14.3.2 数据格式转换</h2><h3>教材说明</h3><pre><code>【例14-4】不同日期格式的大语言模型提取。</code></pre><h3>教材代码单元</h3><pre><code># 原始文本：
+# 近日，国产AI芯片龙头——寒武纪（688256.SH）发布2024年年报及2025年一季报，交出创历史新高的业绩答卷。根据财报，2024年，寒武纪实现营收11.74亿元，同比增长65.56%；净亏损4.52亿元，较上年大幅减亏。尤其值得关注的是，2024年第四季度公司归母净利润为2.72亿元，上市以来首次实现单季度盈利。2025年一季度，寒武纪延续强劲势头，营收同比暴增4230.22%至11.11亿元，归母净利润达3.55亿元，实现连续两个季度盈利。公司表示，2024年产品持续在互联网、运营商、金融等重点行业落地，云端产品线收入占比高达99.30%，较上年同期大幅增长1187.78%，助力人工智能应用加速落地。</code></pre><h3>教材代码单元</h3><pre><code># 提示词：
+# 请从以下财经报道中，提取关键财务数据，并以一个结构化的JSON格式返回。要求：1. 将所有时间段统一转换为明确的起止日期，格式为YYYY-MM-DD，季度按自然季度推算；2. 将所有金额统一转换为以“亿元”为单位的浮点数；3. 将所有增长率或变化率统一转换为“percentage_change”字段，其值为浮点数（如65.56代表65.56%）；4. 利润类数据，正数代表净利润，负数代表净亏损；5. 收入占比以“ratio”字段表示，值为0到1之间的浮点数。
+# 原始文本：{此处插入上述原始文本}</code></pre><h3>教材代码单元</h3><pre><code># 通义千问输出：
+{
+  &quot;company&quot;: &quot;寒武纪&quot;,
+  &quot;stock_code&quot;: &quot;688256.SH&quot;,
+  &quot;reports&quot;: [
+    {
+      &quot;period&quot;: &quot;2024-01-01 至 2024-12-31&quot;,
+      &quot;revenue_bn&quot;: 11.74,
+      &quot;revenue_yoy_percentage_change&quot;: 65.56,
+      &quot;net_profit_bn&quot;: -4.52,
+      &quot;comment&quot;: &quot;净亏损，较上年大幅减亏&quot;
+    },
+    {
+      &quot;period&quot;: &quot;2024-10-01 至 2024-12-31&quot;,
+      &quot;net_profit_attributable_to_parent_company_bn&quot;: 2.72,
+      &quot;comment&quot;: &quot;首次单季度盈利&quot;
+    },
+    {
+      &quot;period&quot;: &quot;2025-01-01 至 2025-03-31&quot;,
+      &quot;revenue_bn&quot;: 11.11,
+      &quot;revenue_yoy_percentage_change&quot;: 4230.22,
+      &quot;net_profit_attributable_to_parent_company_bn&quot;: 3.55,
+      &quot;comment&quot;: &quot;连续两个季度盈利&quot;
+    }
+  ],
+  &quot;segment_info&quot;: {
+    &quot;year&quot;: 2024,
+    &quot;cloud_product_line_revenue_ratio&quot;: 0.993,
+    &quot;cloud_product_line_revenue_yoy_percentage_change&quot;: 1187.78
+  }
+}</code></pre></section><section id="14.3.3-摘要生成"><h2>14.3.3 摘要生成</h2><h3>教材说明</h3><pre><code>【例14-5】利用大语言模型提取文本摘要。</code></pre><h3>教材代码单元</h3><pre><code># 原始文本：
+# 当前，全球主要经济体面临通胀高企的压力。以A国为例，其消费者价格指数（CPI）已连续三个季度维持在5%以上的高位。为抑制通胀预期并稳定本币币值，A国中央银行于本月初宣布，将基准利率上调50个基点至4.5%。这一政策行动立即在金融市场引发反应：国债收益率曲线陡峭化，同时股市特别是对利率敏感的科技板块出现显著回调。然而，其影响远不止于金融市场。从实体经济的产业链视角分析，加息将通过多重渠道产生涟漪效应。首先，融资成本上升直接冲击负债率较高的中下游制造业企业，尤其是依赖短期流动性进行原材料采购和库存管理的企业，其利润空间可能被压缩。其次，终端消费信贷（如房贷、车贷）成本增加，可能抑制耐用消费品的需求，从而反向传导至上游的生产与投资决策。例如，汽车制造商可能因预期销量下滑而削减钢板、电子元器件的订单。再者，本币可能因利差扩大而短期走强，这虽有利于降低进口原材料成本，但会削弱出口导向型产业链环节的国际竞争力。一个值得关注的矛盾现象是，上游资源型产业（如能源、矿业）由于往往拥有更强的定价权和对利率相对不敏感的现金流，可能在此环境中表现出更强的韧性，甚至从价格传导机制中获益，从而加剧产业链内部不同环节间的利润分化。综上所述，此次加息不仅是一次金融调控，更是一场对产业链韧性、成本传导能力和利润分配格局的压力测试。</code></pre><h3>教材代码单元</h3><pre><code># 提示词：
+# 请为以下经济学分析文本撰写一份摘要，要求：1. 精炼，长度不超过原文的三分之一；2. 核心聚焦于‘加息对产业链的传导机制与影响’；3. 以清晰的因果逻辑呈现主要论点；4. 避免引用具体数据（如利率具体数值）。
+# 原始文本：{此处插入上述原始文本}</code></pre><h3>教材代码单元</h3><pre><code># 通义千问输出：
+# 为应对高通胀，A国央行加息举措引发了从金融市场至实体产业链的多层次传导。其核心机制在于：融资成本普遍上升，挤压了中下游制造业企业的利润，并抑制了由信贷驱动的终端消费需求，导致需求向生产端反向传导。同时，汇率潜在变动对进口成本与出口竞争力产生双重影响。此过程凸显了产业链内部的结构性分化：上游资源型产业凭借定价权可能更具韧性，而中下游制造与消费关联环节则面临更大压力，从而加剧了产业间的利润再分配。因此，货币政策成为检验产业链整体韧性与结构特征的重要压力测试。</code></pre></section><section id="14.4-大语言模型的API调用"><h2>14.4 大语言模型的API调用</h2></section><section id="14.4.1-通义千问介绍"><h2>14.4.1 通义千问介绍</h2><h3>教材代码单元</h3><pre><code># 通义千问是由阿里巴巴集团旗下阿里云研发的大规模语言模型，是国内具有代表性的全能型AI模型体系之一。</code></pre><h3>教材代码单元</h3><pre><code># 通义千问并非单一尺度的模型，而是形成了一个覆盖不同应用场景的模型矩阵。</code></pre></section><section id="14.4.2-通义千问的API调用步骤"><h2>14.4.2 通义千问的API调用步骤</h2><h3>教材代码单元</h3><pre><code># 第一步：获取API Key。
+# https://bailian.console.aliyun.com/
+# https://bailian.console.aliyun.com/cn-beijing/?tab=model#/api-key</code></pre><h3>教材代码单元</h3><pre><code># 第二步，安装依赖库。
+# pip install openai</code></pre><h3>教材代码单元</h3><pre><code># 第三步，编写Python代码调用Qwen API。</code></pre><h3>教材说明</h3><pre><code>【例14-6】通过Python调用通义千问。</code></pre><h3>教材代码单元</h3><pre><code>import os
+from openai import OpenAI
+import json
+
+# 待处理的一段原始文本
+text=&quot;央行宣布降准0.5个百分点，预计流动性释放将利好整个银行业板块。&quot;
+
+# 预先写好指令词
+prompt=&#x27;&#x27;&#x27;你是一位资深的金融信息分类专家。你的任务是将资本市场社交媒体评论分类为以下三类之一：
+1. **宏观经济(Macro)**: 涉及GDP、CPI、利率、汇率、国家政策、财政货币政策等整体经济环境的信息。
+2. **行业信息(Industry)**: 涉及特定行业（如新能源、房地产、医药）的供需、政策、技术变革、原材料价格等，不特指某一家公司。
+3. **企业特质(Firm_specific)**: 涉及具体某家上市公司的财报、高管变动、产品发布、诉讼、并购重组等。
+
+**要求**：
+- 如果文本混合了多种信息，请选择最核心的主题。
+- 输出必须为标准的JSON格式，包含&quot;category&quot;(类别)和&quot;reason&quot;(简短理由)。
+- 不要输出任何Markdown标记或多余文字。&#x27;&#x27;&#x27;
+
+try:
+    # 初始化客户端
+    client = OpenAI(
+        api_key = &quot;密钥&quot;, #这里替换成自己的密钥（以sk开头）
+        base_url=&quot;https://dashscope.aliyuncs.com/compatible-mode/v1&quot;,
+    )
+    
+    # 发送请求
+    completion = client.chat.completions.create(
+        model=&quot;qwen-plus&quot;,  
+        # 以下是与大语言模型沟通的核心内容
+        messages = [
+            {&#x27;role&#x27;: &#x27;system&#x27;, &#x27;content&#x27;: prompt},
+            {&#x27;role&#x27;: &#x27;user&#x27;,&#x27;content&#x27;: f&#x27;请分析以下评论的信息类型：\n&quot;{text}&quot;&#x27;}
+        ]
+    )
+    
+    # 解析结果
+    response_content = completion.choices[0].message.content
+    # 有时模型会返回 ```json ... ``` 包裹的内容，需要清洗
+    clean_content = response_content.replace(&quot;```json&quot;, &quot;&quot;).replace(&quot;```&quot;, &quot;&quot;)
+    result = json.loads(clean_content)
+    print(f&quot;信息类型：{result.get(&#x27;category&#x27;)}&quot;)
+    print(f&quot;分类理由：{result.get(&#x27;reason&#x27;)}&quot;)
+except Exception as e:
+    print(f&quot;错误信息：{e}&quot;)
+    print(&quot;请参考文档：https://help.aliyun.com/model-studio/developer-reference/error-code&quot;)</code></pre></section><section id="14.5-实战案例-大语言模型识别文本情绪"><h2>14.5 实战案例：大语言模型识别文本情绪</h2></section><section id="14.5.1-待处理数据读取"><h2>14.5.1 待处理数据读取</h2><h3>教材代码单元</h3><pre><code># 导入必要模块
+import pandas as pd
+from openai import OpenAI
+import os
+import json
+import time
+
+# 读取原始待处理文件
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第14章/&quot;)
+input_file = &quot;guba_sample10000.csv&quot;  # 待处理的原始文件
+output_file = &#x27;post_with_sentiment.csv&#x27;   # 存储处理结果的文件
+
+# 随机抽样1万样本，作为教学演示
+guba= pd.read_csv(input_file,header=0,sep=&#x27;,&#x27;,encoding=&#x27;utf-8&#x27;)
+print(&quot;原始样本数量：&quot;,len(guba))</code></pre><h3>教材代码单元</h3><pre><code># 数据概览
+guba.head()</code></pre><h3>教材代码单元</h3><pre><code># 设置测试样本数量
+guba=guba.head(20)   # 只用前20个样本来测试</code></pre></section><section id="14.5.2-API调用程序"><h2>14.5.2 API调用程序</h2><h3>教材代码单元</h3><pre><code># 设置API密钥（需要替换成读者自己阿里云API密钥）
+API_KEY = &quot;密钥&quot;
+
+# 构建提示词:告诉AI到底要干什么，指令需要清晰详细
+
+prompt = &quot;&quot;&quot;你是一个沉浸中国股市多年的散户投资者，请对以下投资者对公司评价的文本进行情绪分类，
+    以反映投资者对该公司的看法,请严格按照以下要求分类：
+    1. 积极情绪（投资者认为股价会上涨，或有看好、推荐买入等倾向），标注为1
+    2. 消极情绪（投资者认为股价会下跌、或有看空、建议卖出等倾向），标注为-1  
+    3. 中性情绪（投资者无明显情感倾向、仅是客观陈述、噪音性信息等），标注为0
+    请以JSON格式返回结果，包含两个字段：
+    - &quot;sentiment&quot;: 情绪标签（1,0,或-1）
+    - &quot;reason&quot;:判断理由（简要说明分类原因）
+    只返回JSON格式结果，不要有其他内容。&quot;&quot;&quot;</code></pre><h3>教材代码单元</h3><pre><code># 定义情绪识别函数
+def analyze_sentiment(text):
+    &quot;&quot;&quot;      
+    参数:
+        text:要分析的文本
+    返回:
+        tuple:(情感标签, 判断理由)
+    &quot;&quot;&quot;
+ 
+    # 初始化客户端
+    client = OpenAI(
+        api_key = API_KEY,
+        base_url=&quot;https://dashscope.aliyuncs.com/compatible-mode/v1&quot;,
+    )
+    
+    # 调用大模型
+    try:
+        completion = client.chat.completions.create(
+            model=&quot;qwen-plus&quot;,
+            messages=[
+                {&#x27;role&#x27;: &#x27;system&#x27;, &#x27;content&#x27;: prompt},
+                {&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: f&#x27;请分析以下评论：\n&quot;{text}&quot;&#x27;}
+            ],
+            temperature=0.1
+        )
+
+        # 解析结果
+        response_content = completion.choices[0].message.content.strip()
+        result = json.loads(response_content)
+        
+        # 返回情感标签和理由
+        return result[&quot;sentiment&quot;], result[&quot;reason&quot;]
+    
+    except Exception as e:
+        # 发生异常，
+        return -99, &quot;处理异常&quot;</code></pre></section><section id="14.5.3-批量处理文本"><h2>14.5.3 批量处理文本</h2><h3>教材代码单元</h3><pre><code># 创建两个空列表存储结果
+all_sentiments = []
+all_reasons = []
+
+# 逐条处理，便于控制请求频率
+for i in range(len(guba)):
+    # 获取当前文本
+    text = guba.iloc[i][&#x27;content&#x27;]    
+
+    print(f&quot;正在分析第{i+1}条文本...&quot;)
+    
+    # 调用分析函数
+    sentiment, reason = analyze_sentiment(text)
+    
+    # 整合结果
+    all_sentiments.append(sentiment)
+    all_reasons.append(reason)
+
+    # 每次调用后暂停1秒，避免请求频率过高
+    time.sleep(1)</code></pre><h3>教材代码单元</h3><pre><code># 把结果添加到数据中
+guba[&#x27;sentiment_label&#x27;] = all_sentiments
+guba[&#x27;judgment_reason&#x27;] = all_reasons
+
+# 保存到新文件（仅保存部分列）
+post_with_sentiment = guba[[&#x27;content&#x27;,&#x27;sentiment_label&#x27;,&#x27;judgment_reason&#x27;]]
+post_with_sentiment.to_csv(&#x27;post_with_sentiment.csv&#x27;, index=False, encoding=&#x27;utf-8-sig&#x27;)
+post_with_sentiment.head()</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

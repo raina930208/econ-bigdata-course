@@ -1,0 +1,966 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第11章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第11章内容索引</h1></header><main><section><p>来源：第11章_数据可视化.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第11章_数据可视化.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第11章-数据可视化"><h2>第11章 数据可视化</h2><h3>教材说明</h3><pre><code>本章目录：   
+11.1 Matplotlib模块     
+11.2 Seaborn模块    
+11.3 Pyecharts模块    
+11.4 实战案例：电商平台用户消费行为可视化</code></pre></section><section id="11.1-Matplotlib模块"><h2>11.1 Matplotlib模块</h2></section><section id="11.1.1-Matplotlib概述"><h2>11.1.1 Matplotlib概述</h2><h3>教材说明</h3><pre><code>【例11-1】Matplotlib架构核心逻辑演示。</code></pre><h3>教材代码单元</h3><pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+# 在Jupyter Notebook中，有时需要添加这一行来让图形直接显示
+%matplotlib inline 
+
+# 设置中文显示和负号问题
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;SimHei&#x27;]   # 指定默认字体（黑体）
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False     # 解决负号显示问题
+
+# 创建顶层画布（Figure）和核心绘图区域（Axes）
+fig, ax = plt.subplots(figsize=(10, 6), dpi=100)  
+
+# 准备数据：模拟100万条用户消费数据
+consume_data = np.random.normal(5000, 1000, 1000000)  
+
+# 绘制可视化元素（Artist）：在Axes上绘制直方图
+# 直方图的柱子、线条等均属于Artist对象
+ax.hist(consume_data, bins=50, color=&quot;#4682B4&quot;, alpha=0.7)  
+
+# 配置坐标轴（Axis）：设置X/Y轴标签、标题，属于Axis对象的定制
+ax.set_xlabel(&quot;消费金额（元）&quot;, fontsize=12)
+ax.set_ylabel(&quot;用户数量（人）&quot;, fontsize=12)
+ax.set_title(&quot;百万级用户消费金额分布&quot;, fontsize=14)
+
+# 显示图表：全局展示Figure对象承载的所有内容
+plt.show()</code></pre></section><section id="11.1.2-Matplotlib的两种绘图模式"><h2>11.1.2 Matplotlib的两种绘图模式</h2><h3>教材说明</h3><pre><code>【例11-2】Pyplot快速绘图模式示例。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+
+# 模拟数据：2024年1-6月181天的日活数据
+dates = pd.date_range(start=&quot;2024-01-01&quot;, end=&quot;2024-06-30&quot;, freq=&quot;D&quot;)
+dau = np.random.randint(500000, 1000000, size=len(dates)) + np.random.randint(-50000, 50000, size=len(dates))
+
+# Pyplot快速绘图
+# plt.figure(figsize=(14, 6))	                  # 可选，用来定义画布大小
+plt.plot(dates, dau)			                  # 绘制折线图
+plt.title(&quot;2024年1-6月APP日活趋势&quot;)		          # 标题
+plt.xlabel(&quot;日期&quot;), plt.ylabel(&quot;日活用户数（人）&quot;)  # X和Y轴标签
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-3】大数据场景案例（多区域用户综合分析）。</code></pre><h3>教材代码单元</h3><pre><code># 模拟数据：4区域用户总数、增长率、留存率
+regions = [&quot;华东&quot;, &quot;华北&quot;, &quot;华南&quot;, &quot;西南&quot;]
+total_users = np.random.randint(300000, 800000, size=4)
+monthly_growth = np.random.uniform(5, 20, size=4)
+retention_rate = np.random.uniform(60, 90, size=4)
+
+# 显式创建画布与多子图
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 6))		# 子图一行三列分布
+fig.suptitle(&quot;APP各区域用户数据综合分析（2024）&quot;, fontsize=18, y=1.02)
+
+# 子图1：柱状图（用户总数）
+ax1.bar(regions, total_users, 
+        color=[&quot;#1f77b4&quot;, &quot;#ff7f0e&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;], 
+        alpha=0.8)
+ax1.set_title(&quot;各区域用户总数&quot;), ax1.set_ylabel(&quot;用户数（人）&quot;)
+ax1.yaxis.set_major_formatter(lambda x, pos: f&quot;{x/10000:.1f}万&quot;)  # 定制刻度单位
+
+# 子图2：折线图（增长率）
+ax2.plot(regions, monthly_growth, marker=&quot;s&quot;, linewidth=3, color=&quot;#FF6347&quot;)
+ax2.set_title(&quot;各区域月均增长率&quot;)
+ax2.set_ylabel(&quot;增长率（%）&quot;)
+ax2.grid(alpha=0.3)
+
+# 子图3：饼图（留存率占比）
+ax3.pie(retention_rate, labels=regions, autopct=&quot;%1.1f%%&quot;, 
+        colors=[&quot;#1f77b4&quot;, &quot;#ff7f0e&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;])
+ax3.set_title(&quot;各区域用户留存率&quot;)
+
+plt.tight_layout()
+plt.show()</code></pre></section><section id="11.1.3-快速绘图模式典型案例"><h2>11.1.3 快速绘图模式典型案例</h2><h3>教材说明</h3><pre><code>【例11-4】快速绘图模式绘制直方图。</code></pre><h3>教材代码单元</h3><pre><code># 生成100万条消费数据
+data = np.random.lognormal(8, 1.5, 1000000) 
+plt.hist(data, bins=80, range=(0, 20000))
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-5】快速绘图模式绘制箱型图。</code></pre><h3>教材代码单元</h3><pre><code>x = np.random.randint(100, size=20)
+plt.boxplot(x)  
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-6】快速绘图模式绘制折线图。</code></pre><h3>教材代码单元</h3><pre><code># 准备数据：我们的App A
+days = np.arange(1, 8) 
+dau_A = np.array([1200, 1500, 1400, 1800, 2100, 2000, 2500])
+# 模拟竞品B的数据，前期比A高，但后期增长乏力
+dau_B = np.array([1400, 1600, 1550, 1700, 1800, 1750, 1850]) 
+
+# 创建图表
+plt.figure(figsize=(10, 6))
+
+# 绘制两条折线
+plt.plot(days, dau_A, 
+         color=&#x27;blue&#x27;,        # 颜色
+         linestyle=&#x27;-&#x27;,       # 实线
+         marker=&#x27;o&#x27;,          # 每个数据点用圆圈标记
+         label=&#x27;我们的App A&#x27;) # 设置标签，为图例做准备
+
+plt.plot(days, dau_B, 
+         color=&#x27;red&#x27;, 
+         linestyle=&#x27;--&#x27;,      # 虚线
+         marker=&#x27;x&#x27;,          # 每个数据点用x标记
+         label=&#x27;竞品App B&#x27;)
+
+# 添加信息
+plt.title(&quot;App A vs App B DAU对比&quot;, fontsize=16)
+plt.xlabel(&quot;天数&quot;)
+plt.ylabel(&quot;日活跃用户数(DAU)&quot;)
+plt.xticks(days)      # 让X轴刻度显示为1, 2, 3...而不是1.0, 1.5...
+plt.grid(True, linestyle=&#x27;--&#x27;, alpha=0.5)		
+plt.legend() 	      #显示图例，它会自动找到plot里设置的label
+
+# 显示图表
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-7】快速绘图模式绘制柱状图。</code></pre><h3>教材代码单元</h3><pre><code># 准备数据
+channels = [&#x27;搜索引擎&#x27;, &#x27;社交媒体&#x27;, &#x27;信息流广告&#x27;, &#x27;线下推广&#x27;]
+costs = np.array([25, 35, 30, 10]) 
+
+# 创建图表
+plt.figure(figsize=(10, 6))
+
+# 绘制柱状图
+color = [&#x27;#4CAF50&#x27;, &#x27;#2196F3&#x27;, &#x27;#FF9800&#x27;, &#x27;#E91E63&#x27;]
+plt.bar(channels, costs, color=color, edgecolor=&#x27;black&#x27;, width=0.6)
+
+# 添加信息
+plt.title(&quot;2024年Q3各渠道广告投放费用&quot;, fontsize=16)
+plt.xlabel(&quot;广告渠道&quot;)
+plt.ylabel(&quot;费用（万元）&quot;)
+plt.ylim(0, 40)    # 设置Y轴的显示范围，让顶部留出一些空间
+
+# 在每个柱子上方显示具体数值
+# ha=&#x27;center&#x27;表示文本水平居中
+for i in range(len(channels)):
+    plt.text(i, costs[i] + 0.5, costs[i], ha=&#x27;center&#x27;) 
+
+# 显示图表
+plt.show()</code></pre></section><section id="11.1.4-面向对象绘图模式典型案例"><h2>11.1.4 面向对象绘图模式典型案例</h2><h3>教材说明</h3><pre><code>【例11-8】使用面向对象模式绘制折线图。</code></pre><h3>教材代码单元</h3><pre><code># 准备数据
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([3, 5, 4, 7, 6])
+
+# 创建Figure和Axes对象
+fig, ax = plt.subplots()
+
+# 在ax上执行绘图操作
+ax.plot(x, y, marker=&#x27;o&#x27;, label=&#x27;数据&#x27;)
+
+# 在ax上设置图表信息 (注意set_)
+ax.set_title(&quot;用面向对象模式绘制的图表&quot;, fontsize=16)
+ax.set_xlabel(&quot;X轴&quot;)
+ax.set_ylabel(&quot;Y轴&quot;)
+ax.grid(True, linestyle=&#x27;--&#x27;)
+ax.legend()
+
+# 显示图表：这一步仍然用plt.show()
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-9】使用面向对象模式绘制双Y轴图。</code></pre><h3>教材代码单元</h3><pre><code># 数据准备
+months = [f&#x27;{i}月&#x27; for i in range(1, 7)]
+sales = [300, 450, 200, 600, 850, 700]       # 销量
+growth = [0.1, 0.5, -0.55, 2.0, 0.4, -0.17]  # 增长率
+
+# 初始化
+fig, ax1 = plt.subplots(figsize=(10, 6))
+
+# 销量绘制在左轴：柱状图
+ax1.bar(months, sales, color=&#x27;skyblue&#x27;, alpha=0.6, label=&#x27;月销量&#x27;)
+ax1.set_ylabel(&#x27;销量 (件)&#x27;, fontsize=12, color=&#x27;blue&#x27;)
+ax1.set_ylim(0, 1000)
+
+# 关键步骤：创建共享X轴的第二个坐标系
+ax2 = ax1.twinx() 
+
+# 增长率绘制在右轴：折线图
+ax2.plot(months, growth, color=&#x27;red&#x27;, marker=&#x27;o&#x27;, linewidth=2, label=&#x27;增长率&#x27;)
+ax2.set_ylabel(&#x27;增长率 (%)&#x27;, fontsize=12, color=&#x27;red&#x27;)
+ax2.set_ylim(-1, 3)
+
+# 装饰
+ax1.set_title(&#x27;销售业绩与增长趋势使用不同Y轴&#x27;, fontsize=15)
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-10】使用面向对象模式绘制多子图。</code></pre><h3>教材代码单元</h3><pre><code># 模拟数据准备
+x = np.linspace(0, 10, 100)
+y_trend = np.exp(x / 3)                 # 指数增长趋势
+y_noise = np.random.normal(0, 5, 100)   # 随机扰动数据
+
+# 创建1行2列的布局，指定画布大小和分辨率
+fig, axes = plt.subplots(1, 2, figsize=(12, 5), dpi=100)
+
+# 对第一个坐标系(ax1)进行操作
+ax1 = axes[0]
+ax1.plot(x, y_trend, color=&#x27;blue&#x27;, linewidth=2, label=&#x27;增长曲线&#x27;)
+ax1.fill_between(x, y_trend, alpha=0.1, color=&#x27;blue&#x27;) # 填充面积
+ax1.set_title(&#x27;核心业务增长趋势&#x27;, fontsize=14)
+ax1.set_xlabel(&#x27;时间 (季度)&#x27;)
+ax1.set_ylabel(&#x27;用户数 (万人)&#x27;)
+ax1.grid(True, alpha=0.3)
+ax1.legend()
+
+# 对第二个坐标系(ax2)进行操作
+ax2 = axes[1]
+ax2.scatter(x, y_noise, color=&#x27;red&#x27;, s=20, alpha=0.6, label=&#x27;波动样本&#x27;)
+ax2.axhline(0, color=&#x27;black&#x27;, linewidth=1, linestyle=&#x27;--&#x27;) # 添加水平基准线
+ax2.set_title(&#x27;利润波动分布&#x27;, fontsize=14)
+ax2.set_xlabel(&#x27;时间 (季度)&#x27;)
+ax2.set_ylabel(&#x27;偏差值&#x27;)
+ax2.set_facecolor(&#x27;#f9f9f9&#x27;) # 设置局部背景色
+ax2.legend()
+
+# 全局调整与输出
+fig.suptitle(&#x27;2024 年度经营数据多维分析&#x27;, fontsize=18, 
+             fontweight=&#x27;bold&#x27;, y=1.05)
+plt.tight_layout() # 优化子图间的间距
+plt.show()</code></pre></section><section id="11.2-Seaborn模块"><h2>11.2 Seaborn模块</h2></section><section id="11.2.1-Seaborn概述"><h2>11.2.1 Seaborn概述</h2><h3>教材代码单元</h3><pre><code># Seaborn是基于Matplotlib的一种高级统计可视化库，其核心定位是让统计绘图更简单、更美观</code></pre></section><section id="11.2.2-基础语法与工作流程"><h2>11.2.2 基础语法与工作流程</h2><h3>教材说明</h3><pre><code>【例11-11】使用散点图展示seaborn的标准绘图流程。</code></pre><h3>教材代码单元</h3><pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+import os 
+
+# 定义图表的保存路径
+os.chdir(&#x27;D:/Python/Python教材/数据与结果/第11章&#x27;)
+
+# 中文/负号乱码配置：与Matplotlib配置方式一致
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]  # Windows
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False             # 解决负号显示异常
+
+# 加载内置数据集
+tips = sns.load_dataset(&quot;tips&quot;)
+
+# 样式配置（可选，全局生效，中文环境易产生字体问题）
+# sns.set_style(&quot;whitegrid&quot;)  # 设置风格
+# sns.set_palette(&quot;Set2&quot;)     # 设置调色板
+
+# 使用轴级函数scatterplot（）绘图
+ax = sns.scatterplot(
+    data=tips,           # 数据源：Pandas DataFrame
+    x=&quot;total_bill&quot;,      # x轴：DataFrame 列名
+    y=&quot;tip&quot;,             # y轴：DataFrame 列名
+    hue=&quot;sex&quot;,           # 分组颜色：按性别区分点的颜色
+    style=&quot;smoker&quot;,      # 点样式：按是否吸烟区分点的形状
+    size=&quot;size&quot;,         # 点大小：按就餐人数区分点的大小
+    s=100                # 基础点大小
+)
+
+# 调用Matplotlib方法配置细节
+ax.set_title(&quot;消费金额与小费的关系&quot;, fontsize=16, pad=20)
+ax.set_xlabel(&quot;消费金额（美元）&quot;, fontsize=12)
+ax.set_ylabel(&quot;小费金额（美元）&quot;, fontsize=12)
+ax.legend(title=&quot;分组信息&quot;, bbox_to_anchor=(1.05, 1), loc=&quot;upper left&quot;) 
+
+# 保存/显示
+plt.tight_layout()      # 调整布局避免重叠
+plt.savefig(&quot;seaborn_scatter.png&quot;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</code></pre></section><section id="11.2.3-Seaborn绘图典型案例"><h2>11.2.3 Seaborn绘图典型案例</h2><h3>教材说明</h3><pre><code>【例11-12】分析小费数据中“消费金额”的分布特征。</code></pre><h3>教材代码单元</h3><pre><code># 加载小费数据集
+tips_df = sns.load_dataset(&quot;tips&quot;)  
+
+# 图级函数displot绘制单变量分布（整合直方图+核密度）
+g = sns.displot(
+    data=tips_df,			# 数据源：Pandas DataFrame
+    x=&quot;total_bill&quot;,         # 待分析的单变量：消费金额
+    kind=&quot;hist&quot;,            # 基础绘图类型：直方图（可选 kde/ecdf）
+    bins=20,                # 直方图分箱数：分箱越多细节越细，需平衡噪声
+    kde=True,               # 叠加核密度估计曲线（平滑的分布趋势）
+    rug=True,               # 显示地毯图：直观展示原始数据点的位置
+    color=&quot;#4169E1&quot;,        # 统一图表颜色（也可通过palette批量设置）
+    height=6,               # 图表高度（英寸）
+    aspect=1.2              # 宽高比：宽度=height×aspect
+ )
+
+# 定制标题与坐标轴
+g.set_axis_labels(xlabel=&quot;消费金额（美元）&quot;, ylabel=&quot;频次&quot;, fontsize=12)
+g.fig.suptitle(&quot;消费金额直方图与核密度图&quot;, fontsize=16, y=1.02)
+
+# 保存与显示，需避免布局重叠
+plt.tight_layout()
+plt.savefig(&quot;seaborn_dist_single.png&quot;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-13】分析消费金额与小费金额的联合分布。</code></pre><h3>教材代码单元</h3><pre><code># 数据加载
+tips_df = sns.load_dataset(&quot;tips&quot;)
+
+# 绘制联合分布图
+g = sns.jointplot(
+    data=tips_df,
+    x=&quot;total_bill&quot;, y=&quot;tip&quot;,  # 双变量：消费金额（x）、小费金额（y）
+    kind=&quot;scatter&quot;,           # 联合图类型：&#x27;scatter&#x27; (默认)（可选kde/reg/hex）
+    hue=&quot;sex&quot;,                # 按性别分色：对比不同性别的消费-小费关系
+    height=8,                 # 图表整体尺寸
+)
+
+# 定制标签与标题
+g.set_axis_labels(xlabel=&quot;消费金额（美元）&quot;, 
+                  ylabel=&quot;小费金额（美元）&quot;, fontsize=12)
+plt.suptitle(&#x27;消费金额与小费金额的双变量联合分布&#x27;, y=1.02, fontsize=16)
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-14】使用小提琴图对比不同企鹅品种的体重分布。</code></pre><h3>教材代码单元</h3><pre><code># 加载企鹅数据集
+penguins = sns.load_dataset(&quot;penguins&quot;) 
+
+# 绘制小提琴图
+fig, ax = plt.subplots(figsize=(10, 6))
+sns.violinplot(
+    data=penguins,
+    x=&quot;species&quot;,        # 分类变量：企鹅品种（Adelie/Chinstrap/Gentoo）
+    y=&quot;body_mass_g&quot;,    # 数值变量：体重（克）
+    hue=&quot;sex&quot;,          # 分组变量：性别
+    split=True,         # 按性别拆分小提琴（左右对比，节省空间）
+    inner=&quot;quartile&quot;,   # 内部显示四分位数
+    ax=ax
+)
+
+# 定制细节
+ax.set_title(&quot;不同品种/性别的企鹅体重分布（小提琴图）&quot;, fontsize=16, pad=20)
+ax.set_xlabel(&quot;企鹅品种&quot;, fontsize=12)
+ax.set_ylabel(&quot;体重（克）&quot;, fontsize=12)
+ax.legend(title=&quot;性别&quot;, loc=&quot;upper right&quot;)
+
+# 保存显示
+plt.tight_layout()
+plt.savefig(&quot;seaborn_categ_violin.png&quot;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-15】使用Seaborn的回归图分析消费与小费的线性关系。</code></pre><h3>教材代码单元</h3><pre><code># 数据加载
+tips = sns.load_dataset(&quot;tips&quot;)
+# sns.set_style(&quot;whitegrid&quot;)
+# sns.set_palette(&quot;coolwarm&quot;)  # 冷暖色调，区分吸烟/非吸烟组
+
+# 级函数 lmplot 绘制回归图（支持分面）
+g = sns.lmplot(
+    data=tips,
+    x=&quot;total_bill&quot;, y=&quot;tip&quot;,              # 自变量/因变量
+    hue=&quot;smoker&quot;,                         # 按是否吸烟分色
+    col=&quot;time&quot;,                           # 按就餐时段分列（生成午餐/晚餐两个子图）
+    height=5,                             # 每个子图的高度
+    aspect=1,                             # 子图宽高比
+    scatter_kws={&quot;s&quot;: 50, &quot;alpha&quot;: 0.6},  # 散点参数：大小+透明度
+    line_kws={&quot;linewidth&quot;: 2}             # 回归线参数：加粗线条，提升辨识度
+)
+
+# 定制标签与标题
+g.set_axis_labels(xlabel=&quot;消费（美元）&quot;, ylabel=&quot;小费（美元）&quot;, fontsize=12)
+g.fig.suptitle(&quot;消费金额与小费的回归关系（按吸烟/时段分组）&quot;,
+               fontsize=16, y=1.02)
+
+# 保存显示
+plt.tight_layout()
+plt.savefig(&quot;seaborn_relation_reg.png&quot;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</code></pre><h3>教材说明</h3><pre><code>【例11-16】使用热力图分析乘客数量随年份和月份的变化。</code></pre><h3>教材代码单元</h3><pre><code>flights_df = sns.load_dataset(&#x27;flights&#x27;)
+
+# 将flights数据转换为矩阵形式
+flights_pivot = flights_df.pivot(index=&#x27;month&#x27;, 
+                                 columns=&#x27;year&#x27;, values=&#x27;passengers&#x27;)
+
+plt.figure(figsize=(12, 9))
+sns.heatmap(
+    flights_pivot,
+    annot=True,        # 在格子上显示数值
+    fmt=&#x27;d&#x27;,           # 数值格式为整数
+    linewidths=.5,     # 格子之间的间隙
+    cmap=&#x27;YlGnBu&#x27;      # 选择一个好看的颜色映射
+)
+plt.title(&#x27;历年乘客数量热力图&#x27;, fontsize=20)
+plt.show()</code></pre></section><section id="11.3-Pyecharts模块"><h2>11.3 Pyecharts模块</h2></section><section id="11.3.1-Pyecharts概述"><h2>11.3.1 Pyecharts概述</h2><h3>教材代码单元</h3><pre><code># Pyecharts侧重于动态交互式可视化</code></pre></section><section id="11.3.2-基础语法与工作流"><h2>11.3.2 基础语法与工作流</h2><h3>教材说明</h3><pre><code>【例11-17】使用Pyecharts绘制柱状图展示不同商品的销量。</code></pre><h3>教材代码单元</h3><pre><code>from pyecharts.charts import Bar
+from pyecharts import options as opts
+from pyecharts.globals import ThemeType
+import os 
+os.chdir(&#x27;D:/Python/Python教材/数据与结果/第11章&#x27;)
+
+# 建图表实例（指定主题）
+bar = Bar(init_opts=opts.InitOpts(theme=ThemeType.LIGHT))
+
+# 添加数据
+# X轴数据
+bar.add_xaxis([&quot;衬衫&quot;, &quot;羊毛衫&quot;, &quot;雪纺衫&quot;, &quot;裤子&quot;, &quot;高跟鞋&quot;, &quot;袜子&quot;])  
+bar.add_yaxis(&quot;商家A&quot;, [5, 20, 36, 10, 75, 90])  # Y轴系列1数据
+bar.add_yaxis(&quot;商家B&quot;, [15, 6, 45, 20, 35, 66])  # Y轴系列2数据
+
+# 全局样式配置
+bar.set_global_opts(
+    # 标题
+    title_opts=opts.TitleOpts(title=&quot;商家销量对比&quot;,
+                              subtitle=&quot;2024年Q1&quot;),  
+    # X轴标签旋
+    xaxis_opts=opts.AxisOpts(axislabel_opts=
+                             opts.LabelOpts(rotate=-15)),  
+    # 图例居中
+    legend_opts=opts.LegendOpts(pos_left=&quot;center&quot;) 
+)
+
+# 系列样式配置
+bar.set_series_opts(
+    # 数值标签显示在柱子顶部
+    label_opts=opts.LabelOpts(is_show=True, position=&quot;top&quot;)  
+)
+
+#渲染输出（生成HTML文件）
+bar.render(&quot;商家销量柱状图.html&quot;)
+
+
+# 在Jupyter Notebook中渲染
+bar.render_notebook()
+
+# 如不能展示，则可以考虑修改为如下渲染方式
+# from IPython.display import HTML
+# HTML(bar.render_embed())</code></pre><h3>教材说明</h3><pre><code>【例11-18】Pyecharts的两种编程风格。</code></pre><h3>教材代码单元</h3><pre><code># 链式调用
+bar = (
+    Bar(init_opts=opts.InitOpts(theme=ThemeType.LIGHT))
+    .add_xaxis([&quot;衬衫&quot;, &quot;羊毛衫&quot;, &quot;雪纺衫&quot;, &quot;裤子&quot;, &quot;高跟鞋&quot;, &quot;袜子&quot;])
+    .add_yaxis(&quot;商家A&quot;, [5, 20, 36, 10, 75, 90])
+    .set_global_opts(title_opts=opts.TitleOpts(title=&quot;商家销量对比&quot;))
+)
+bar.render_notebook()</code></pre><h3>教材代码单元</h3><pre><code># 分步调用
+bar = Bar(init_opts=opts.InitOpts(theme=ThemeType.LIGHT))
+bar.add_xaxis([&quot;衬衫&quot;, &quot;羊毛衫&quot;, &quot;雪纺衫&quot;, &quot;裤子&quot;, &quot;高跟鞋&quot;, &quot;袜子&quot;])
+bar.add_yaxis(&quot;商家A&quot;, [5, 20, 36, 10, 75, 90])
+bar.set_global_opts(title_opts=opts.TitleOpts(title=&quot;商家销量对比&quot;))
+bar.render_notebook()</code></pre></section><section id="11.3.3-Pyecharts交互式绘图典型案例"><h2>11.3.3 Pyecharts交互式绘图典型案例</h2><h3>教材说明</h3><pre><code>【例11-19】Pyecharts绘制交互式折线图。</code></pre><h3>教材代码单元</h3><pre><code>from pyecharts.charts import Line
+
+# 数据
+days = [&quot;周一&quot;, &quot;周二&quot;, &quot;周三&quot;, &quot;周四&quot;, &quot;周五&quot;, &quot;周六&quot;, &quot;周日&quot;]
+sales = [120, 200, 150, 80, 70, 110, 130]
+
+# 链式调用绘图
+line_chart = (
+    Line()
+    .add_xaxis(days)
+    .add_yaxis(&quot;销售额&quot;, sales, is_smooth=True)         # 设置平滑曲线
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&quot;一周销售趋势&quot;, 
+                                  subtitle=&quot;单位：件&quot;),
+        tooltip_opts=opts.TooltipOpts(trigger=&quot;axis&quot;), # 悬浮提示框
+        yaxis_opts=opts.AxisOpts(name=&quot;数量&quot;),
+        xaxis_opts=opts.AxisOpts(name=&quot;日期&quot;)
+    )
+)
+
+# 在 Jupyter Notebook 中直接显示
+line_chart.render_notebook()</code></pre><h3>教材说明</h3><pre><code>【例11-20】绘制5年长时序销量柱状图+增长率折线图。</code></pre><h3>教材代码单元</h3><pre><code>from pyecharts.globals import ThemeType
+import numpy as np
+
+# 时间轴：2020-2024年共60个月
+x_data = [f&quot;{y}-{m:02d}&quot; for y in range(2020, 2025) for m in range(1, 13)]
+np.random.seed(42)  # 固定随机种子
+# 销量数据
+base_trend = np.linspace(8000, 70000, 60)
+random_noise = np.random.randint(-2000, 2000, size=60)
+sales_continuous = (base_trend + random_noise).astype(int).tolist()
+
+# 同比增长率
+growth_continuous = [0.0] * 12
+for i in range(12, 60):
+    prev = sales_continuous[i - 12]
+    rate = round((sales_continuous[i] - prev) / float(prev) * 100, 1)
+    growth_continuous.append(rate)</code></pre><h3>教材代码单元</h3><pre><code># 创建柱状图主体
+bar = Bar(
+    init_opts=opts.InitOpts(theme=ThemeType.LIGHT,
+        width=&quot;1400px&quot;, height=&quot;600px&quot;,)
+)
+
+# 添加X轴与柱状系列
+bar.add_xaxis(xaxis_data=x_data)
+label_opt = opts.LabelOpts(is_show=False)
+itemstyle_opt = opts.ItemStyleOpts(color=&quot;#4682B4&quot;, opacity=0.7)
+
+# 左侧Y轴（销量）
+bar.add_yaxis(
+    series_name=&quot;销量（件）&quot;, y_axis=sales_continuous,
+    label_opts=label_opt, bar_width=16, itemstyle_opts=itemstyle_opt,
+)
+
+# 扩展右侧Y轴（增长率）
+split_none = opts.SplitLineOpts(is_show=False)
+right_axis = opts.AxisOpts(
+    name=&quot;同比增长率（%）&quot;, min_=0, max_=220,
+    position=&quot;right&quot;, splitline_opts=split_none,
+)
+bar.extend_axis(yaxis=right_axis)</code></pre><h3>教材代码单元</h3><pre><code># 全局配置 
+title_opt = opts.TitleOpts(title=&quot;2020-2024年产品销量及增长率趋势&quot;)
+split_style = opts.LineStyleOpts(width=1, color=&quot;#EEEEEE&quot;)
+split_show = opts.SplitLineOpts(is_show=True, linestyle_opts=split_style)
+yaxis_opt = opts.AxisOpts(
+    name=&quot;销量（件）&quot;, min_=0, max_=80000, splitline_opts=split_show,
+ )
+
+# 坐标轴配置
+xaxis_opt = opts.AxisOpts(
+    axislabel_opts=opts.LabelOpts(interval=5, rotate=30)
+)
+
+# 缩放
+datazoom_opts = [
+    opts.DataZoomOpts(type_=&quot;slider&quot;, pos_bottom=&quot;5%&quot;),
+    opts.DataZoomOpts(type_=&quot;inside&quot;),
+]
+tooltip_opt = opts.TooltipOpts(trigger=&quot;axis&quot;)
+toolbox_opt = opts.ToolboxOpts(is_show=True)
+legend_opt = opts.LegendOpts(pos_top=&quot;5%&quot;)
+bar.set_global_opts(
+    title_opts=title_opt,yaxis_opts=yaxis_opt,
+    xaxis_opts=xaxis_opt,datazoom_opts=datazoom_opts,
+    tooltip_opts=tooltip_opt,toolbox_opts=toolbox_opt,
+    legend_opts=legend_opt,
+)
+
+# 创建折线图并叠加（增长率）
+line = Line()
+line.add_xaxis(xaxis_data=x_data)
+
+line_style = opts.LineStyleOpts(width=3, color=&quot;#FF6347&quot;)
+label_line = opts.LabelOpts(is_show=False)
+mark_point = opts.MarkPointOpts(
+    data=[opts.MarkPointItem(type_=&quot;max&quot;, name=&quot;增长率峰值&quot;)]
+)
+
+line.add_yaxis(
+    series_name=&quot;同比增长率（%）&quot;, y_axis=growth_continuous,
+    yaxis_index=1, is_smooth=True, z_level=2, linestyle_opts=line_style,
+    label_opts=label_line, markpoint_opts=mark_point,
+)
+
+bar.overlap(line)
+
+bar.render(&quot;5year_sales_bar_line_final.html&quot;)
+bar.render_notebook()</code></pre><h3>教材说明</h3><pre><code>【例11-21】使用Pyecharts的地图绘制APP用户全国分布图。</code></pre><h3>教材代码单元</h3><pre><code># 准备数据
+province_users = [
+    (&quot;广东省&quot;, 8900000), (&quot;山东省&quot;, 7800000), (&quot;河南省&quot;, 7500000),
+    (&quot;江苏省&quot;, 7200000), (&quot;四川省&quot;, 6900000), (&quot;河北省&quot;, 6500000),
+    (&quot;湖南省&quot;, 5800000), (&quot;浙江省&quot;, 5600000), (&quot;安徽省&quot;, 5200000),
+    (&quot;湖北省&quot;, 4900000), (&quot;福建省&quot;, 4500000), (&quot;陕西省&quot;, 3800000),
+    (&quot;云南省&quot;, 3500000), (&quot;黑龙江省&quot;, 3200000), (&quot;辽宁省&quot;, 3000000),
+    (&quot;江西省&quot;, 2900000), (&quot;广西壮族自治区&quot;, 2800000),
+    (&quot;山西省&quot;, 2600000), (&quot;贵州省&quot;, 2500000), (&quot;重庆市&quot;, 2200000),
+    (&quot;吉林省&quot;, 2000000), (&quot;甘肃省&quot;, 1800000), (&quot;内蒙古自治区&quot;, 1600000),
+    (&quot;新疆维吾尔自治区&quot;, 1500000), (&quot;天津市&quot;, 1200000),
+    (&quot;上海市&quot;, 1100000), (&quot;北京市&quot;, 1000000), (&quot;宁夏回族自治区&quot;, 800000),
+    (&quot;青海省&quot;, 600000), (&quot;海南省&quot;, 500000), (&quot;西藏自治区&quot;, 300000),
+]</code></pre><h3>教材代码单元</h3><pre><code># 创建地图对象
+map_chart = Map(
+    init_opts=opts.InitOpts(theme=ThemeType.LIGHT,
+        width=&quot;1200px&quot;, height=&quot;800px&quot;,)
+)
+
+# 添加数据
+map_chart.add(
+    series_name=&quot;用户数量&quot;, data_pair=province_users,
+    maptype=&quot;china&quot;,
+)</code></pre><h3>教材代码单元</h3><pre><code># 全局配置
+title_opt = opts.TitleOpts(
+    title=&quot;全国各省份APP用户数量分布&quot;,
+    subtitle=&quot;数据来源：用户大数据平台&quot;,
+    pos_left=&quot;center&quot;,
+)
+
+tooltip_opt = opts.TooltipOpts(
+    is_show=True,
+    trigger=&quot;item&quot;,
+    formatter=&quot;{b}: {c} 人&quot;,
+)
+
+range_colors = [
+    &quot;#E0F7FA&quot;, &quot;#B2EBF2&quot;, &quot;#80DEEA&quot;, &quot;#4DD0E1&quot;,
+    &quot;#26C6DA&quot;, &quot;#00BCD4&quot;, &quot;#00ACC1&quot;, &quot;#0097A7&quot;,
+    &quot;#00838F&quot;,
+]
+visualmap_opt = opts.VisualMapOpts(
+    min_=0, max_=10000000,
+    range_color=range_colors, pos_bottom=&quot;10%&quot;,
+)
+
+legend_opt = opts.LegendOpts(is_show=False)
+toolbox_opt = opts.ToolboxOpts(is_show=True)
+
+map_chart.set_global_opts(
+    title_opts=title_opt, tooltip_opts=tooltip_opt,
+    visualmap_opts=visualmap_opt, legend_opts=legend_opt,
+    toolbox_opts=toolbox_opt,
+)
+
+# 系列配置
+label_opt = opts.LabelOpts(is_show=False)
+map_chart.set_series_opts(
+    label_opts=label_opt, is_roam=True,
+)</code></pre><h3>教材代码单元</h3><pre><code># 渲染输出
+map_chart.render(&quot;province_user_distribution_map.html&quot;)
+map_chart.load_javascript()
+map_chart.render_notebook()</code></pre></section><section id="11.4-实战案例-电商平台用户消费行为可视化"><h2>11.4 实战案例：电商平台用户消费行为可视化</h2></section><section id="11.4.1-案例背景"><h2>11.4.1 案例背景</h2><h3>教材代码单元</h3><pre><code># 一个电商平台的用户消费数据</code></pre></section><section id="11.4.2-Matplotlib实现静态可视化"><h2>11.4.2 Matplotlib实现静态可视化</h2><h3>教材代码单元</h3><pre><code>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import os 
+
+os.chdir(&#x27;D:/Python/Python教材/数据与结果/第11章&#x27;)
+df = pd.read_csv(&quot;电商平台用户消费行为.csv&quot;)
+
+# 全局样式配置
+plt.rcParams[&quot;font.sans-serif&quot;] = [&quot;SimHei&quot;]  # 解决中文乱码
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False    # 解决负号显示问题
+plt.rcParams[&quot;axes.prop_cycle&quot;] = plt.cycler(color=[&quot;#1f77b4&quot;, &quot;#ff7f0e&quot;,
+                                                    &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;])  # 统一配色</code></pre><h3>教材代码单元</h3><pre><code># 创建多子图布局（2行2列）
+fig, axes = plt.subplots(2, 2, figsize=(18, 15), dpi=100)
+fig.suptitle(&quot;电商平台用户静态分析报告&quot;, fontsize=20, 
+             fontweight=&quot;bold&quot;, y=0.98)
+ax1 = axes[0, 0]
+ax2 = axes[0, 1]
+ax3 = axes[1, 0]
+ax4 = axes[1, 1]</code></pre><h3>教材代码单元</h3><pre><code># 子图1：不同用户层级消费金额分布
+level_amounts = [df[df[&quot;user_level&quot;] == level][&quot;consume_amount&quot;] 
+                 for level in [&quot;新用户&quot;, &quot;老用户&quot;, &quot;VIP&quot;]]
+ax1.hist(level_amounts, bins=30, label=[&quot;新用户&quot;, &quot;老用户&quot;, &quot;VIP&quot;], 
+         alpha=0.7, edgecolor=&quot;black&quot;)
+ax1.set_title(&quot;不同用户层级消费金额分布&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+ax1.set_xlabel(&quot;消费金额（元）&quot;), ax1.set_ylabel(&quot;用户数量&quot;)
+ax1.legend(), ax1.grid(alpha=0.3)
+# 金额单位格式化（千元）
+ax1.xaxis.set_major_formatter(lambda x, pos: f&quot;{x/1000:.0f}k&quot; if x != 0 else &quot;0&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 子图2：各品类平均退货率
+cate_return = df.groupby(&quot;category&quot;)[&quot;return_rate&quot;].mean()
+cate_return = cate_return.sort_values(ascending=False)
+bars = ax2.bar(cate_return.index, cate_return.values, width=0.6, 
+               edgecolor=&quot;black&quot;)
+ax2.set_title(&quot;各品类平均退货率&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+ax2.set_xlabel(&quot;消费品类&quot;), ax2.set_ylabel(&quot;退货率（%）&quot;)
+ax2.set_ylim(0, 0.2)
+
+# 添加数值标注
+for bar, v in zip(bars, cate_return.values):
+    height = bar.get_height()
+    ax2.text(bar.get_x() + bar.get_width()/2, height + 0.005, 
+             f&quot;{v*100:.1f}%&quot;, ha=&quot;center&quot;, fontweight=&quot;bold&quot;, fontsize=11)
+ax2.grid(alpha=0.3, axis=&quot;y&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 子图3：月度消费总额趋势
+monthly_amount = df.groupby(&quot;reg_month&quot;)[&quot;consume_amount&quot;].sum()
+month_order = [f&quot;{i}月&quot; for i in range(1, 13)]
+monthly_amount = monthly_amount.reindex(month_order)
+# 绘制折线图，其中标记6/11月大促
+line = ax3.plot(monthly_amount.index, monthly_amount.values, 
+                marker=&quot;o&quot;, linewidth=3, markersize=8, color=&quot;#ff7f0e&quot;)
+# 高亮6/11月
+ax3.scatter([&quot;6月&quot;, &quot;11月&quot;], [monthly_amount[&quot;6月&quot;], 
+                            monthly_amount[&quot;11月&quot;]], 
+            color=&quot;red&quot;, s=150, zorder=5, label=&quot;大促月份&quot;)
+ax3.set_title(&quot;月度消费总额趋势&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+ax3.set_xlabel(&quot;注册月份&quot;), ax3.set_ylabel(&quot;消费总额（万元）&quot;)
+ax3.tick_params(axis=&quot;x&quot;, rotation=45)
+ax3.legend(), ax3.grid(alpha=0.3)
+ax3.yaxis.set_major_formatter(lambda x, pos: f&quot;{x/10000:.0f}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 子图4：跨店/非跨店消费金额对比
+cross_shop_data = [df[df[&quot;cross_shop&quot;] == True][&quot;consume_amount&quot;], 
+                   df[df[&quot;cross_shop&quot;] == False][&quot;consume_amount&quot;]]
+box_plot = ax4.boxplot(
+    cross_shop_data, 
+    tick_labels=[&quot;跨店消费&quot;, &quot;非跨店消费&quot;], 
+    patch_artist=True,
+    boxprops={&quot;facecolor&quot;: &quot;#1f77b4&quot;, &quot;alpha&quot;: 0.7}, 
+    medianprops={&quot;color&quot;: &quot;red&quot;}
+)
+ax4.set_title(&quot;跨店/非跨店消费金额对比&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+ax4.set_ylabel(&quot;消费金额（元）&quot;)
+ax4.yaxis.set_major_formatter(lambda x, pos: f&quot;{x/1000:.0f}k&quot; if x != 0 else &quot;0&quot;)
+ax4.grid(alpha=0.3, axis=&quot;y&quot;)
+
+# 布局调整与导出
+plt.tight_layout()
+fig.savefig(&quot;matplotlib_ecommerce_report.png&quot;, dpi=300, bbox_inches=&quot;tight&quot;)
+plt.show()</code></pre></section><section id="11.4.3-Seaborn实现统计特征可视化"><h2>11.4.3 Seaborn实现统计特征可视化</h2><h3>教材代码单元</h3><pre><code>import seaborn as sns
+
+# 创建多子图布局（2行2列）
+fig, axes = plt.subplots(2, 2, figsize=(18, 12), dpi=100)
+fig.suptitle(&quot;电商平台用户行为统计特征&quot;, fontsize=20, 
+             fontweight=&quot;bold&quot;, y=0.98)
+ax1, ax2 = axes[0]
+ax3, ax4 = axes[1]
+
+# 子图1：核心数值变量相关性热力图
+numeric_cols = [&quot;age&quot;, &quot;consume_amount&quot;, &quot;consume_freq&quot;, 
+                &quot;return_rate&quot;, &quot;repurchase_rate&quot;, &quot;unit_price&quot;]
+corr_matrix = df[numeric_cols].corr()
+# 绘制热力图，显示相关系数数值
+sns.heatmap(
+    corr_matrix,
+    ax=ax1,
+    annot=True,                      # 显示数值（解决“热力图无数字”问题）
+    fmt=&quot;.2f&quot;,                       # 保留2位小数
+    cmap=&quot;RdBu_r&quot;,
+    vmin=-1, vmax=1,
+    square=True,
+    linewidths=0.5,
+    annot_kws={&quot;fontweight&quot;: &quot;bold&quot;} # 数值加粗
+)
+ax1.set_title(&quot;核心数值变量相关性热力图&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+
+# 子图2：性别+层级的消费金额对比
+sns.boxplot(
+    data=df,
+    x=&quot;user_level&quot;,
+    y=&quot;consume_amount&quot;,
+    hue=&quot;gender&quot;,
+    ax=ax2,
+    palette=[&quot;#1f77b4&quot;, &quot;#ff7f0e&quot;],
+    showfliers=False,  # 隐藏异常值，聚焦核心分布
+    legend=False
+)
+ax2.set_title(&quot;不同性别+用户层级的消费金额分布&quot;, 
+              fontsize=14, fontweight=&quot;bold&quot;)
+ax2.set_xlabel(&quot;用户层级&quot;), ax2.set_ylabel(&quot;消费金额（元）&quot;)
+ax2.yaxis.set_major_formatter(lambda x, pos: f&quot;{x/1000:.0f}k&quot; if x != 0 else &quot;0&quot;)
+ax2.legend([&quot;男&quot;, &quot;女&quot;], loc=&quot;upper left&quot;)
+
+# 子图3：消费频次与复购率的关联
+sns.regplot(
+    data=df,
+    x=&quot;consume_freq&quot;,
+    y=&quot;repurchase_rate&quot;,
+    ax=ax3,
+    color=&quot;#d62728&quot;,
+    scatter_kws={&quot;alpha&quot;: 0.5, &quot;s&quot;: 10},
+    line_kws={&quot;color&quot;: &quot;black&quot;, &quot;linewidth&quot;: 2}
+)
+# 添加相关性标注
+corr = df[&quot;consume_freq&quot;].corr(df[&quot;repurchase_rate&quot;])
+ax3.text(0.05, 0.95, f&quot;相关系数：{corr:.2f}&quot;, transform=ax3.transAxes,
+         bbox=dict(boxstyle=&quot;round&quot;, facecolor=&quot;white&quot;, alpha=0.8), 
+         fontweight=&quot;bold&quot;)
+ax3.set_title(&quot;消费频次与复购率相关性&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+ax3.set_xlabel(&quot;消费频次（次/年）&quot;), ax3.set_ylabel(&quot;复购率&quot;)
+ax3.grid(alpha=0.3)
+
+# 子图4：各品类客单价分布
+categories = df[&#x27;category&#x27;].unique()  # 获取品类列表
+
+sns.violinplot(
+    data=df,
+    x=&quot;category&quot;,
+    y=&quot;unit_price&quot;,
+    hue=&quot;category&quot;,
+    ax=ax4,
+    palette=[&quot;#1f77b4&quot;, &quot;#ff7f0e&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;],
+    legend=False
+)
+ax4.set_title(&quot;各品类客单价分布（小提琴图）&quot;, fontsize=14, fontweight=&quot;bold&quot;)
+ax4.set_xlabel(&quot;消费品类&quot;), ax4.set_ylabel(&quot;客单价（元）&quot;)
+ax4.tick_params(axis=&quot;x&quot;, rotation=15)
+ax4.grid(alpha=0.3, axis=&quot;y&quot;)
+# 标注各品类均值
+for i, cate in enumerate(categories):
+    mean_up = df[df[&quot;category&quot;] == cate][&quot;unit_price&quot;].mean()
+    ax4.text(i, mean_up + 100, f&quot;均值：{mean_up:.0f}&quot;, ha=&quot;center&quot;, 
+             bbox=dict(boxstyle=&quot;round&quot;, facecolor=&quot;white&quot;, alpha=0.8),
+             fontsize=9, fontweight=&quot;bold&quot;)
+
+# 布局调整与导出
+plt.tight_layout()
+fig.savefig(&quot;seaborn_ecommerce_analysis.png&quot;, dpi=300, bbox_inches=&quot;tight&quot;)
+plt.show()</code></pre></section><section id="11.4.4-Pyecharts实现交互可视化"><h2>11.4.4 Pyecharts实现交互可视化</h2><h3>教材代码单元</h3><pre><code>from pyecharts import options as opts
+from pyecharts.charts import Bar, Pie, Map, Line
+from pyecharts.globals import ThemeType
+
+# 数据预处理，适配Pyecharts格式
+month_order = [f&quot;{i}月&quot; for i in range(1, 13)]
+
+# 月度消费趋势（万元）
+monthly_amount = df.groupby(&quot;reg_month&quot;)[&quot;consume_amount&quot;].sum().reindex(month_order)
+month_data = [(k, round(v/10000, 2)) for k, v in monthly_amount.items()]</code></pre><h3>教材代码单元</h3><pre><code># 省份消费热力图
+province_amount = df.groupby(&quot;province&quot;)[&quot;consume_amount&quot;].sum()
+# 确保省份名称与地图匹配
+province_mapping = {
+    &#x27;北京&#x27;: &#x27;北京市&#x27;, &#x27;天津&#x27;: &#x27;天津市&#x27;, &#x27;上海&#x27;: &#x27;上海市&#x27;, &#x27;重庆&#x27;: &#x27;重庆市&#x27;,
+    &#x27;河北&#x27;: &#x27;河北省&#x27;, &#x27;山西&#x27;: &#x27;山西省&#x27;, &#x27;辽宁&#x27;: &#x27;辽宁省&#x27;, &#x27;吉林&#x27;: &#x27;吉林省&#x27;,
+    &#x27;黑龙江&#x27;: &#x27;黑龙江省&#x27;, &#x27;江苏&#x27;: &#x27;江苏省&#x27;, &#x27;浙江&#x27;: &#x27;浙江省&#x27;, &#x27;安徽&#x27;: &#x27;安徽省&#x27;,
+    &#x27;福建&#x27;: &#x27;福建省&#x27;, &#x27;江西&#x27;: &#x27;江西省&#x27;, &#x27;山东&#x27;: &#x27;山东省&#x27;, &#x27;河南&#x27;: &#x27;河南省&#x27;,
+    &#x27;湖北&#x27;: &#x27;湖北省&#x27;, &#x27;湖南&#x27;: &#x27;湖南省&#x27;, &#x27;广东&#x27;: &#x27;广东省&#x27;, &#x27;海南&#x27;: &#x27;海南省&#x27;,
+    &#x27;四川&#x27;: &#x27;四川省&#x27;, &#x27;贵州&#x27;: &#x27;贵州省&#x27;, &#x27;云南&#x27;: &#x27;云南省&#x27;, &#x27;陕西&#x27;: &#x27;陕西省&#x27;,
+    &#x27;甘肃&#x27;: &#x27;甘肃省&#x27;, &#x27;青海&#x27;: &#x27;青海省&#x27;, &#x27;台湾&#x27;: &#x27;台湾省&#x27;, &#x27;内蒙古&#x27;: &#x27;内蒙古自治区&#x27;,
+    &#x27;广西&#x27;: &#x27;广西壮族自治区&#x27;, &#x27;西藏&#x27;: &#x27;西藏自治区&#x27;, &#x27;宁夏&#x27;: &#x27;宁夏回族自治区&#x27;,
+    &#x27;新疆&#x27;: &#x27;新疆维吾尔自治区&#x27;, &#x27;香港&#x27;: &#x27;香港特别行政区&#x27;, &#x27;澳门&#x27;: &#x27;澳门特别行政区&#x27;
+}
+
+province_data = []
+for k, v in province_amount.items():
+    # 将简称转换为全称
+    full_name = province_mapping.get(k, k)
+    province_data.append((full_name, round(v/10000, 2)))</code></pre><h3>教材代码单元</h3><pre><code># 交互式图表1：月度消费趋势（支持缩放）
+line_month = (
+    Line(init_opts=opts.InitOpts(theme=ThemeType.MACARONS, 
+                                 width=&quot;1000px&quot;, height=&quot;600px&quot;))
+    .add_xaxis([k for k, _ in month_data])
+    .add_yaxis(
+        &quot;消费总额（万元）&quot;, 
+        [v for _, v in month_data],
+        markpoint_opts=opts.MarkPointOpts(
+            data=[opts.MarkPointItem(type_=&quot;max&quot;, name=&quot;最大值&quot;), 
+                  opts.MarkPointItem(type_=&quot;min&quot;, name=&quot;最小值&quot;)]),
+        markline_opts=opts.MarkLineOpts(data=[opts.MarkLineItem(type_=&quot;average&quot;, 
+                                                                name=&quot;平均值&quot;)]))
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&quot;月度消费总额趋势（含618/双11）&quot;,
+                                  title_textstyle_opts=opts.TextStyleOpts(font_size=16)),
+        xaxis_opts=opts.AxisOpts(name=&quot;月份&quot;),
+        yaxis_opts=opts.AxisOpts(name=&quot;消费总额（万元）&quot;),
+        # 缩放功能
+        datazoom_opts=[opts.DataZoomOpts(range_start=0, range_end=100)]))
+line_month.render(&quot;pyecharts_month_trend.html&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 交互式图表2：省份消费热力图
+# 计算最大最小值用于颜色映射
+max_value = max([v for _, v in province_data])
+min_value = min([v for _, v in province_data])
+
+map_province = (
+    Map(init_opts=opts.InitOpts(theme=ThemeType.MACARONS, 
+                                width=&quot;1000px&quot;, height=&quot;600px&quot;))
+    .add(
+        series_name=&quot;消费总额（万元）&quot;,
+        data_pair=province_data,
+        maptype=&quot;china&quot;,
+        is_map_symbol_show=False,  # 隐藏地图标记点
+        # 添加label_opts确保显示名称
+        label_opts=opts.LabelOpts(
+            is_show=True,
+            color=&quot;#333&quot;,
+            font_size=10,
+            formatter=&quot;{b}&quot;),
+        # 确保地图区域有颜色
+        itemstyle_opts=opts.ItemStyleOpts(
+            border_color=&quot;#111&quot;,
+            border_width=0.5,
+            area_color=&quot;#fff&quot;  # 默认填充颜色
+        ))
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&quot;各省份消费总额热力图&quot;, 
+                                  title_textstyle_opts=opts.TextStyleOpts(font_size=16)),
+        visualmap_opts=opts.VisualMapOpts(
+            max_=max_value,
+            min_=min_value,
+            is_piecewise=False,  # 改为连续颜色映射，确保所有区域都有颜色
+            range_color=[&quot;#FFE6E6&quot;, &quot;#FF0000&quot;],  # 设置颜色渐变范围
+            textstyle_opts=opts.TextStyleOpts(font_weight=&quot;bold&quot;),
+            is_hover_link=True  # 悬停时高亮显示
+),
+        tooltip_opts=opts.TooltipOpts(
+            trigger=&quot;item&quot;,
+            formatter=&quot;{b}&lt;br/&gt;消费总额: {c}万元&quot;,
+            background_color=&quot;rgba(255,255,255,0.9)&quot;,
+            border_color=&quot;#ccc&quot;,
+            textstyle_opts=opts.TextStyleOpts(color=&quot;#333&quot;, 
+                                              font_size=12))))
+map_province.render(&quot;pyecharts_province_map.html&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 组合仪表盘，将所有图表放在一个HTML中
+from pyecharts.charts import Page
+page = Page(layout=Page.DraggablePageLayout)  # 可拖拽布局
+page.add(
+    line_month,
+    map_province,
+)
+page.render(&quot;pyecharts_dashboard.html&quot;)
+
+# Notebook中直接显示所有图表
+from IPython.display import display, HTML
+# 月度消费趋势（交互式折线图，支持缩放）
+display(line_month.render_notebook())
+
+# 省份消费热力图（悬浮显示数值）
+display(map_province.render_notebook())</code></pre><h3>教材代码单元</h3><pre><code>from pyecharts import options as opts
+from pyecharts.charts import Bar, Pie, Map, Line, Page
+from pyecharts.globals import ThemeType
+from IPython.display import display
+
+month_order = [f&quot;{i}月&quot; for i in range(1, 13)]
+
+# 月度消费总额（万元）
+monthly_amount = (
+    df.groupby(&quot;reg_month&quot;)[&quot;consume_amount&quot;]
+    .sum()
+    .reindex(month_order)
+)
+month_data = [
+    (k, round(v / 10000, 2))
+    for k, v in monthly_amount.items()
+]</code></pre><h3>教材代码单元</h3><pre><code># 省份消费总额（万元）并映射全称
+province_amount = df.groupby(&quot;province&quot;)[&quot;consume_amount&quot;].sum()
+
+province_mapping = {
+    &#x27;北京&#x27;: &#x27;北京市&#x27;, &#x27;天津&#x27;: &#x27;天津市&#x27;, &#x27;上海&#x27;: &#x27;上海市&#x27;, &#x27;重庆&#x27;: &#x27;重庆市&#x27;,
+    &#x27;河北&#x27;: &#x27;河北省&#x27;, &#x27;山西&#x27;: &#x27;山西省&#x27;, &#x27;辽宁&#x27;: &#x27;辽宁省&#x27;, &#x27;吉林&#x27;: &#x27;吉林省&#x27;,
+    &#x27;黑龙江&#x27;: &#x27;黑龙江省&#x27;, &#x27;江苏&#x27;: &#x27;江苏省&#x27;, &#x27;浙江&#x27;: &#x27;浙江省&#x27;, &#x27;安徽&#x27;: &#x27;安徽省&#x27;,
+    &#x27;福建&#x27;: &#x27;福建省&#x27;, &#x27;江西&#x27;: &#x27;江西省&#x27;, &#x27;山东&#x27;: &#x27;山东省&#x27;, &#x27;河南&#x27;: &#x27;河南省&#x27;,
+    &#x27;湖北&#x27;: &#x27;湖北省&#x27;, &#x27;湖南&#x27;: &#x27;湖南省&#x27;, &#x27;广东&#x27;: &#x27;广东省&#x27;, &#x27;海南&#x27;: &#x27;海南省&#x27;,
+    &#x27;四川&#x27;: &#x27;四川省&#x27;, &#x27;贵州&#x27;: &#x27;贵州省&#x27;, &#x27;云南&#x27;: &#x27;云南省&#x27;, &#x27;陕西&#x27;: &#x27;陕西省&#x27;,
+    &#x27;甘肃&#x27;: &#x27;甘肃省&#x27;, &#x27;青海&#x27;: &#x27;青海省&#x27;, &#x27;台湾&#x27;: &#x27;台湾省&#x27;,
+    &#x27;内蒙古&#x27;: &#x27;内蒙古自治区&#x27;, &#x27;广西&#x27;: &#x27;广西壮族自治区&#x27;,
+    &#x27;西藏&#x27;: &#x27;西藏自治区&#x27;, &#x27;宁夏&#x27;: &#x27;宁夏回族自治区&#x27;,
+    &#x27;新疆&#x27;: &#x27;新疆维吾尔自治区&#x27;, &#x27;香港&#x27;: &#x27;香港特别行政区&#x27;,
+    &#x27;澳门&#x27;: &#x27;澳门特别行政区&#x27;,
+}
+
+province_data = []
+for k, v in province_amount.items():
+    full_name = province_mapping.get(k, k)
+    province_data.append((full_name, round(v / 10000, 2)))</code></pre><h3>教材代码单元</h3><pre><code># 图表1：月度消费趋势
+line_month = Line(
+    init_opts=opts.InitOpts(
+        theme=ThemeType.MACARONS,
+        width=&quot;1000px&quot;, height=&quot;600px&quot;,)
+)
+
+x_months = [k for k, _ in month_data]
+y_values = [v for _, v in month_data]
+
+mark_point = opts.MarkPointOpts(
+    data=[
+        opts.MarkPointItem(type_=&quot;max&quot;, name=&quot;最大值&quot;),
+        opts.MarkPointItem(type_=&quot;min&quot;, name=&quot;最小值&quot;),]
+)
+mark_line = opts.MarkLineOpts(
+    data=[opts.MarkLineItem(type_=&quot;average&quot;, name=&quot;平均值&quot;)]
+)
+
+line_month.add_xaxis(x_months)
+line_month.add_yaxis(
+    series_name=&quot;消费总额（万元）&quot;,
+    y_axis=y_values,
+    markpoint_opts=mark_point,
+    markline_opts=mark_line,
+)
+
+datazoom_opt = opts.DataZoomOpts(range_start=0, range_end=100)
+title_style = opts.TextStyleOpts(font_size=16)
+
+line_month.set_global_opts(
+    title_opts=opts.TitleOpts(
+        title=&quot;月度消费总额趋势（含618/双11）&quot;,
+        title_textstyle_opts=title_style,),
+    xaxis_opts=opts.AxisOpts(name=&quot;月份&quot;),
+    yaxis_opts=opts.AxisOpts(name=&quot;消费总额（万元）&quot;),
+    datazoom_opts=[datazoom_opt],
+)
+
+line_month.render(&quot;pyecharts_month_trend.html&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 图表2：省份消费热力图
+map_province = Map(
+    init_opts=opts.InitOpts(
+        theme=ThemeType.MACARONS,
+        width=&quot;1000px&quot;, height=&quot;600px&quot;,)
+)
+
+max_value = max([v for _, v in province_data])
+min_value = min([v for _, v in province_data])
+label_opt = opts.LabelOpts(
+    is_show=True, color=&quot;#333&quot;, font_size=10, formatter=&quot;{b}&quot;,
+)
+itemstyle_opt = opts.ItemStyleOpts(
+    border_color=&quot;#111&quot;, border_width=0.5, area_color=&quot;#fff&quot;,
+)
+
+map_province.add(
+    series_name=&quot;消费总额（万元）&quot;, data_pair=province_data,
+    maptype=&quot;china&quot;, is_map_symbol_show=False,
+    label_opts=label_opt, itemstyle_opts=itemstyle_opt,
+)
+
+visualmap_opt = opts.VisualMapOpts(
+    max_=max_value, min_=min_value, is_piecewise=False,
+    range_color=[&quot;#FFE6E6&quot;, &quot;#FF0000&quot;],
+    textstyle_opts=opts.TextStyleOpts(font_weight=&quot;bold&quot;),
+    is_hover_link=True,
+)
+
+tooltip_opt = opts.TooltipOpts(
+    trigger=&quot;item&quot;, formatter=&quot;{b}&lt;br/&gt;消费总额: {c}万元&quot;,
+    background_color=&quot;rgba(255,255,255,0.9)&quot;, border_color=&quot;#ccc&quot;,
+    textstyle_opts=opts.TextStyleOpts(color=&quot;#333&quot;, font_size=12),
+)
+
+map_province.set_global_opts(
+    title_opts=opts.TitleOpts(
+        title=&quot;各省份消费总额热力图&quot;,
+        title_textstyle_opts=opts.TextStyleOpts(font_size=16),),
+    visualmap_opts=visualmap_opt,
+    tooltip_opts=tooltip_opt,
+)
+
+map_province.render(&quot;pyecharts_province_map.html&quot;)
+
+# 组合仪表盘
+page = Page(layout=Page.DraggablePageLayout)
+page.add(line_month, map_province)
+page.render(&quot;pyecharts_dashboard.html&quot;)
+
+#  Notebook显示
+display(line_month.render_notebook())
+display(map_province.render_notebook())</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

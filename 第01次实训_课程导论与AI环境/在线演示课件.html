@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第01次实训｜课程导论与AI环境（课件）</title><style>*{box-sizing:border-box}body{margin:0;color:#172f45;background:#eef3f6;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.7}a{color:#087388}button{font:inherit;cursor:pointer}.toolbar{position:sticky;top:0;z-index:3;background:#102f49;color:#fff;display:flex;gap:.6rem;align-items:center;padding:.55rem 1rem;flex-wrap:wrap}.toolbar button{border:1px solid #9bcbd2;background:transparent;color:white;border-radius:6px;padding:.2rem .7rem}.toolbar a{color:#bceff1}.progress{margin-left:auto}.deck{max-width:1200px;margin:auto;padding:1rem}.slide{background:white;border-radius:14px;margin:1rem auto;padding:clamp(1.3rem,3.5vw,3rem);min-height:60vh;box-shadow:0 4px 24px #17324d14}.slide h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.25}.slide h2{font-size:clamp(1.5rem,2.8vw,2.3rem);color:#125f70;line-height:1.3}.kicker{color:#ad681a;font-weight:bold;letter-spacing:.08em}.lead{font-size:1.18rem}.box{background:#eef8f7;border-left:5px solid #168575;padding:.8rem 1rem;margin:1rem 0}.warn{background:#fff6e8;border-left-color:#d6942d}.tip{background:#f0edff;border-left-color:#6b4ce6}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142b3d;color:#f4fafb;border-radius:8px;padding:1rem;line-height:1.5;font-size:.94rem}code{font-family:Consolas,monospace}details{background:#f0f6f9;padding:.6rem 1rem;border-radius:8px;margin:.6rem 0}.note{color:#506779}.small{font-size:.9rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.split>div{background:#f4f8fa;padding:1rem;border-radius:8px}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.cols3>div{background:#f4f8fa;padding:.8rem;border-radius:8px}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid #cbd5e0;padding:.5rem .8rem;text-align:left}th{background:#e8f0f6}ul,ol{margin:.4rem 0;padding-left:1.3rem}footer{max-width:1100px;margin:auto;padding:2rem;color:#536c7b}.hidden{display:none!important}@media(max-width:700px){.split,.cols3{grid-template-columns:1fr}.slide{min-height:45vh}}@media print{.toolbar{display:none}.slide{display:block!important;min-height:0;break-after:page;box-shadow:none}}</style></head><body><nav class="toolbar"><a href="本课导航.html">← 本课导航</a><button id="prev">← 上一页</button><button id="next">下一页 →</button><button id="mode">切换演示 / 全文</button><span id="page" class="progress"></span></nav><main class="deck">
+
+<section class="slide"><div class="kicker">实训导入</div><h2>第01次实训：课程导论与AI环境</h2><p class="lead">2标准学时 · 学生自主训练</p><div class="box"><strong>核心任务：</strong>独立完成环境配置、数据读取、订单唯一性检查和AI协作，并在雨课堂提交完整Notebook。</div><p>本次实训是01次理论的对应实践课。教师/助教在实训时段答疑和检查进度。</p></section>
+
+<section class="slide"><div class="kicker">实训地图</div><h2>本次实训你要完成</h2><table><tr><th>环节</th><th>任务</th><th>产出</th><th>建议时间</th></tr><tr><td>环节一</td><td>环境四件套验收</td><td>环境检查表</td><td>~25分钟</td></tr><tr><td>环节二</td><td>读取数据并探索</td><td>shape/info/describe输出</td><td>~20分钟</td></tr><tr><td>环节三</td><td>订单唯一性分析</td><td>重复检查+结论</td><td>~20分钟</td></tr><tr><td>环节四</td><td>提出并回答经济问题</td><td>问题+代码+结论</td><td>~20分钟</td></tr><tr><td>环节五</td><td>AI协作与核验</td><td>提示词+AI回复+核验</td><td>~15分钟</td></tr><tr><td>环节六</td><td>整理与提交</td><td>完整Notebook+说明</td><td>~20分钟</td></tr></table><div class="box warn"><strong>实训纪律：</strong>自己动手、遇到问题先自查、实在不行问同学再问教师。不要等别人做完复制粘贴——实训不考核"结果对不对"，考核"你有没有自己跑通"。</div></section>
+
+<section class="slide"><div class="kicker">理论回顾</div><h2>理论课你学了哪些</h2><p class="lead">先快速回顾01次理论的关键内容，再看实训怎么做。</p><div class="cols3"><div><strong>经济问题</strong><p class="small">宽泛问题→可测量的表述。观察单位、样本、指标。</p></div><div><strong>数据口径</strong><p class="small">分子÷分母。5000行≠5000个订单。口径不同，结果不同。</p></div><div><strong>AI边界</strong><p class="small">AI解释代码、建议修改。你决定和核验。密钥不泄露。</p></div></div></section>
+
+<section class="slide"><div class="kicker">理论回顾</div><h2>还记得核心代码吗</h2><pre><code>import pandas as pd
+df = pd.read_csv('数据/电商平台销售数据.csv')
+print('数据维度:', df.shape)               # (5000, 8)
+print('不同订单号:', df['order_id'].nunique())  # < 5000
+print('重复数:', df['order_id'].duplicated().sum())
+</code></pre><div class="box">如果你还记得这几行代码的含义，实训可以直接开始。如果不记得，先回去看理论课件的<a href="../第01次理论_课程导论与AI环境/在线演示课件.html">代码讲解部分</a>。</div></section>
+
+<!-- ====== 环节一：环境验收 ====== -->
+<section class="slide"><div class="kicker">实训环节一</div><h2>环境四件套验收</h2><p class="lead">四项独立检查。任何一项失败，先单独排查再继续。</p><p><strong>验收清单（每项通过后打勾）：</strong></p><table><tr><th>#</th><th>检查项</th><th>操作</th><th>通过标志</th><th>☐</th></tr><tr><td>1</td><td>Python</td><td>终端输入<code>python --version</code></td><td>版本≥3.9</td><td>☐</td></tr><tr><td>2</td><td>pandas</td><td>Notebook运行<code>import pandas</code></td><td>无报错</td><td>☐</td></tr><tr><td>3</td><td>工作目录</td><td>运行<code>import os; os.getcwd()</code></td><td>路径指向本课文件夹</td><td>☐</td></tr><tr><td>4</td><td>Cline</td><td>向Cline发"你好"</td><td>收到回复</td><td>☐</td></tr></table><div class="box tip"><strong>教师检查方式：</strong>走到你旁边，看你的屏幕。不是看你"勾没勾"，是看你真的跑通了没有。如果Cline暂不可用，先完成1-3，向教师报告。</div></section>
+
+<section class="slide"><div class="kicker">实训环节一</div><h2>排错决策树</h2><p class="lead">某个检查项没过？按这个流程走：</p><pre><code>检查失败
+│
+├─ Python版本不对 → 安装Python 3.9+（约10分钟，可以请同学帮看）
+├─ pandas报错 → pip install pandas（终端运行，约2分钟）
+├─ 工作目录不对 → VS Code "File→Open Folder"选本课文件夹
+├─ Cline不回复 → 检查API Key配置/网络/模型选择
+│
+└─ 多项目同时失败 → 举手，教师/助教过来帮你看</code></pre><div class="box warn"><strong>如果你在10分钟内无法解决：</strong>举手示意。不要一直自己闷头搞——教师来帮你看，3分钟可能就解决了。</div></section>
+
+<!-- ====== 环节二：数据探索 ====== -->
+<section class="slide"><div class="kicker">实训环节二</div><h2>读取数据并全面探索</h2><p class="lead">不只是看一眼shape——要把数据"扫描"一遍。</p><pre><code>import pandas as pd
+df = pd.read_csv('数据/电商平台销售数据.csv')
+
+# 1. 基本信息
+print('=== 形状 ===')
+print(df.shape)
+
+# 2. 列名和类型
+print('\n=== 列信息 ===')
+print(df.info())
+
+# 3. 前10行和后5行
+print('\n=== 前10行 ===')
+print(df.head(10))
+print('\n=== 后5行 ===')
+print(df.tail())
+
+# 4. 数值列统计
+print('\n=== 描述统计 ===')
+print(df.describe())</code></pre><div class="box"><strong>✅ 自查：</strong>shape是(5000,8)吗？info显示的数据类型合理吗？describe中有没有异常值（如负的amount、超出范围的rating）？</div></section>
+
+<section class="slide"><div class="kicker">实训环节二</div><h2>发现数据中的"意外"</h2><p class="lead">在探索过程中，记录你发现的所有不寻常之处：</p><table><tr><th>观察</th><th>你的发现</th><th>后续处理</th></tr><tr><td>amount有负数吗？</td><td>（运行后填写）</td><td>第07次课处理</td></tr><tr><td>rating的范围？</td><td>（运行后填写）</td><td>正常1-5？有0或6吗？</td></tr><tr><td>缺失值在哪里？</td><td>（运行后填写）</td><td>第07次课处理</td></tr><tr><td>order_date格式？</td><td>（运行后填写）</td><td>第06次课处理</td></tr></table><div class="box tip">不需要现在处理这些问题。你只需要<strong>发现并记录</strong>它们，后面的课会逐一教你怎么处理。</div></section>
+
+<!-- ====== 环节三：订单唯一性 ====== -->
+<section class="slide"><div class="kicker">实训环节三</div><h2>订单唯一性深度分析</h2><p class="lead">这是本课最重要的分析环节。不只是数重复，要理解重复的结构。</p><h3>第一步：统计</h3><pre><code>total = len(df)
+unique_orders = df['order_id'].nunique()
+dup_count = df['order_id'].duplicated().sum()
+dup_order_ids = df['order_id'].duplicated(keep=False).sum()
+
+print(f'总记录: {total}')
+print(f'独立订单: {unique_orders}')
+print(f'重复的记录: {dup_count}')
+print(f'涉及重复的总记录: {dup_order_ids}')
+print(f'平均每条重复订单出现: {dup_order_ids/(total-unique_orders):.1f}次')</code></pre><div class="box"><strong>✅ 自查：</strong>独立订单数 < 总记录数。重复记录占多少比例？平均每条重复订单出现几次？</div></section>
+
+<section class="slide"><div class="kicker">实训环节三</div><h2>查看重复的具体内容</h2><h3>第二步：抽查重复订单</h3><pre><code># 找出重复的order_id，选其中一个深入研究
+dup_ids = df['order_id'].value_counts()
+dup_ids = dup_ids[dup_ids > 1]  # 只保留出现多于1次的
+print(f'重复的订单编号数量: {len(dup_ids)}')
+print(f'\n出现次数最多的订单:')
+print(dup_ids.head(5))
+
+# 选一个出现最多的订单，看它的所有行
+top_dup_id = dup_ids.index[0]
+print(f'\n=== 订单 {top_dup_id} 的所有记录 ===')
+print(df[df['order_id'] == top_dup_id])</code></pre><div class="box"><strong>✅ 自查：</strong>同一订单的多条记录的amount是否相同？order_date是否相同？如果不相同，可能代表什么？</div></section>
+
+<section class="slide"><div class="kicker">实训环节三</div><h2>判断与记录</h2><p class="lead">在Notebook的"学生记录"区写下你的分析：</p><ol><li><strong>重复情况总结：</strong>5000条记录中有X条重复记录的编号，涉及Y个订单编号。</li><li><strong>重复特征：</strong>同一订单的多次出现，amount是否一致？日期是否一致？</li><li><strong>可能原因：</strong>你猜测这些重复是什么造成的？（至少列出2种可能性）</li><li><strong>你的处理决定：</strong>如果你要计算"平均订单金额"，你会去重吗？为什么？</li></ol><div class="box warn"><strong>关键：</strong>"我不知道为什么重复，所以我决定……"——即使你没想清楚为什么，也必须<strong>记录你的决定和理由</strong>。这是这门课的核心评分标准之一。</div></section>
+
+<!-- ====== 环节四：提出经济问题 ====== -->
+<section class="slide"><div class="kicker">实训环节四</div><h2>提出一个可回答的经济问题</h2><p class="lead">这是本课考察你"数据思维"的环节。</p><div class="box"><strong>要求：</strong>你的问题必须<strong>只能</strong>用本课数据文件的字段来回答。问题要有观察单位、样本范围、明确的指标。</div><p><strong>问题质量阶梯：</strong></p><table><tr><th>等级</th><th>示例</th><th>评价</th></tr><tr><td>基础</td><td>"amount的平均值是多少？"</td><td>能回答，但太简单</td></tr><tr><td>良好</td><td>"不同payment_method的记录数和平均amount是多少？"</td><td>有分组，有指标</td></tr><tr><td>优秀</td><td>"不同region的product_category构成有何差异？这能否反映地区消费偏好？"</td><td>有比较、有经济含义、有限制说明</td></tr></table></section>
+
+<section class="slide"><div class="kicker">实训环节四</div><h2>用自己的问题去分析</h2><p class="lead">根据你提出的问题，编写代码、输出结果、写出结论。</p><pre><code># 示例（请替换为你自己的分析）：
+# 问题：不同product_category的记录数和金额分布如何？
+
+print('=== 各品类记录数和金额 ===')
+cat_stats = df.groupby('product_category').agg(
+    记录数=('amount', 'count'),
+    总金额=('amount', 'sum'),
+    平均金额=('amount', 'mean')
+).sort_values('记录数', ascending=False)
+print(cat_stats)</code></pre><div class="box"><strong>✅ 自查：</strong><br>• 你的代码是否回答了你的问题？<br>• 输出的数字你都能解释吗？<br>• 你写了结论吗？结论有没有说明样本范围？</div></section>
+
+<section class="slide"><div class="kicker">实训环节四</div><h2>写出结论（范本）</h2><p class="lead">结论怎么写？参考这个模板：</p><div class="box tip"><strong>结论模板：</strong><br><br>在教材电商数据文件的5000条记录中，<em>[你的发现]</em>。其中<em>[关键数字]</em>。需要说明的是：<br>1. 数据来源为教材配套文件，地区和金额单位有待核实，不能推及总体；<br>2. 本分析以<em>[记录/订单]</em>为观察单位，未对重复订单做<em>[去重/保留]</em>处理；<br>3. <em>[其他你发现的局限]</em>。</div></section>
+
+<!-- ====== 环节五：AI协作 ====== -->
+<section class="slide"><div class="kicker">实训环节五</div><h2>AI协作：不只是让AI解释</h2><p class="lead">在理论课的基础上，实训的AI任务更进一步。</p><h3>场景一：让AI解释你的代码</h3><p>把你刚才写的分析代码发给Cline：</p><pre><code>请解释以下代码的每一步做了什么，以及输出结果的经济含义：
+[粘贴你写的groupby代码]
+
+用中文回答，不要修改文件。</code></pre></section>
+
+<section class="slide"><div class="kicker">实训环节五</div><h2>AI协作：让AI帮你改进</h2><h3>场景二：让AI提出改进</h3><pre><code>以下是我对电商数据的分析代码。请帮我检查：
+1. 有没有遗漏的处理步骤（如缺失值）？
+2. 代码是否可以更简洁？
+3. 结论的措辞是否超出了数据能支持的范围？
+
+[粘贴你的代码和结论]
+
+只给建议，不要修改文件。</code></pre><div class="box"><strong>✅ 自查：</strong><br>• AI的建议合理吗？哪些你接受，哪些你不接受？<br>• AI有没有提到你没想到的问题？</div></section>
+
+<section class="slide"><div class="kicker">实训环节五</div><h2>记录AI协作</h2><p class="lead">在Notebook记录区写下完整的AI协作过程：</p><pre><code>## AI协作记录
+### 提示词1：[粘贴你发给Cline的原话]
+### AI回复要点：[摘录核心内容，2-3句话]
+### 我的核验：[AI说得对吗？有遗漏吗？]
+
+### 提示词2：[如果追问了，记录第二轮]
+### AI回复要点：[……]
+### 我采取的行动：[接受/拒绝/修改后接受]
+### 最终代码变化：[你改了哪一行？为什么？]</code></pre><div class="box tip"><strong>评分标准：</strong>不考核"AI说得好不好"，考核"你有没有认真读AI的回复、有没有自己判断"。即使你全部拒绝了AI的建议，只要理由合理，也是满分。</div></section>
+
+<!-- ====== 环节六：整理提交 ====== -->
+<section class="slide"><div class="kicker">实训环节六</div><h2>整理你的Notebook</h2><p class="lead">提交前，确保Notebook清晰可读。</p><table><tr><th>#</th><th>整理项</th><th>说明</th></tr><tr><td>1</td><td>所有cell有输出</td><td>Restart & Run All，确认没有空cell</td></tr><tr><td>2</td><td>关键结论用markdown写</td><td>不要只在代码注释里写结论</td></tr><tr><td>3</td><td>"学生记录"区填满</td><td>数据口径、核验过程、AI协作、局限</td></tr><tr><td>4</td><td>没有报错信息</td><td>红色报错影响阅读，修掉或说明</td></tr><tr><td>5</td><td>没有API密钥</td><td>全文搜索无密钥字符</td></tr></table><div class="box warn"><strong>文件名建议：</strong><code>20240001_张三_第01次实训.ipynb</code></div></section>
+
+<section class="slide"><div class="kicker">实训环节六</div><h2>提交内容清单</h2><p class="lead">通过雨课堂提交以下内容：</p><ol><li><strong>完成的Notebook（.ipynb文件）</strong><br><small>含所有练习的输出、环境检查表、订单唯一性分析、自主问题和代码、AI协作记录</small></li><li><strong>结果说明（100-300字）</strong>（可写在Notebook末尾或雨课堂文本框中）<br><small>包含：分析了什么数据、用了什么方法、发现了什么、有什么局限</small></li></ol><div class="box"><strong>示例说明：</strong>"在教材电商数据文件的5000条记录中，我分析了不同产品品类的记录数量分布。发现[品类A]的记录最多（X条），[品类B]最少（Y条）。分析以记录为观察单位，未对重复订单去重；数据来源和货币单位待核实，结果不能推及总体。"</div></section>
+
+<section class="slide"><div class="kicker">常见错误</div><h2>之前学生容易踩的坑</h2><div class="box warn"><strong>坑1：</strong>环境没确认就跑代码 → 路径不对，数据读不到，把所有cell跑红了</div><div class="box warn"><strong>坑2：</strong>重复检查做完了，但"重复"这个词在结论里没出现 → 教师不知道你意识到了这个关键问题</div><div class="box warn"><strong>坑3：</strong>向AI发了一堆问题但不记录 → 协作记录是空的，这部分的分数就没有了</div><div class="box warn"><strong>坑4：</strong>结论写了"该地区居民消费水平……" → 教材数据不代表居民，这句话会被扣分</div></section>
+
+<section class="slide"><div class="kicker">完成标准</div><h2>本次实训评分标准</h2><table><tr><th>评分维度</th><th>满分</th><th>评分说明</th></tr><tr><td>环境验收通过</td><td>10</td><td>四项检查全部完成，或有正当理由说明哪项暂未通过</td></tr><tr><td>数据读取与探索</td><td>15</td><td>shape/info/describe三项齐全，输出正确</td></tr><tr><td>订单唯一性分析</td><td>25</td><td>统计正确、抽查了具体内容、有分析文字</td></tr><tr><td>自主问题与分析</td><td>25</td><td>问题明确可答、代码正确、结论含样本限制</td></tr><tr><td>AI协作记录</td><td>15</td><td>提示词原文、AI回复要点、人工核验</td></tr><tr><td>整体表达与规范</td><td>10</td><td>Notebook整洁、结论清晰、无密钥泄露</td></tr></table></section>
+
+<section class="slide"><div class="kicker">时间管理</div><h2>120分钟怎么分配</h2><table><tr><th>时间</th><th>做什么</th><th>关键动作</th></tr><tr><td>0-5分钟</td><td>打开材料，阅读本课件</td><td>了解六个环节</td></tr><tr><td>5-30分钟</td><td>环节一：环境验收</td><td>四件套逐一检查，有问题举手</td></tr><tr><td>30-50分钟</td><td>环节二+三：数据探索+订单分析</td><td>这是核心，输出要完整</td></tr><tr><td>50-70分钟</td><td>环节四：自主问题</td><td>想一个漂亮的问题，写完代码和结论</td></tr><tr><td>70-85分钟</td><td>环节五：AI协作</td><td>发提示词、审回复、记录</td></tr><tr><td>85-105分钟</td><td>环节六：整理提交</td><td>Restart & Run All，检查后提交</td></tr><tr><td>105-120分钟</td><td>缓冲</td><td>处理意外、优化内容、提前完成可离开</td></tr></table></section>
+
+<section class="slide"><div class="kicker">课后</div><h2>下次实训预告</h2><p class="lead">第02次实训：数据类型与数据结构</p><ul><li>构造3条虚构订单，用字典和列表表示</li><li>理解字符串、数值、列表、字典的区别</li><li>让AI解释一次类型错误并自己修复</li></ul><div class="box tip"><strong>提前准备：</strong>在理论课之后、实训课之前，打开学生Notebook看一遍任务。不用提前做，但心里有数效率会高很多。</div><p><a href="上机材料.html">打开分步上机材料</a> · <a href="常见问题.html">常见问题与排错</a></p></section>
+
+</main><footer>经济大数据分析本科课程｜参考郭峰教材配套数据；教学示例仅对所附文件有效。</footer><script>const slides=[...document.querySelectorAll('.slide')];let index=0;let present=false;const indicator=document.querySelector('#page');function show(){slides.forEach((s,i)=>s.classList.toggle('hidden',present&&i!==index));indicator.textContent=present?(index+1)+' / '+slides.length:'浏览模式 · '+slides.length+'页';}function go(d){if(!present){present=true;index=0}else index=Math.max(0,Math.min(slides.length-1,index+d));show();window.scrollTo(0,0)}document.querySelector('#prev').onclick=()=>go(-1);document.querySelector('#next').onclick=()=>go(1);document.querySelector('#mode').onclick=()=>{present=!present;show();window.scrollTo(0,0)};document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}if(e.key==='Escape'){present=false;show()}});show();</script></body></html>

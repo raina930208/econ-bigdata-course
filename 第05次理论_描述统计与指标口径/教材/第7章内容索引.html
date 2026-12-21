@@ -1,0 +1,561 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第7章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第7章内容索引</h1></header><main><section><p>来源：第7章_Pandas数据处理入门.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第7章_Pandas数据处理入门.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第7章-Pandas数据处理入门"><h2>第7章 Pandas数据处理入门</h2><h3>教材说明</h3><pre><code>本章目录：    
+7.1 Pandas数据类型简介    
+7.2 数据框常用操作    
+7.3 特殊类型数据处理    
+7.4 数据预处理    
+7.5 实战案例一：某电商平台销售数据清洗    
+7.6 实战案例二：某电影票房数据清洗</code></pre></section><section id="7.1-Pandas数据类型简介"><h2>7.1 Pandas数据类型简介</h2></section><section id="7.1.1-Pandas简介"><h2>7.1.1 Pandas简介</h2><h3>教材代码单元</h3><pre><code># 导入Pandas模块并查看其版本号
+import pandas as pd 
+pd.__version__</code></pre><h3>教材代码单元</h3><pre><code># 导入NumPy模块并查看其版本号
+import numpy as np 
+np.__version__</code></pre></section><section id="7.1.2-序列"><h2>7.1.2 序列</h2><h3>教材说明</h3><pre><code>【例7-1】通过列表或数组直接创建Pandas序列。</code></pre><h3>教材代码单元</h3><pre><code># 通过列表创建Pandas序列
+s1 = pd.Series([4, 5, 6, 7])
+s1</code></pre><h3>教材代码单元</h3><pre><code># 通过数组创建Pandas序列
+arr = np.array([4, 5, 6, 7])
+s1 = pd.Series(arr)
+s1</code></pre><h3>教材说明</h3><pre><code>【例7-2】获取Pandas序列的数组值和索引对象。</code></pre><h3>教材代码单元</h3><pre><code># 获取Pandas序列的数组值
+s1.array</code></pre><h3>教材代码单元</h3><pre><code># 获取Pandas序列的索引
+s1.index</code></pre><h3>教材说明</h3><pre><code>【例7-3】创建一个带有索引的Pandas序列，用标签指定各个数据点。</code></pre><h3>教材代码单元</h3><pre><code>s2 = pd.Series([4, 5, 6, 7], index=[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;])
+s2</code></pre><h3>教材代码单元</h3><pre><code>s2.index</code></pre><h3>教材说明</h3><pre><code>【例7-4】Pandas序列的索引访问。</code></pre><h3>教材代码单元</h3><pre><code># 通过索引选择某个值
+s2[&#x27;a&#x27;]</code></pre><h3>教材代码单元</h3><pre><code># 通过索引改变原值
+s2[&#x27;b&#x27;]=10
+s2</code></pre><h3>教材说明</h3><pre><code>【例7-5】Pandas序列的运算。</code></pre><h3>教材代码单元</h3><pre><code># 布尔型过滤
+s2[s2&gt;6]</code></pre><h3>教材代码单元</h3><pre><code># 标量乘法
+s2 * 2</code></pre><h3>教材代码单元</h3><pre><code># 应用数学函数
+np.exp(s2)</code></pre></section><section id="7.1.3-数据框"><h2>7.1.3 数据框</h2><h3>教材说明</h3><pre><code>【例7-6】 通过一维数组、元组、列表、字典创建单列数据框。</code></pre><h3>教材代码单元</h3><pre><code># 通过一维数组创建数据框
+df1 = pd.DataFrame(np.array([11, 12, 13, 14, 15]), columns=[&#x27;number&#x27;])
+print(df1)</code></pre><h3>教材代码单元</h3><pre><code># 通过元组创建数据框
+df2 = pd.DataFrame((1, 2, 3, 4, 5), columns=[&#x27;number&#x27;])
+print(df2)</code></pre><h3>教材代码单元</h3><pre><code># 通过列表创建数据框
+df3 = pd.DataFrame([6, 7, 8, 9, 10], columns=[&#x27;number&#x27;])
+print(df3)</code></pre><h3>教材代码单元</h3><pre><code># 通过字典创建数据框
+# 注意字典的键就是列名，无需额外指定列名，但可以指定索引
+df4 = pd.DataFrame({&#x27;A&#x27;: [16, 17, 18, 19, 20]}, index=list(&#x27;abcde&#x27;))
+print(df4)</code></pre><h3>教材说明</h3><pre><code>【例7-7】通过二维数组创建数据框。</code></pre><h3>教材代码单元</h3><pre><code># 生成时间序列
+np.random.seed(0)
+dates = pd.date_range(&#x27;20130101&#x27;, periods=6)
+df = pd.DataFrame(np.random.randn(6, 4), index=dates, columns=list(&#x27;ABCD&#x27;))
+df</code></pre><h3>教材代码单元</h3><pre><code># 不指定索引和列名，系统默认自动编号
+df = pd.DataFrame(np.random.rand(6, 4))  
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-8】通过字典创建多列数据框。</code></pre><h3>教材代码单元</h3><pre><code># 首先创建一个字典
+data = {
+    &#x27;Name&#x27;: [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Evane&#x27;],
+    &#x27;Age&#x27;: [25, 30, 35, 40, 45],
+    &#x27;Gender&#x27;: [&#x27;Female&#x27;, &#x27;Male&#x27;, &#x27;Male&#x27;, &#x27;Male&#x27;, &#x27;Female&#x27;],
+    &#x27;Salary&#x27;: [5000, 6000, 7000, 8000, 9000],
+    &#x27;Performance&#x27;: [4.5, 3.8, 4.2, 4.0, 4.7],
+    &#x27;City&#x27;: [&#x27;New York&#x27;, &#x27;Los Angeles&#x27;, &#x27;Chicago&#x27;, &#x27;Houston&#x27;, &#x27;Phoenix&#x27;],
+}</code></pre><h3>教材代码单元</h3><pre><code># 通过字典创建数据框
+df = pd.DataFrame(data, index=[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;])
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-9】数据框保存为不同格式文件。</code></pre><h3>教材代码单元</h3><pre><code># 定义文件路径
+path = &quot;D:/Python/Python教材/数据与结果/第7章/&quot;
+
+# 保存为CSV文件
+df.to_csv(path + &#x27;data.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;, index=False)
+
+# 保存为Excel文件
+df.to_excel(path + &#x27;data.xlsx&#x27;, index=False)
+
+# 保存为Stata文件
+df.to_stata(path + &#x27;data.dta&#x27;, write_index=False)</code></pre><h3>教材说明</h3><pre><code>【例7-10】分别读取例7-9保存的CSV、Excel和Stata文件。</code></pre><h3>教材代码单元</h3><pre><code># 读取CSV文件
+df1 = pd.read_csv(path + &#x27;data.csv&#x27;, encoding=&#x27;utf-8&#x27;)
+print(df1)</code></pre><h3>教材代码单元</h3><pre><code># 读取Excel文件
+df2 = pd.read_excel(path + &#x27;data.xlsx&#x27;)
+print(df2)</code></pre><h3>教材代码单元</h3><pre><code># 读取Stata文件
+df3 = pd.read_stata(path + &#x27;data.dta&#x27;)
+print(df3)</code></pre></section><section id="7.2-数据框常用操作"><h2>7.2 数据框常用操作</h2></section><section id="7.2.1-查看数据"><h2>7.2.1 查看数据</h2><h3>教材说明</h3><pre><code>【例7-11】读取电影票房数据，并查看部分原始数据。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd 
+import numpy as np
+
+path = &quot;D:/Python/Python教材/数据与结果/第7章/&quot;
+df = pd.read_csv(path + &#x27;电影/电影data.csv&#x27;, encoding=&#x27;gbk&#x27;)
+print(df.head(3))       # 查看开头3行，如果不填数字，默认5行
+print(df.tail(3))		# 查看末尾3行，如果不填数字，默认5行
+print(df.sample(3))		# 随机查看3行，如果不填数字，默认5行</code></pre><h3>教材说明</h3><pre><code>【例7-12】查看常见统计量。</code></pre><h3>教材代码单元</h3><pre><code>print(df.shape)        # 查看数据形状</code></pre><h3>教材代码单元</h3><pre><code>print(df.info())	   # 查看基本信息</code></pre><h3>教材代码单元</h3><pre><code># 顺序展示数据框的所有列名，输出结果可以使用for语句遍历
+df.columns</code></pre><h3>教材代码单元</h3><pre><code># 顺序输出数据框的索引，输出结果可以使用for语句遍历
+df.index</code></pre></section><section id="7.2.2-选择数据"><h2>7.2.2 选择数据</h2><h3>教材说明</h3><pre><code>【例7-13】数据框选择单列或多列数据。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个 DataFrame
+data = {
+    &#x27;Name&#x27;: [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Evane&#x27;],
+    &#x27;Age&#x27;: [25, 30, 35, 40, 45],
+    &#x27;Salary&#x27;: [5000, 6000, 7000, 8000, 9000],
+    &#x27;Department&#x27;: [&#x27;HR&#x27;, &#x27;Finance&#x27;, &#x27;IT&#x27;, &#x27;Marketing&#x27;, &#x27;Sales&#x27;],
+    &#x27;HireDate&#x27;: [&#x27;2021-01-01&#x27;, &#x27;2021-02-01&#x27;, &#x27;2021-03-11&#x27;,  &#x27;2021-05-01&#x27;, &#x27;2021-06-24&#x27;],
+    &#x27;Performance&#x27;: [4.5, 3.8, 4.2, 4.0, 4.7],
+}
+df = pd.DataFrame(data, index=[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;])
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 选择单列：返回序列
+ages = df[&#x27;Age&#x27;]
+print(ages)</code></pre><h3>教材代码单元</h3><pre><code># 选择多列：返回数据框
+subset = df[[&#x27;Name&#x27;, &#x27;Salary&#x27;]]
+print(subset)</code></pre><h3>教材说明</h3><pre><code>【例7-14】数据框基于loc方法选择数据。</code></pre><h3>教材代码单元</h3><pre><code># 选择单行
+print(df.loc[&#x27;A&#x27;])  # 选择索引为A的行</code></pre><h3>教材代码单元</h3><pre><code># 选择多行
+print(df.loc[[&#x27;B&#x27;, &#x27;C&#x27;]])  # 选择索引为B和C的行</code></pre><h3>教材代码单元</h3><pre><code># 选择行和列
+print(df.loc[&#x27;D&#x27;, &#x27;Name&#x27;])  # 选择行索引为D，列名为Name的单元格</code></pre><h3>教材代码单元</h3><pre><code># 使用切片选择行
+print(df.loc[&#x27;A&#x27;:&#x27;C&#x27;])  # 选择索引为A到C的行</code></pre><h3>教材代码单元</h3><pre><code># 切片选择多行和多列
+subset = df.loc[&#x27;A&#x27;:&#x27;E&#x27;, [&#x27;Name&#x27;, &#x27;Age&#x27;]]  # 选择第1到第5行，Name和Age列
+print(subset)</code></pre><h3>教材代码单元</h3><pre><code># 选择多行和多列
+# 选择索引为A和B的行和列&#x27;Name&#x27;和&#x27;Age&#x27;
+print(df.loc[[&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;Name&#x27;, &#x27;Age&#x27;]])</code></pre><h3>教材说明</h3><pre><code>【例7-15】数据框基于iloc方法选择数据。</code></pre><h3>教材代码单元</h3><pre><code># 选择单行
+print(df.iloc[0])  # 选择第0行</code></pre><h3>教材代码单元</h3><pre><code># 选择多行
+print(df.iloc[[0, 2]])  # 选择第0行和第2行</code></pre><h3>教材代码单元</h3><pre><code># 选择行和列
+print(df.iloc[0, 1])  # 选择第0行和第1列</code></pre><h3>教材代码单元</h3><pre><code># 使用切片选择行
+print(df.iloc[0:3, 0:2])</code></pre><h3>教材说明</h3><pre><code>【例7-16】数据框基于条件选择数据。</code></pre><h3>教材代码单元</h3><pre><code># 选择列Age中大于30的行
+print(df[df[&#x27;Age&#x27;] &gt; 30])</code></pre><h3>教材代码单元</h3><pre><code># 过滤出列Age不大于30的行
+print(df[~(df[&#x27;Age&#x27;] &gt; 30)])</code></pre><h3>教材代码单元</h3><pre><code># 选择列Age中大于30且Salary小于8000的行
+print(df[(df[&#x27;Age&#x27;] &gt; 30) &amp; (df[&#x27;Salary&#x27;] &lt; 8000)])</code></pre><h3>教材代码单元</h3><pre><code># 使用isin()方法选择特定值
+print(df[df[&#x27;Name&#x27;].isin([&#x27;Alice&#x27;, &#x27;Bob&#x27;])])</code></pre></section><section id="7.2.3-增加数据"><h2>7.2.3 增加数据</h2><h3>教材说明</h3><pre><code>【例7-17】数据框添加新列。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个 DataFrame
+data = {
+    &#x27;Name&#x27;: [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Evane&#x27;],
+    &#x27;Age&#x27;: [25, 30, 35, 40, 45],
+    &#x27;Salary&#x27;: [5000, 6000, 7000, 8000, 9000],
+    &#x27;Performance&#x27;: [4.5, 3.8, 4.2, 4.0, 4.7],
+}
+df = pd.DataFrame(data, index=[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;])</code></pre><h3>教材代码单元</h3><pre><code># 添加City列
+df[&#x27;City&#x27;] = [&#x27;New York&#x27;, &#x27;Los Angeles&#x27;, &#x27;Chicago&#x27;, &#x27;Houston&#x27;, &#x27;Phoenix&#x27;]
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 添加Bonus列
+df[&#x27;Bonus&#x27;] = df[&#x27;Performance&#x27;] * 1000    # 每绩效分奖励1000元
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-18】数据框添加新行。</code></pre><h3>教材代码单元</h3><pre><code>new_row = {&#x27;Name&#x27;: &#x27;David&#x27;, &#x27;Age&#x27;: 32, &#x27;Salary&#x27;: 9000, &#x27;City&#x27;: 
+           &#x27;New York&#x27;, &#x27;Performance&#x27;: 4.5, &#x27;Bonus&#x27;: 4500.0}
+new_df = pd.DataFrame([new_row])    # 将新行转换为数据框类型
+df = pd.concat([df, new_df], ignore_index=True) # ignore_index=True 重新生成索引
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-19】使用np.where()根据条件创建新列。</code></pre><h3>教材代码单元</h3><pre><code># 创建数据框
+data = {
+    &quot;Name&quot;: [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;, &quot;David&quot;, &quot;Evane&quot;],
+    &quot;Score&quot;: [85, 90, 55, 72, 60],
+    &quot;Age&quot;: [20, 25, 18, 30, 22]
+}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 将Score列中大于等于60分的标记为 &quot;Pass&quot;，否则标记为&quot;Fail&quot;。
+df[&#x27;Grade&#x27;] = np.where(df[&#x27;Score&#x27;]&gt;=60, &#x27;Pass&#x27;, &#x27;Fail&#x27;)
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-20】使用np.select()方法基于多条件创建新列。</code></pre><h3>教材代码单元</h3><pre><code>conditions = [
+    df[&quot;Score&quot;] &gt;= 90,   # 条件1
+    df[&quot;Score&quot;] &gt;= 80,   # 条件2
+    df[&quot;Score&quot;] &gt;= 70    # 条件3
+]
+choices = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
+
+# 默认值为&quot;D&quot;
+df[&quot;Grade&quot;] = np.select(conditions, choices, default=&quot;D&quot;)
+print(df)</code></pre></section><section id="7.2.4-修改数据"><h2>7.2.4 修改数据</h2><h3>教材说明</h3><pre><code>【例7-21】数据框修改列名。</code></pre><h3>教材代码单元</h3><pre><code>data = {
+    &quot;Name&quot;: [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;, &quot;David&quot;, &quot;Evane&quot;],
+    &quot;Score&quot;: [85, 90, 55, 72, 60],
+    &quot;Age&quot;: [20, 25, 18, 30, 22]
+}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 修改列名
+df.rename(columns={&#x27;Name&#x27;: &#x27;Full_Name&#x27;}, inplace=True)
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-22】基于上例中的数据，修改特定单元格的值。</code></pre><h3>教材代码单元</h3><pre><code># 修改特定单元格
+df.loc[0, &#x27;Age&#x27;] = 25
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 替换特定值
+df.loc[df[&#x27;Age&#x27;] == 30, &#x27;Score&#x27;] = 80
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 修改整列数据
+df[&#x27;Score&#x27;] = df[&#x27;Score&#x27;] +5 
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-23】修改数据的索引。</code></pre><h3>教材代码单元</h3><pre><code># 修改索引
+df.index = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;]
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 将某列设置为索引
+df.set_index(&#x27;Full_Name&#x27;, inplace=True)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 重置索引（默认整数索引）
+df.reset_index(inplace=True, drop=False) # drop=False表示保留原来的索引
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-24】修改某列的数据类型。</code></pre><h3>教材代码单元</h3><pre><code># 将Age列的数据类型转换为字符串
+df[&#x27;Age&#x27;] = df[&#x27;Age&#x27;].astype(str)     
+print(df.dtypes)</code></pre><h3>教材代码单元</h3><pre><code># 将Age列的数据类型转换为整型
+df[&#x27;Age&#x27;] = df[&#x27;Age&#x27;].astype(int)   
+print(df.dtypes)</code></pre></section><section id="7.2.5-删除数据"><h2>7.2.5 删除数据</h2><h3>教材说明</h3><pre><code>【例7-25】数据框删除单列或多列操作。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个数据框
+data = {
+    &#x27;Name&#x27;: [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Evane&#x27;],
+    &#x27;Age&#x27;: [25, 30, 35, 40, 45],
+    &#x27;Salary&#x27;: [5000, 6000, 7000, 8000, 9000],
+    &#x27;Department&#x27;: [&#x27;HR&#x27;, &#x27;Finance&#x27;, &#x27;IT&#x27;, &#x27;Marketing&#x27;, &#x27;Sales&#x27;],
+    &#x27;HireDate&#x27;: [&#x27;2021-01-01&#x27;, &#x27;2021-02-01&#x27;, &#x27;2021-03-11&#x27;,  &#x27;2021-05-01&#x27;, &#x27;2021-06-24&#x27;],
+    &#x27;Performance&#x27;: [4.5, 3.8, 4.2, 4.0, 4.7],
+}
+df = pd.DataFrame(data, index=[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;])
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 删除单列
+df.drop(&#x27;Department&#x27;, axis=1, inplace=True)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 删除多列
+df.drop([&#x27;Age&#x27;, &#x27;HireDate&#x27;], axis=1, inplace=True)
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-26】数据框删除单行或多行操作。</code></pre><h3>教材代码单元</h3><pre><code># 删除单行
+df.drop(&#x27;A&#x27;, axis=0, inplace=True)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 删除多行
+df.drop([&#x27;C&#x27;, &#x27;D&#x27;], axis=0, inplace=True)
+print(df)</code></pre></section><section id="7.3-特殊类型数据处理"><h2>7.3 特殊类型数据处理</h2></section><section id="7.3.1-字符串类型数据"><h2>7.3.1 字符串类型数据</h2><h3>教材说明</h3><pre><code>【例7-27】将某列数据类型转换为字符串类型。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd 
+import numpy as np 
+
+df = pd.DataFrame({&quot;num&quot;: [1, 2, 3, 45]})
+# 转换为string类型（避免object类型潜在问题）
+df[&#x27;num&#x27;] = df[&#x27;num&#x27;].astype(&quot;string&quot;)
+
+# 也可以在创建时指定数据类型
+s = pd.Series([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], dtype=&quot;string&quot;)</code></pre><h3>教材说明</h3><pre><code>【例7-28】对数据框的字符串进行基本操作。</code></pre><h3>教材代码单元</h3><pre><code>df = pd.DataFrame({&#x27;text&#x27;: [&#x27;  Hello World!  &#x27;, &#x27;pandas is GREAT&#x27;, &#x27;Python 3.9&#x27;]})
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 小写转换
+df[&#x27;lower&#x27;] = df[&#x27;text&#x27;].str.lower()
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 大写转换
+df[&#x27;upper&#x27;] = df[&#x27;text&#x27;].str.upper()
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 移除字符串首尾空白
+df[&#x27;strip&#x27;] = df[&#x27;text&#x27;].str.strip()
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 计算字符串长度
+df[&#x27;length&#x27;] = df[&#x27;text&#x27;].str.len()</code></pre><h3>教材代码单元</h3><pre><code># 计算指定字符串个数
+df[&#x27;count&#x27;] = df[&#x27;text&#x27;].str.count(&#x27;a&#x27;)
+
+# 查找子字符串索引
+df[&#x27;find&#x27;] = df[&#x27;text&#x27;].str.find(&#x27;o&#x27;)
+print(df[[&#x27;text&#x27;, &#x27;length&#x27;, &#x27;count&#x27;, &#x27;find&#x27;]])</code></pre><h3>教材说明</h3><pre><code>【例7-29】Pandas字符串的拆分与拼接操作。</code></pre><h3>教材代码单元</h3><pre><code>df = pd.DataFrame({&#x27;text&#x27;: [&#x27;  Hello World!  &#x27;, &#x27;pandas is GREAT&#x27;, &#x27;Python 3.9&#x27;]})
+
+# 通过空格拆分字符串
+df[&#x27;split&#x27;] = df[&#x27;text&#x27;].str.split(&#x27; &#x27;)
+
+# 通过下划线拼接字符串
+df[&#x27;join&#x27;] = df[&#x27;split&#x27;].str.join(&#x27;_&#x27;)
+
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-30】Pandas中提取子字符串操作。</code></pre><h3>教材代码单元</h3><pre><code>df = pd.DataFrame({&#x27;text&#x27;: [&#x27;  Hello World!  &#x27;, &#x27;pandas is GREAT&#x27;, &#x27;Python 3.9&#x27;]})
+
+# 提取子字符串
+df[&#x27;substring&#x27;] = df[&#x27;text&#x27;].str[2:7]  # 提取索引为2到6的字符
+
+# 使用 slice 提取子字符串
+df[&#x27;slice&#x27;] = df[&#x27;text&#x27;].str.slice(2, 7)
+
+# 使用get方法获取指定列的数据
+df[&#x27;get&#x27;] = df[&#x27;text&#x27;].str.get(2)  # 获取索引为2的字符
+
+# 替换子字符串
+df[&#x27;replace&#x27;] = df[&#x27;text&#x27;].str.replace(&#x27;Hello&#x27;, &#x27;Hi&#x27;)
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-31】Pandas字符串的匹配操作。</code></pre><h3>教材代码单元</h3><pre><code>df = pd.DataFrame({&#x27;text&#x27;: [&#x27;  Hello World!  &#x27;, &#x27;pandas is GREAT&#x27;, &#x27;Python 3.9&#x27;]})
+
+# 检查是否包含子字符串pandas
+df[&#x27;contains&#x27;] = df[&#x27;text&#x27;].str.contains(&#x27;pandas&#x27;)
+
+# 检查是否以特定字符串开始或结束
+df[&#x27;startswith&#x27;] = df[&#x27;text&#x27;].str.startswith(&#x27;pandas&#x27;)
+df[&#x27;endswith&#x27;] = df[&#x27;text&#x27;].str.endswith(&#x27;3.9&#x27;)
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-32】Pandas字符串的格式化操作。</code></pre><h3>教材代码单元</h3><pre><code>df = pd.DataFrame({&#x27;text&#x27;: [&#x27;Email&#x27;, &#x27;Contactr&#x27;]})
+# 使用 zfill 在左侧填充零
+df[&#x27;zfill&#x27;] = df[&#x27;text&#x27;].str.zfill(10)
+
+# 使用 pad 在两侧填充字符
+df[&#x27;pad&#x27;] = df[&#x27;text&#x27;].str.pad(10, fillchar=&#x27;*&#x27;)
+
+# 居中对齐字符串
+df[&#x27;center&#x27;] = df[&#x27;text&#x27;].str.center(10, &#x27;#&#x27;)
+
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-33】使用正则表达式处理Pandas字符串。</code></pre><h3>教材代码单元</h3><pre><code>df = pd.DataFrame({&#x27;text&#x27;:
+                   [&#x27;Email: user1@example.com&#x27;, &#x27;Contact: user2@test.org&#x27;]})
+# 使用正则表达式提取子字符串：提取邮箱地址
+df[&#x27;email&#x27;] = df[&#x27;text&#x27;].str.extract(r&#x27;([\w\.-]+@[\w\.-]+)&#x27;)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 使用正则表达式替换字符串：将所有邮箱替换为匿名值
+df[&#x27;anonymized&#x27;] = df[&#x27;text&#x27;].str.replace(r&#x27;[\w\.-]+@[\w\.-]+&#x27;,
+                                          &#x27;[hidden]&#x27;, regex = True)
+# regex=True 参数在替换中启用了正则表达式
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 使用正则表达式查找所有匹配的子字符串：查找所有邮箱
+df[&#x27;emails&#x27;] = df[&#x27;text&#x27;].str.findall(r&#x27;[\w\.-]+@[\w\.-]+&#x27;)
+print(df)</code></pre></section><section id="7.3.2-日期类型数据"><h2>7.3.2 日期类型数据</h2><h3>教材说明</h3><pre><code>【例7-34】使用pd.to_datetime()函数进行日期格式转换。</code></pre><h3>教材代码单元</h3><pre><code># 单个字符串
+date_str = &#x27;2024-04-27&#x27;
+ts = pd.to_datetime(date_str)
+print(ts)</code></pre><h3>教材代码单元</h3><pre><code># 列表或序列 (format=mixed表示日期字符串格式不统一)
+# 注意: None 或无法解析的字符串会被转换为 NaT(Not a Time)
+date_list = [&#x27;2024-01-01&#x27;, &#x27;2024-01-05&#x27;, &#x27;2024-01-10&#x27;, None, &#x27;2024/01/20&#x27;]
+dt_index = pd.to_datetime(date_list, format=&#x27;mixed&#x27;)	
+print(dt_index)</code></pre><h3>教材代码单元</h3><pre><code># 处理非标准格式(使用format参数)
+weird_format = [&#x27;10-Mar-2024&#x27;, &#x27;15-Apr-2024&#x27;]
+dt_index_formatted = pd.to_datetime(weird_format, format=&#x27;%d-%b-%Y&#x27;)
+print(dt_index_formatted)</code></pre><h3>教材代码单元</h3><pre><code># 从数据框的多个列组合(例如年,月,日)转换
+df_ymd = pd.DataFrame({&#x27;year&#x27;: [2023, 2024], &#x27;month&#x27;: [12, 1], &#x27;day&#x27;: [31, 1]})
+df_ymd[&#x27;date&#x27;] = pd.to_datetime(df_ymd)
+print(df_ymd)</code></pre><h3>教材代码单元</h3><pre><code># 错误处理
+mixed_dates = [&#x27;2024-04-27&#x27;, &#x27;invalid_date&#x27;, &#x27;2024-04-29&#x27;]
+dt_coerce = pd.to_datetime(mixed_dates, errors=&#x27;coerce&#x27;)
+print(dt_coerce)</code></pre><h3>教材说明</h3><pre><code>【例7-35】使用pd.date_range()函数创建日期序列。</code></pre><h3>教材代码单元</h3><pre><code># 指定开始和结束日期(默认频率为天)
+date_idx1 = pd.date_range(start=&#x27;2024-01-01&#x27;, end=&#x27;2024-01-05&#x27;)
+print(date_idx1)</code></pre><h3>教材代码单元</h3><pre><code># 指定开始日期和期数
+date_idx2 = pd.date_range(start=&#x27;2024-01-01&#x27;, periods=5)
+print(date_idx2)</code></pre><h3>教材代码单元</h3><pre><code># 指定结束日期和期数
+date_idx3 = pd.date_range(end=&#x27;2024-01-05&#x27;, periods=5)
+print(date_idx3)</code></pre><h3>教材代码单元</h3><pre><code># 指定频率
+date_idx_monthly = pd.date_range(start=&#x27;2024-01-01&#x27;, periods=4, freq=&#x27;MS&#x27;) # 月初频率
+print(date_idx_monthly)</code></pre><h3>教材代码单元</h3><pre><code>date_idx_hourly = pd.date_range(start=&#x27;2024-04-27 09:00&#x27;, periods=3, freq=&#x27;h&#x27;)
+print(date_idx_hourly)</code></pre><h3>教材说明</h3><pre><code>【例7-36】将日期序列设置为数据框的索引。</code></pre><h3>教材代码单元</h3><pre><code># 假设我们有一个包含经济数据的数据框
+data = {&#x27;date_str&#x27;: [&#x27;2023-01-03&#x27;, &#x27;2023-01-04&#x27;, &#x27;2023-01-05&#x27;, 
+                     &#x27;2023-01-06&#x27;],
+        &#x27;stock_price&#x27;: [100, 102, 101, 105],
+        &#x27;volume&#x27;: [10000, 12000, 11000, 15000]}
+df = pd.DataFrame(data)</code></pre><h3>教材代码单元</h3><pre><code># 将字符串列转换为Datetime对象
+df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;date_str&#x27;])
+
+# 将date列设置为索引
+df = df.set_index(&#x27;date&#x27;)
+
+# 删除原来的字符串列 (可选)
+df = df.drop(&#x27;date_str&#x27;, axis=1)
+
+print(df)</code></pre><h3>教材代码单元</h3><pre><code>#基于时间的索引和切片
+# 选择特定日期
+print(df.loc[&#x27;2023-01-04&#x27;])</code></pre><h3>教材代码单元</h3><pre><code># 使用日期范围进行切片(包含结束日期)
+print(df[&#x27;2023-01-04&#x27;:&#x27;2023-01-05&#x27;])</code></pre><h3>教材代码单元</h3><pre><code># 使用部分字符串索引(例如，选择某一年或某个月)
+# 假设df有更多数据
+df_long = pd.DataFrame({
+    &#x27;stock_price&#x27;: [100, 102, 101, 105, 106, 108]},
+    index = pd.to_datetime([&#x27;2023-12-29&#x27;, &#x27;2024-01-02&#x27;, &#x27;2024-01-03&#x27;, 
+                            &#x27;2024-01-04&#x27;, &#x27;2024-02-01&#x27;, &#x27;2024-02-02&#x27;])
+)
+print(df_long)</code></pre><h3>教材代码单元</h3><pre><code># 选择2024年的数据
+print(df_long.loc[&#x27;2024&#x27;])</code></pre><h3>教材代码单元</h3><pre><code># 选择2024年1月的数据:
+print(df_long.loc[&#x27;2024-01&#x27;])</code></pre><h3>教材说明</h3><pre><code>【例7-37】提取年、月、日、小时、分钟、秒。</code></pre><h3>教材代码单元</h3><pre><code>data = {&#x27;datetime&#x27;: [&#x27;2023-09-01 08:15:00&#x27;, &#x27;2024-01-15 12:30:45&#x27;,
+                     &#x27;2025-12-31 23:59:59&#x27;]}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code>df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;datetime&#x27;])
+df[&#x27;year&#x27;] = df[&#x27;date&#x27;].dt.year
+df[&#x27;month&#x27;] = df[&#x27;date&#x27;].dt.month
+df[&#x27;day&#x27;] = df[&#x27;date&#x27;].dt.day
+df[&#x27;hour&#x27;] = df[&#x27;date&#x27;].dt.hour
+df[&#x27;minute&#x27;] = df[&#x27;date&#x27;].dt.minute
+df[&#x27;second&#x27;] = df[&#x27;date&#x27;].dt.second
+print(df[[&#x27;date&#x27;, &#x27;year&#x27;, &#x27;month&#x27;, &#x27;day&#x27;, &#x27;hour&#x27;, &#x27;minute&#x27;, &#x27;second&#x27;]])</code></pre><h3>教材代码单元</h3><pre><code># 提取其他日期属性
+df[&#x27;weekday&#x27;] = df[&#x27;date&#x27;].dt.weekday                # 0=周一, 6=周日
+df[&#x27;dayofweek&#x27;] = df[&#x27;date&#x27;].dt.dayofweek            # 0=周日, 6=周六
+df[&#x27;dayofyear&#x27;] = df[&#x27;date&#x27;].dt.dayofyear            # 1-366
+df[&#x27;dayofmonth&#x27;] = df[&#x27;date&#x27;].dt.day                 # 1-31
+df[&#x27;weekofyear&#x27;] = df[&#x27;date&#x27;].dt.isocalendar().week  # 1-52
+print(df[[&#x27;date&#x27;, &#x27;weekday&#x27;, &#x27;dayofweek&#x27;, &#x27;dayofyear&#x27;, &#x27;dayofmonth&#x27;, &#x27;weekofyear&#x27;]])</code></pre><h3>教材说明</h3><pre><code>【例7-38】利用字符串截取原理提取，提取年月日时分秒。</code></pre><h3>教材代码单元</h3><pre><code>data = {&#x27;datetime&#x27;: [&#x27;2023-09-01 08:15:00&#x27;, &#x27;2024-01-15 12:30:45&#x27;,
+                     &#x27;2025-12-31 23:59:59&#x27;]}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code>df[&#x27;date&#x27;] = df[&#x27;datetime&#x27;].astype(&quot;str&quot;).str[0: 10]    # 截取年-月-日
+df[&#x27;year&#x27;] = df[&#x27;datetime&#x27;].astype(&quot;str&quot;).str[0: 4]     # 截取年
+df[&#x27;month&#x27;] = df[&#x27;datetime&#x27;].astype(&#x27;str&#x27;).str[5: 7]    # 截取月
+df[&#x27;day&#x27;] = df[&#x27;datetime&#x27;].astype(&quot;str&quot;).str[8:10]      # 截取日
+df[&#x27;hour&#x27;] = df[&#x27;datetime&#x27;].astype(&quot;str&quot;).str[11: 13]   # 截取时
+print(df)</code></pre><h3>教材说明</h3><pre><code>【例7-39】对日期进行加减操作。</code></pre><h3>教材代码单元</h3><pre><code>from pandas.tseries.offsets import DateOffset
+# 日期加减
+dates = pd.to_datetime([&#x27;2023-09-01&#x27;, &#x27;2024-01-15&#x27;])
+# 加5天
+dates_plus_5 = dates + pd.Timedelta(days=5)
+# 减2个月
+dates_minus_2_months = dates - DateOffset(months=2)
+print(dates_plus_5, dates_minus_2_months)</code></pre><h3>教材代码单元</h3><pre><code># 计算时间差
+dates = pd.to_datetime([&#x27;2023-09-01&#x27;, &#x27;2024-01-15&#x27;])
+time_delta = dates[1] - dates[0]
+
+# 输出日期差异
+print(time_delta)
+print(time_delta.days)  # 计算相差的天数</code></pre><h3>教材说明</h3><pre><code>【例7-40】生成按天的数据，按月重采样并求和。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个包含日期和数值的序列
+date_range = pd.date_range(start=&#x27;2023-01-01&#x27;, periods=100, freq=&#x27;D&#x27;)
+# 假设股票价格数据为随机生成的整数
+np.random.seed(0)
+stock_price = np.random.randint(0, 100, size=100)
+data = pd.Series(stock_price, index=date_range)</code></pre><h3>教材代码单元</h3><pre><code># 重采样为月，并计算每个月的最后一天的数值
+monthly_last = data.resample(&#x27;ME&#x27;).last()
+print(monthly_last)</code></pre><h3>教材代码单元</h3><pre><code># 重采样为季度，并计算每个季度的平均值
+quarterly_avg = data.resample(&#x27;QE&#x27;).mean()
+print(quarterly_avg)</code></pre><h3>教材代码单元</h3><pre><code># 重采样为年，并计算每年的最大值
+yearly_max = data.resample(&#x27;YE&#x27;).max()
+print(yearly_max)</code></pre><h3>教材说明</h3><pre><code>【例7-41】对时间序列数据进行滚动和移动窗口操作。</code></pre><h3>教材代码单元</h3><pre><code>df_long = pd.DataFrame({
+    &#x27;stock_price&#x27;: [100, 102, 101, 105, 106, 108]},
+    index = pd.to_datetime([&#x27;2023-12-29&#x27;, &#x27;2024-01-02&#x27;, &#x27;2024-01-03&#x27;, 
+                            &#x27;2024-01-04&#x27;, &#x27;2024-02-01&#x27;, &#x27;2024-02-02&#x27;])
+)
+print(df_long)</code></pre><h3>教材代码单元</h3><pre><code># 滚动窗口计算(Rolling Mean)
+# 计算3天移动平均股价 (需要至少3个数据点才有第一个有效值)
+rolling_mean_3d = df_long[&#x27;stock_price&#x27;].rolling(window=3).mean()
+print(rolling_mean_3d)</code></pre><h3>教材代码单元</h3><pre><code># 移动/滞后(Shift)
+# 计算每日股价变化(与前一天比较)
+price_change = df_long[&#x27;stock_price&#x27;] - df_long[&#x27;stock_price&#x27;].shift(1)
+# shift(1) 将数据向下移动一行，使当前行的值可以与前一行的原始值对齐计算
+print(price_change)</code></pre><h3>教材代码单元</h3><pre><code># 计算百分比变化(日收益率)
+# 等价于 (price / price.shift(1)) - 1
+pct_change = df_long[&#x27;stock_price&#x27;].pct_change()
+print(pct_change)</code></pre><h3>教材说明</h3><pre><code>【例7-42】日期格式化与解析。</code></pre><h3>教材代码单元</h3><pre><code># 格式化日期为字符串
+dates = pd.to_datetime([&#x27;2023-09-01 08:00&#x27;])
+formatted_dates = dates.strftime(&#x27;%Y-%m-%d %H:%M:%S&#x27;)
+print(formatted_dates)</code></pre><h3>教材代码单元</h3><pre><code># 使用 strptime 解析日期字符串。
+from datetime import datetime
+date_str = &#x27;2023-09-01 08:00:00&#x27;
+parsed_date = datetime.strptime(date_str, &#x27;%Y-%m-%d %H:%M:%S&#x27;)
+print(parsed_date)</code></pre></section><section id="7.4-数据预处理"><h2>7.4 数据预处理</h2></section><section id="7.4.1-重复值处理"><h2>7.4.1 重复值处理</h2><h3>教材说明</h3><pre><code>【例7-43】重复值检测和处理。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+import numpy as np 
+
+# 创建包含重复行的示例数据
+data = {
+    &#x27;ID&#x27;: [101, 102, 102, 103],
+    &#x27;Product&#x27;: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;C&#x27;],
+    &#x27;Price&#x27;: [50, 30, 30, 80]
+}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 检测完全重复行
+print(df.duplicated().sum())</code></pre><h3>教材代码单元</h3><pre><code># 标记完全重复行：新增辅助列
+df[&#x27;is_duplicate&#x27;] = df.duplicated()
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 删除完全重复行：默认保留第一个
+clean_df = df.drop_duplicates()
+print(clean_df)</code></pre><h3>教材代码单元</h3><pre><code># 按ID删除重复：保留最后一个
+clean_id = df.drop_duplicates(subset=[&#x27;ID&#x27;], keep=&#x27;last&#x27;)
+print(clean_id)</code></pre><h3>教材代码单元</h3><pre><code># 删除所有重复行：包括原始行
+strict_clean = df.drop_duplicates(keep=False)
+print(strict_clean)</code></pre></section><section id="7.4.2-缺失值处理"><h2>7.4.2 缺失值处理</h2><h3>教材说明</h3><pre><code>【例7-44】识别缺失值。</code></pre><h3>教材代码单元</h3><pre><code># 创建含缺失值的示例数据
+data = {
+    &#x27;姓名&#x27;: [&#x27;张三&#x27;, &#x27;李四&#x27;, None, &#x27;王五&#x27;, &#x27;陈六&#x27;],
+    &#x27;日期&#x27;: [&#x27;2023-01-01&#x27;, &#x27;2023-01-02&#x27;, pd.NaT, &#x27;2023-01-04&#x27;, &#x27;2023-01-05&#x27;],
+    &#x27;性别&#x27;: [&#x27;男&#x27;, &#x27;女&#x27;, &#x27;男&#x27;, None, &#x27;女&#x27;],
+    &#x27;年龄&#x27;: [25, np.nan, 30, &#x27;?&#x27;, -99],
+    &#x27;成绩&#x27;: [85, 92, np.nan, 78, 90],
+    &#x27;表现&#x27;: [&#x27;好&#x27;, &#x27;优秀&#x27;, &#x27;N/A&#x27;, &#x27;良好&#x27;, &#x27;差&#x27;],
+}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 检测整个数据框的显式缺失值
+missing_matrix = df.isnull()
+print(missing_matrix)</code></pre><h3>教材代码单元</h3><pre><code># 统计自定义缺失值的数量
+print(df.isin([&#x27;?&#x27;, &#x27;N/A&#x27;, -99]).sum())</code></pre><h3>教材代码单元</h3><pre><code># 缺失值统一格式
+df[&#x27;年龄&#x27;] = pd.to_numeric(df[&#x27;年龄&#x27;], errors=&#x27;coerce&#x27;)  # 将非数字转换为缺失值
+df[&#x27;年龄&#x27;] = df[&#x27;年龄&#x27;].replace([&#x27;?&#x27;,-99], np.nan)       # 将问号和-99替换为缺失值
+df[&#x27;表现&#x27;] = df[&#x27;表现&#x27;].replace(&#x27;N/A&#x27;, np.nan)           # 将N/A替换为缺失值
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 统计每列缺失数量
+missing_count = df.isnull().sum()
+print(missing_count)</code></pre><h3>教材代码单元</h3><pre><code># 计算缺失比例
+missing_percent = df.isnull().mean() * 100
+print(missing_percent.round(2), &quot;%&quot;)</code></pre><h3>教材说明</h3><pre><code>【例7-45】删除例7-44中的缺失值。</code></pre><h3>教材代码单元</h3><pre><code># 删除含有任何缺失值的行
+df_drop_any = df.dropna()
+print(df_drop_any)</code></pre><h3>教材代码单元</h3><pre><code># 删除全为缺失值的行
+df_drop_all = df.dropna(how=&#x27;all&#x27;)
+print(df_drop_all)</code></pre><h3>教材代码单元</h3><pre><code># 删除指定列有缺失的行
+df_drop_col = df.dropna(subset=[&#x27;成绩&#x27;])
+print(df_drop_col)</code></pre><h3>教材代码单元</h3><pre><code># 删除在特定列有缺失值的行
+df_drop_col = df.dropna(subset=[&#x27;姓名&#x27;, &#x27;成绩&#x27;])
+print(df_drop_col)</code></pre><h3>教材代码单元</h3><pre><code># 设置缺失值删除阈值
+df_drop_thresh = df.dropna(thresh=3)  # 删除缺失值数量大于等于3的行
+print(df_drop_thresh)</code></pre><h3>教材说明</h3><pre><code>【例7-46】填充【例7-44】中的缺失值。</code></pre><h3>教材代码单元</h3><pre><code># 方法一：使用固定值填充
+# 用0填充数值列
+df_fill_zero = df.fillna({&#x27;年龄&#x27;: 0, &#x27;成绩&#x27;: 0})
+print(df_fill_zero)</code></pre><h3>教材代码单元</h3><pre><code># 用&#x27;未知&#x27;填充字符列
+df_fill_na = df.fillna({&#x27;姓名&#x27;: &#x27;未知&#x27;})
+print(df_fill_na)</code></pre><h3>教材代码单元</h3><pre><code># 方法二：统计值填充
+# 用列均值填充年龄
+age_mean = df[&#x27;年龄&#x27;].mean()
+df[&#x27;年龄_填充&#x27;] = df[&#x27;年龄&#x27;].fillna(age_mean)
+
+# 用众数填充日期
+date_mode = df[&#x27;日期&#x27;].mode()[0]
+df[&#x27;日期_填充&#x27;] = df[&#x27;日期&#x27;].fillna(date_mode)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 方法三：前后向填充
+# 前向填充：用前面的值填充
+df[&#x27;成绩_ffill&#x27;] = df[&#x27;成绩&#x27;].ffill()
+
+# 后向填充：用后面的值填充
+df[&#x27;成绩_bfill&#x27;] = df[&#x27;成绩&#x27;].bfill()
+print(df[[&#x27;成绩&#x27;, &#x27;成绩_ffill&#x27;, &#x27;成绩_bfill&#x27;]])</code></pre><h3>教材代码单元</h3><pre><code># 使用插值法填充缺失值。
+df = pd.DataFrame(
+      {
+        &quot;A&quot;: [1, 2.1, np.nan, 4.7, 5.6, 6.8],
+        &quot;B&quot;: [0.25, np.nan, np.nan, 4, 12.2, 14.4],
+      }
+)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 使用线性插值
+df.interpolate()</code></pre><h3>教材代码单元</h3><pre><code># 二次样条曲线
+df.interpolate(method=&#x27;spline&#x27;, order=2)</code></pre><h3>教材代码单元</h3><pre><code># 二次多项式
+df.interpolate(method=&#x27;polynomial&#x27;, order=2)</code></pre></section><section id="7.4.3-异常值处理"><h2>7.4.3 异常值处理</h2><h3>教材说明</h3><pre><code>【例7-47】统计法识别人类年龄的异常值。</code></pre><h3>教材代码单元</h3><pre><code>import matplotlib.pyplot as plt
+
+# 创建示例数据
+data = {&#x27;age&#x27;: [78, 85, 92, 58, 56, 72, 23, 82, 42, 200]}
+df = pd.DataFrame(data)
+
+# 通过描述性统计识别异常值
+print(df.describe())</code></pre><h3>教材代码单元</h3><pre><code># 通过箱型图识别异常值：首先计算四分位数
+Q1 = df[&#x27;age&#x27;].quantile(0.25)
+Q3 = df[&#x27;age&#x27;].quantile(0.75)
+IQR = Q3 - Q1</code></pre><h3>教材代码单元</h3><pre><code># 确定异常边界
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+print(f&quot;正常值范围: [{lower_bound:.1f}, {upper_bound:.1f}]&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 可视化检测
+df.plot(kind=&#x27;box&#x27;)
+plt.show()</code></pre><h3>教材代码单元</h3><pre><code># 通过3sigma原则识别异常值：首先计算Z分数
+mean = df[&#x27;age&#x27;].mean()
+std = df[&#x27;age&#x27;].std()
+df[&#x27;z_age&#x27;] = (df[&#x27;age&#x27;] - mean) / std
+
+# 标记Z&gt;3或Z&lt;-3为异常
+df[&#x27;is_outlier&#x27;] = np.abs(df[&#x27;z_age&#x27;]) &gt; 3
+print(df.sort_values(&#x27;age&#x27;))</code></pre><h3>教材说明</h3><pre><code>【例7-48】异常值的处理。</code></pre><h3>教材代码单元</h3><pre><code># 删除异常值
+clean_df = df[(df[&#x27;age&#x27;] &gt;= lower_bound) &amp; (df[&#x27;age&#x27;] &lt;= upper_bound)]
+print(clean_df[&#x27;age&#x27;].tolist())</code></pre><h3>教材代码单元</h3><pre><code># 对异常值进行缩尾：将超出范围的值替换为边界值
+df[&#x27;age_capped&#x27;] = df[&#x27;age&#x27;].clip(lower=lower_bound, upper=upper_bound)
+
+# 按照百分数缩尾处理
+# 本案例数据量过少，其实不适合百分数缩尾，这里仅做演示
+from scipy.stats.mstats import winsorize
+df[&#x27;age_winsorized&#x27;] = winsorize(df[&#x27;age&#x27;], limits=[0.05, 0.05])  # 两端各截断5%
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 对年龄进行分箱处理：等宽分箱（10分为一档）
+df[&#x27;age_bin&#x27;] = pd.cut(df[&#x27;age&#x27;], bins=range(50, 210, 10), right=False)
+df[&#x27;age_binned&#x27;] = pd.cut(df[&#x27;age&#x27;], bins=5, labels=False)  # 分为5个等宽箱
+df[&#x27;age_qbin&#x27;] = pd.qcut(df[&#x27;age&#x27;], q=5, labels=False)      # 分为5个等频箱
+print(df[[&#x27;age&#x27;, &#x27;age_bin&#x27;, &#x27;age_binned&#x27;, &#x27;age_qbin&#x27;]])</code></pre><h3>教材代码单元</h3><pre><code># 对年龄进行对数化转换
+df[&#x27;age_log&#x27;] = np.log1p(df[&#x27;age&#x27;])  # log(1+x)变换
+print(df[[&#x27;age&#x27;, &#x27;age_log&#x27;]])</code></pre></section><section id="7.5-实战案例-某电影票房数据清洗"><h2>7.5 实战案例：某电影票房数据清洗</h2></section><section id="7.5.1-数据基本信息"><h2>7.5.1 数据基本信息</h2><h3>教材代码单元</h3><pre><code># 导入模块与数据
+import pandas as pd
+import numpy as np
+import re
+pd.set_option(&#x27;display.max_rows&#x27;, None)     # 展示全部的行
+pd.set_option(&#x27;display.max_columns&#x27;, None)  # 展示全部的列
+
+# 导入数据
+path = &quot;D:/Python/Python教材/数据与结果/第7章/&quot;
+movie_data = pd.read_csv(path + &quot;电影/电影data.csv&quot;, encoding=&#x27;gbk&#x27;, header=0,sep=&#x27;,&#x27;)
+print(&quot;原始爬虫数量：&quot;,movie_data.shape)</code></pre><h3>教材代码单元</h3><pre><code># 抽样查看原始数据
+movie_data.sample(5)</code></pre><h3>教材代码单元</h3><pre><code># 查看各列信息
+movie_data.info()</code></pre></section><section id="7.5.2-删除多余行列"><h2>7.5.2 删除多余行列</h2><h3>教材代码单元</h3><pre><code># 删掉重复样本
+movie_data.drop_duplicates(subset = [&#x27;电影&#x27;,&#x27;周次&#x27;,&#x27;累计票房&#x27;],
+                           keep=&#x27;first&#x27;,inplace=True)
+print(&quot;删除重复爬虫后数量:&quot; + str(len(movie_data)))</code></pre><h3>教材代码单元</h3><pre><code># 删掉周票房缺失样本
+movie_data.dropna(subset = [&quot;周票房&quot;], inplace=True)
+print(&quot;删除周票房为空后数量:&quot; + str(len(movie_data)))</code></pre><h3>教材代码单元</h3><pre><code># 删除部分列:首先查看这几列的基本情况
+movie_data[[&#x27;链接&#x27;,&#x27;标题&#x27;,&#x27;年份&#x27;,&#x27;发行公司.1&#x27;]].sample(3)  #相关结果没有展示</code></pre><h3>教材代码单元</h3><pre><code># 删除部分列
+movie_data.drop([&#x27;链接&#x27;],axis=1,inplace=True)
+movie_data.drop([&#x27;标题&#x27;],axis=1,inplace=True)
+movie_data.drop([&#x27;发行公司.1&#x27;],axis=1,inplace=True)
+print(&quot;删除部分行列后的电影数量:&quot;,movie_data.shape)</code></pre></section><section id="7.5.3-数值型和文本型数据清洗"><h2>7.5.3 数值型和文本型数据清洗</h2><h3>教材代码单元</h3><pre><code># 数据清理：首先查看计划清理的几列数据的情况
+# 通过图片形式展示相关结果，下同
+movie_data[[&#x27;票房&#x27;,&#x27;片长&#x27;,&#x27;周次&#x27;,&#x27;类型&#x27;,&#x27;制式&#x27;,&#x27;国家与地区&#x27;]].sample(5)</code></pre><h3>教材代码单元</h3><pre><code># 首先了解票房数据中是否单位都是“万”,以及片长单位是否都为分钟
+temp1=movie_data[~movie_data[&#x27;票房&#x27;].str.contains(&#x27;万&#x27;)]
+temp2= movie_data[(~movie_data[&#x27;片长&#x27;].str.contains(&#x27;min&#x27;)) &amp; (~movie_data[&#x27;片长&#x27;].str.contains(&#x27;分钟&#x27;))]
+print(&#x27;票房单位不为万的样本数量：&#x27; + str(len(temp1)))     
+print(&#x27;片长单位不为分钟的样本数量：&#x27; + str(len(temp2)))</code></pre><h3>教材代码单元</h3><pre><code># 票房数据清理
+movie_data[&#x27;票房&#x27;] = movie_data[&#x27;票房&#x27;].str[4:-1]
+movie_data[&#x27;票房&#x27;] = movie_data[&#x27;票房&#x27;].astype(float)
+# 片长数据清理
+movie_data[&#x27;片长&#x27;] = movie_data[&#x27;片长&#x27;].str.extract(r&#x27;(\d+)&#x27;, expand=False)
+movie_data[&#x27;片长&#x27;] = movie_data[&#x27;片长&#x27;].astype(float)
+# 部分电影片长时间过段为异常值，将其设置为缺失值
+print(&#x27;片长时间过短样本数量:&#x27; + str(len(movie_data[movie_data[&#x27;片长&#x27;] &lt; 30])))
+movie_data.loc[movie_data[&#x27;片长&#x27;]&lt;30] = np.nan</code></pre><h3>教材代码单元</h3><pre><code># 周次数据清理
+movie_data[&#x27;周次&#x27;] = movie_data[&#x27;周次&#x27;].str.extract(r&#x27;(\d+)&#x27;, expand=False )
+movie_data[&#x27;周次&#x27;] = movie_data[&#x27;周次&#x27;].astype(float)
+
+# 展示清理结果，必要时下行代码可以多次运行，以便检查数据清洗效果是否理想
+movie_data[[&#x27;票房&#x27;,&#x27;片长&#x27;,&#x27;周次&#x27;]].sample(10)</code></pre><h3>教材代码单元</h3><pre><code># 几个文本型数据的清理
+movie_data[&#x27;类型&#x27;] = movie_data[&#x27;类型&#x27;].str[3:]
+movie_data[&#x27;制式&#x27;] = movie_data[&#x27;制式&#x27;].str[3:]
+movie_data[&#x27;国家与地区&#x27;] = movie_data[&#x27;国家与地区&#x27;].str[6:]
+movie_data[&#x27;类型_first&#x27;] = movie_data[&#x27;类型&#x27;].str.split(&#x27;,&#x27;,expand=True)[0]
+movie_data[[&#x27;类型&#x27;,&#x27;制式&#x27;,&#x27;国家与地区&#x27;]].sample(5)</code></pre></section><section id="7.5.4-日期数据清洗"><h2>7.5.4 日期数据清洗</h2><h3>教材代码单元</h3><pre><code># 上映时间数据整理 
+movie_data[[&#x27;上映时间&#x27;,&#x27;时间&#x27;]].sample(5)</code></pre><h3>教材代码单元</h3><pre><code># 上映时间整理
+movie_data[&#x27;上映时间&#x27;] = movie_data[&#x27;上映时间&#x27;].str[5:-4]
+movie_data[&#x27;上映时间&#x27;] = pd.to_datetime(movie_data[&#x27;上映时间&#x27;])
+movie_data[[&#x27;上映时间&#x27;]].sample(5)</code></pre><h3>教材代码单元</h3><pre><code># 开始与结束时间整理
+movie_data[&#x27;开始时间&#x27;] = movie_data[&#x27;时间&#x27;].str.split(&#x27;-&#x27;, expand=True)[0]
+movie_data[&#x27;开始时间&#x27;] = pd.to_datetime(movie_data[&#x27;开始时间&#x27;],format=&quot;%Y年%m月%d日&quot;)
+movie_data[&#x27;结束时间1&#x27;] = movie_data[&#x27;时间&#x27;].str.split(&#x27;年&#x27;,expand=True)[0]
+movie_data[&#x27;结束时间2&#x27;] = movie_data[&#x27;时间&#x27;].str.split(&#x27;-&#x27;, expand=True)[1]
+movie_data[&#x27;结束时间&#x27;] = movie_data[&#x27;结束时间1&#x27;] + &#x27;年&#x27; + movie_data[&#x27;结束时间2&#x27;]
+movie_data[&#x27;结束时间&#x27;] = pd.to_datetime(movie_data[&#x27;结束时间&#x27;],format=&quot;%Y年%m月%d日&quot;)
+movie_data[[&#x27;开始时间&#x27;,&#x27;结束时间&#x27;]].sample(5)</code></pre><h3>教材代码单元</h3><pre><code># 上映年月日信息的提取
+movie_data[&#x27;上映年&#x27;] = movie_data[&#x27;上映时间&#x27;].dt.year
+movie_data[&#x27;上映月&#x27;] = movie_data[&#x27;上映时间&#x27;].dt.month
+movie_data[&#x27;上映日&#x27;] = movie_data[&#x27;上映时间&#x27;].dt.day
+movie_data[[&#x27;上映年&#x27;,&#x27;上映月&#x27;,&#x27;上映日&#x27;]].sample(5)</code></pre><h3>教材代码单元</h3><pre><code>print(&#x27;清理后样本数量:&#x27;, movie_data.shape)
+movie_data.to_csv(path+&quot;movie_data_clear.csv&quot;, encoding=&#x27;utf8&#x27;, index=False)</code></pre></section><section id="7.5.5-电影基本特征提取"><h2>7.5.5 电影基本特征提取</h2><h3>教材代码单元</h3><pre><code># 删掉重复数据
+movie_data.drop_duplicates(subset = [&#x27;电影&#x27;], keep=&#x27;first&#x27;, inplace=True)
+print(&quot;样本中电影数量:&quot;+str(len(movie_data)))</code></pre><h3>教材代码单元</h3><pre><code># 电影国家和地区分布
+movie_data.loc[:, &#x27;国家与地区&#x27;].value_counts()</code></pre><h3>教材代码单元</h3><pre><code># 电影上映年份分布
+movie_data.loc[:, &#x27;上映年&#x27;].value_counts()</code></pre><h3>教材代码单元</h3><pre><code># 电影制式分布
+movie_data.loc[:, &#x27;制式&#x27;].value_counts()</code></pre><h3>教材代码单元</h3><pre><code># 电影时长分布
+print(&#x27;过短电影数量：&#x27;, len(movie_data[movie_data[&quot;片长&quot;] &lt; 60]))
+print(&#x27;特殊电影数量：&#x27;, len(movie_data[(movie_data[&quot;片长&quot;] &gt;= 60) 
+                     &amp; (movie_data[&quot;片长&quot;]&lt;90)]))
+print(&#x27;一般电影数量：&#x27;, len(movie_data[(movie_data[&quot;片长&quot;] &gt;= 90) 
+                     &amp; (movie_data[&quot;片长&quot;]&lt;120)]))
+print(&#x27;超长电影数量：&#x27;, len(movie_data[movie_data[&quot;片长&quot;] &gt;= 120]))</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

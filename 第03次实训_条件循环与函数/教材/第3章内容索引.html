@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第3章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第3章内容索引</h1></header><main><section><p>来源：第3章_语句与函数.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第3章_语句与函数.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第3章-语句与函数"><h2>第3章 语句与函数</h2><h3>教材说明</h3><pre><code>本章目录：    
+3.1 Python语句基本规则    
+3.2 判断语句    
+3.3 循环语句    
+3.4 函数   
+3.5 第三方库    
+3.6 报错与调试</code></pre></section><section id="3.1-Python语句基本规则"><h2>3.1 Python语句基本规则</h2></section><section id="3.1.1-语句块标识"><h2>3.1.1 语句块标识</h2><h3>教材说明</h3><pre><code>【例3-1】代码行。</code></pre><h3>教材代码单元</h3><pre><code># 一行包含一个语句
+print(&quot;Hello, World!&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 也可以一行包含多个语句，但不推荐
+x = 5; y = 10; print(x + y)</code></pre><h3>教材说明</h3><pre><code>【例3-2】缩进作为语句块标志。</code></pre><h3>教材代码单元</h3><pre><code>x = 5
+if x &gt; 0:
+    print(f&quot;{x}是正整数&quot;)   # 语句块结束
+    x = x + 1                # 语句块开始
+else:
+    print(f&quot;{x}不是正整数&quot;)
+    x = x - 1</code></pre></section><section id="3.1.2-Python常见语句块"><h2>3.1.2 Python常见语句块</h2><h3>教材说明</h3><pre><code>【例3-3】控制流语句示例。</code></pre><h3>教材代码单元</h3><pre><code># 条件语句
+x = 1
+if x &gt; 0:
+    print(&quot;正数&quot;) 
+elif x == 0: 
+    print(&quot;零&quot;)
+else:
+    print(&quot;负数&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 循环语句：for循环
+for i in range(5):
+    print(i)</code></pre><h3>教材代码单元</h3><pre><code># 循环语句：while循环
+i = 0
+while i &lt; 5:
+    print(i)
+    i += 1</code></pre><h3>教材说明</h3><pre><code>【例3-4】函数的定义和调用。</code></pre><h3>教材代码单元</h3><pre><code># 函数定义
+def greet(name):
+   print(f&quot;Hello, {name}!&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 函数调用
+greet(&quot;Python&quot;)</code></pre></section><section id="3.2-判断语句"><h2>3.2 判断语句</h2></section><section id="3.2.1-判断语句基本语法"><h2>3.2.1 判断语句基本语法</h2><h3>教材说明</h3><pre><code>【例3-5】判断语句基础语法。</code></pre><h3>教材代码单元</h3><pre><code>x = 10
+if x &gt; 5:
+    print(f&quot;{x}大于5&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-6】if-else语句。</code></pre><h3>教材代码单元</h3><pre><code>x = 3
+if x &gt; 5:
+    print(f&quot;{x}大于5&quot;)
+else:
+    print(f&quot;{x}不大于5&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-7】if-elif语句。</code></pre><h3>教材代码单元</h3><pre><code>x = 7
+if x &gt; 10:
+    print(f&quot;{x}大于10&quot;)
+elif x &gt; 5:
+    print(f&quot;{x}大于5且小于等于10&quot;)
+else:
+    print(f&quot;{x}不大于5&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-8】嵌套条件语句。</code></pre><h3>教材代码单元</h3><pre><code>x = 15
+if x &gt; 10:
+    print(f&quot;{x}大于10&quot;)
+    if x &gt; 20:
+        print(f&quot;{x}同样大于20&quot;)
+    else:
+        print(f&quot;{x}在10-20之间&quot;)
+else:
+    print(f&quot;{x}小于等于10&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-9】多条件判断语句。</code></pre><h3>教材代码单元</h3><pre><code># and运算符
+x = 15
+if x &gt; 10 and x &lt; 20:
+    print(f&quot;{x}在10-20之间&quot;)</code></pre><h3>教材代码单元</h3><pre><code># or运算符
+x = 5
+if x &lt; 10 or x &gt; 20:
+    print(f&quot;{x}小于10或大于20&quot;)</code></pre><h3>教材代码单元</h3><pre><code># not运算符
+x = 10
+if not x == 5:
+    print(f&quot;{x}不等于5&quot;)</code></pre></section><section id="3.2.2-条件表达式"><h2>3.2.2 条件表达式</h2><h3>教材说明</h3><pre><code>【例3-10】条件表达式。</code></pre><h3>教材代码单元</h3><pre><code>x = 10
+y = 20
+max_value = x if x &gt; y else y
+print(max_value)</code></pre><h3>教材代码单元</h3><pre><code># 等价于以下普通的条件语句
+if x &gt; y:
+    max_value = x
+else:
+    max_value = y</code></pre></section><section id="3.2.3-判断语句综合案例"><h2>3.2.3 判断语句综合案例</h2><h3>教材说明</h3><pre><code>【例3-11】判断语句综合案例。</code></pre><h3>教材代码单元</h3><pre><code>age = 25
+income = 50000
+credit_score = 700</code></pre><h3>教材代码单元</h3><pre><code># 判断是否符合贷款条件
+if age &gt;= 18 and (income &gt; 30000 or credit_score &gt; 650):
+    print(&quot;符合贷款条件&quot;)
+else:
+    print(&quot;不符合贷款条件&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 嵌套条件语句
+if age &gt;= 18:
+    if income &gt; 30000:
+        print(&quot;你有好的收入&quot;)
+    elif credit_score &gt; 650:
+        print(&quot;你有好的信用评分&quot;)
+    else:
+        print(&quot;你需要更好的收入和信用评分&quot;)
+else:
+    print(&quot;你应该大于18岁&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 使用条件表达式
+loan_amount = 10000 if income &gt; 40000 else 5000
+print(f&quot;你贷款额度为${loan_amount}&quot;)</code></pre></section><section id="3.3-循环语句"><h2>3.3 循环语句</h2></section><section id="3.3.1-循环语句基本语法"><h2>3.3.1 循环语句基本语法</h2><h3>教材说明</h3><pre><code>【例3-12】for循环基本语法。</code></pre><h3>教材代码单元</h3><pre><code>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+for fruit in fruits:
+    print(fruit + &quot;是一种水果&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-13】for 循环和range()函数配合。</code></pre><h3>教材代码单元</h3><pre><code># 遍历数字0到4
+for i in range(5):
+    print(f&quot;数字{i}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 遍历0到10偶数
+for i in range(0, 11, 2):
+    print(f&quot;偶数{i}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># for循环与if语句结合
+for i in range(0, 11):
+    if i%2 == 0:
+        print(f&quot;偶数{i}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-14】while循环基本语法。</code></pre><h3>教材代码单元</h3><pre><code>count = 0
+while count &lt; 5:
+    print(&quot;当前计数:&quot;, count)
+    count += 1</code></pre></section><section id="3.3.2-循环控制命令"><h2>3.3.2 循环控制命令</h2><h3>教材说明</h3><pre><code>【例3-15】循环控制命令：break。</code></pre><h3>教材代码单元</h3><pre><code>for i in range(10):
+    if i == 5:
+        break
+        print(&quot;检测代码是否执行到这里1&quot;)
+    print(f&quot;数字{i}&quot;)
+print(&quot;检测代码是否执行到这里2&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-16】循环控制命令：continue。</code></pre><h3>教材代码单元</h3><pre><code>for i in range(10):
+    if i % 2 == 0:
+        continue
+        print(&quot;检测代码是否执行到这里1&quot;)
+    print(f&quot;奇数{i}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-17】循环语句中的else。</code></pre><h3>教材代码单元</h3><pre><code>for i in range(5):
+    print(f&quot;数字{i}&quot;)
+else:
+    print(&quot;循环结束&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-18】else 语句遇到break。</code></pre><h3>教材代码单元</h3><pre><code>for i in range(5):
+    if i == 3:
+        break
+    print(f&quot;数字{i}&quot;)
+else:
+    print(&quot;循环结束&quot;)</code></pre></section><section id="3.3.3-嵌套循环语句"><h2>3.3.3 嵌套循环语句</h2><h3>教材说明</h3><pre><code>【例3-19】for循环嵌套。</code></pre><h3>教材代码单元</h3><pre><code>for i in range(3):
+    for j in range(3):
+        print(i * 10 + j)</code></pre><h3>教材说明</h3><pre><code>【例3-20】循环嵌套处理二维数组。</code></pre><h3>教材代码单元</h3><pre><code># 定义一个二维数组
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]</code></pre><h3>教材代码单元</h3><pre><code># 打印二维数组的元素
+for row in matrix:
+    for element in row:
+        print(f&quot;元素: {element}&quot;, end = &#x27; &#x27;)
+    print()  #读者可以查看删掉这一行代码的话，是什么结果</code></pre></section><section id="3.3.4-列表生成式"><h2>3.3.4 列表生成式</h2><h3>教材说明</h3><pre><code>【例3-21】列表推导式典型应用。</code></pre><h3>教材代码单元</h3><pre><code># 算术运算
+a1 = [x*x for x in range(1, 6)]
+a1</code></pre><h3>教材代码单元</h3><pre><code># 列表推导式中的if语句
+a2 = [x * 10 for x in range(1, 11) if x % 2 == 0]
+a2</code></pre><h3>教材代码单元</h3><pre><code># 两个for循环
+a3 = [m + n for m in &#x27;abc&#x27; for n in &#x27;xyz&#x27;]
+a3</code></pre><h3>教材代码单元</h3><pre><code># 字符串截取
+a4 = [&quot;Hello&quot;, &quot;World&quot;, &quot;IBM&quot;, &quot;Apple&quot;]
+a5 = [s[0] for s in a4]</code></pre><h3>教材说明</h3><pre><code>【例3-22】生成器表达式，生成1-5的平方数。</code></pre><h3>教材代码单元</h3><pre><code>numbers = [1, 2, 3, 4, 5]
+squared_gen = (number**2 for number in numbers)
+print(squared_gen)</code></pre><h3>教材代码单元</h3><pre><code># 打印结果
+for num in squared_gen:
+    print(f&quot;平方数: {num}&quot;)</code></pre></section><section id="3.4-函数"><h2>3.4 函数</h2></section><section id="3.4.1-函数定义"><h2>3.4.1 函数定义</h2><h3>教材说明</h3><pre><code>【例3-23】定义一个非常简单的函数。</code></pre><h3>教材代码单元</h3><pre><code># 定义函数
+def greet():
+    print(&quot;Hello, World!&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 调用函数
+greet()</code></pre><h3>教材说明</h3><pre><code>【例3-24】带有参数的函数。</code></pre><h3>教材代码单元</h3><pre><code>def area(num):
+    area = 3.14*num*num
+    print(f&quot;圆的面积：{area}！&quot;)
+area(3)
+area(10)</code></pre><h3>教材说明</h3><pre><code>【例3-25】带有return语句的函数。</code></pre><h3>教材代码单元</h3><pre><code>def add(a, b):
+    return a + b
+result = add(3, 5)
+result</code></pre></section><section id="3.4.2-函数参数"><h2>3.4.2 函数参数</h2><h3>教材说明</h3><pre><code>【例3-26】位置参数。</code></pre><h3>教材代码单元</h3><pre><code>def subtract(a, b):
+    return a - b
+result = subtract(10, 3)
+print(f&quot;结果是：{result}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-27】默认参数。</code></pre><h3>教材代码单元</h3><pre><code>def power(x, n=2): 
+   s = 1 
+   while n &gt; 0: 
+       n = n - 1 
+       s = s * x 
+   return s 
+print(power(5,4))
+print(power(5))</code></pre><h3>教材说明</h3><pre><code>【例3-28】关键字参数。</code></pre><h3>教材代码单元</h3><pre><code>def divide(a, b):
+    return a / b
+result = divide(b=2, a=10)
+result</code></pre><h3>教材说明</h3><pre><code>【例3-29】可变参数*args。</code></pre><h3>教材代码单元</h3><pre><code>def sum_all(*args):
+    total = 0
+    for num in args:
+        total += num
+    return total
+result = sum_all(1, 2, 3, 4, 5)
+print(f&quot;总和是：{result}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 等价于传递一个元组
+tup1 = (1, 2, 3, 4, 5)
+result = sum_all(*tup1)
+print(f&quot;总和是：{result}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-30】可变参数**kwargs。</code></pre><h3>教材代码单元</h3><pre><code>def print_info(**kwargs):
+    for key, value in kwargs.items():
+        print(f&quot;{key}: {value}&quot;)
+print_info(name=&quot;小明&quot;, age=18, city=&quot;北京&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 等价于传递一个字典
+dic1 = {&quot;name&quot;: &quot;小明&quot;, &quot;age&quot;: &quot;18&quot;, &quot;city&quot;: &quot;北京&quot;}
+print_info(**dic1)</code></pre><h3>教材说明</h3><pre><code>【例3-31】局部作用域。</code></pre><h3>教材代码单元</h3><pre><code>def greet():
+    message = &quot;你好，世界！&quot;
+    print(message)
+greet()</code></pre><h3>教材代码单元</h3><pre><code>print(message)  # 报错</code></pre><h3>教材说明</h3><pre><code>【例3-32】全局作用域。</code></pre><h3>教材代码单元</h3><pre><code>message = &quot;你好，世界！&quot;
+def greet():
+    message = &quot;世界，你好&quot;
+    print(message)
+greet()</code></pre><h3>教材代码单元</h3><pre><code>print(message)</code></pre><h3>教材说明</h3><pre><code>【例3-33】global关键字。</code></pre><h3>教材代码单元</h3><pre><code>counter = 0
+def increment():
+    global counter
+    counter += 1
+increment()
+increment()
+print(f&quot;计数器的值是：{counter}&quot;)</code></pre></section><section id="3.4.3-函数灵活用法"><h2>3.4.3 函数灵活用法</h2><h3>教材说明</h3><pre><code>【例3-34】递归函数计算阶乘。</code></pre><h3>教材代码单元</h3><pre><code>def factorial(n):
+    if n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+result = factorial(5)
+print(f&quot;5 的阶乘是：{result}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-35】递归函数计算斐波那契数列。</code></pre><h3>教材代码单元</h3><pre><code>def fibonacci(n):
+    if n &lt;= 1:
+        return n
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+result = [fibonacci(i) for i in range(10)]
+print(f&quot;斐波那契数列的前10项是：{result}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-36】匿名函数示例。</code></pre><h3>教材代码单元</h3><pre><code>add = lambda x, y: x + y
+result = add(3, 5)
+print(f&quot;结果是：{result}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-37】map()函数示例。</code></pre><h3>教材代码单元</h3><pre><code>numbers = [1, 2, 3, 4, 5]
+squared_numbers = list(map(lambda x: x**2, numbers))
+print(f&quot;平方数：{squared_numbers}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-38】filter()函数示例。</code></pre><h3>教材代码单元</h3><pre><code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+print(f&quot;偶数：{even_numbers}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-39】reduce()函数示例。</code></pre><h3>教材代码单元</h3><pre><code>from functools import reduce
+numbers = [1, 2, 3, 4, 5]
+product = reduce(lambda x, y: x * y, numbers)
+print(f&quot;乘积：{product}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例3-40】生成器函数示例。</code></pre><h3>教材代码单元</h3><pre><code>def even_numbers(n):
+    for i in range(n):
+        if i % 2 == 0:
+            yield i
+
+# 使用生成器生成偶数序列
+generator = even_numbers(10)
+
+# 迭代生成器并打印每个值
+for num in generator:
+    print(num)</code></pre></section><section id="3.5-第三方库"><h2>3.5 第三方库</h2><h3>教材说明</h3><pre><code>【例3-41】库的使用示例。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+# 创建一个简单的数据框
+data = {&#x27;姓名&#x27;: [&#x27;张三&#x27;, &#x27;李四&#x27;, &#x27;王五&#x27;],
+        &#x27;年龄&#x27;: [25, 30, 28],
+        &#x27;城市&#x27;: [&#x27;北京&#x27;, &#x27;上海&#x27;, &#x27;广州&#x27;]}
+
+df = pd.DataFrame(data)
+# 打印数据框
+print(df)</code></pre></section><section id="3.6-报错与调试"><h2>3.6 报错与调试</h2></section><section id="3.6.2-异常捕获"><h2>3.6.2 异常捕获</h2><h3>教材说明</h3><pre><code>【例3-42】try-except语句。</code></pre><h3>教材代码单元</h3><pre><code>num = [4,5,6,8,9,0,10,20,30]
+for n in num:
+    try: 
+       result = 10 * (1 / n)    # 0不能做分母
+       print(n,result)
+    except ZeroDivisionError:
+       print(n,&#x27;出现错误：除数不能为零！&#x27;)
+print(&#x27;执行完毕&#x27;)</code></pre><h3>教材说明</h3><pre><code>【例3-43】多个except语句。</code></pre><h3>教材代码单元</h3><pre><code>num = [4,5,6,8,9,0,10,20, &#x27;a&#x27;,30]
+for n in num:
+    try: 
+        result = 10 * (1 / n)    # 0不能做分母
+        print(n,result)
+    except ZeroDivisionError:
+        print(n,&#x27;出现错误：除数不能为零！&#x27;)
+    except TypeError:
+        print(n,&#x27;出现错误：数据类型错误！&#x27;)
+print(&#x27;执行完毕&#x27;)</code></pre><h3>教材说明</h3><pre><code>【例3-44】try-except-else语句。</code></pre><h3>教材代码单元</h3><pre><code>try:
+    x = 10 / 2
+except ZeroDivisionError:
+    print(&quot;除数不能为零！&quot;)
+else:
+    print(&quot;计算结果：&quot;, x)</code></pre><h3>教材说明</h3><pre><code>【例3-45】try-except-finally语句。</code></pre><h3>教材代码单元</h3><pre><code>path = &#x27;D:/Python/Python教材/数据与结果/第三章/&#x27;	
+try:
+    f = open(path + &quot;file.txt&quot;, &quot;r&quot;)    # 对文件进行读取或操作
+except FileNotFoundError:
+    print(&quot;文件未找到！&quot;)
+finally:
+    if f in not None:
+        f.close()  # 确保文件被关闭</code></pre><h3>教材说明</h3><pre><code>【例3-46】将异常信息赋值给一个变量。</code></pre><h3>教材代码单元</h3><pre><code>try:
+    x = int(&quot;abc&quot;)  # 引发ValueError异常
+except ValueError as e:
+    print(&quot;异常类型：&quot;, type(e))
+    print(&quot;异常信息：&quot;, str(e))</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

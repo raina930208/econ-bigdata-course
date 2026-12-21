@@ -1,0 +1,256 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第6章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第6章内容索引</h1></header><main><section><p>来源：第6章_数值计算基础模块.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第6章_数值计算基础模块.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第6章-数值计算基础模块"><h2>第6章 数值计算基础模块</h2><h3>教材说明</h3><pre><code>本章目录：    
+6.1 NumPy模块    
+6.2 Math模块    
+6.3 SciPy模块    
+6.4 StatsModels模块</code></pre></section><section id="6.1-NumPy模块"><h2>6.1 NumPy模块</h2></section><section id="6.1.1-数组的概念与生成"><h2>6.1.1 数组的概念与生成</h2><h3>教材代码单元</h3><pre><code># 导入NumPy模块并查看其版本号
+import numpy as np 
+np.__version__</code></pre><h3>教材说明</h3><pre><code>【例6-1】NumPy模块与列表for循环的运行效率差异。</code></pre><h3>教材代码单元</h3><pre><code># 列表运算效率
+my_list = list(range(1000000))
+%time for _ in range(10): my_list2 = [x * 2 for x in my_list]</code></pre><h3>教材代码单元</h3><pre><code># 数组运算效率
+my_arr = np.arange(1000000)
+%time for _ in range(10): my_arr2 = my_arr * 2</code></pre><h3>教材说明</h3><pre><code>【例6-2】由元组和列表生成数组。</code></pre><h3>教材代码单元</h3><pre><code># 由元组生成数组
+tuple1 = (1, 2, 3, 4, 5)
+np.array(tuple1)</code></pre><h3>教材代码单元</h3><pre><code># 由列表生成数组
+list1 = [1, 2, 3, 4, 5]
+np.array(list1)</code></pre><h3>教材代码单元</h3><pre><code># 将嵌套列表转换为多维数组
+list2 = [[1, 2, 3, 4], [5, 6, 7, 8]]
+np.array(list2)</code></pre><h3>教材代码单元</h3><pre><code># 将一维列表转换为一个高维数组
+list3 = [1, 2, 3, 4, 5, 6]
+arr3 = np.array(list3)
+arr3 = arr3.reshape(2, 3)
+arr3</code></pre><h3>教材说明</h3><pre><code>【例6-3】通过arange()函数快速生成数组。</code></pre><h3>教材代码单元</h3><pre><code># 0-9整数组成的数组
+a = np.arange(10)
+a</code></pre><h3>教材代码单元</h3><pre><code># 从1到12且步长为3
+b = np.arange(1, 12, 3)
+b</code></pre><h3>教材说明</h3><pre><code>【例6-4】通过linspace()函数生成数组。</code></pre><h3>教材代码单元</h3><pre><code>np.linspace(0, 50, 26)    # 在0到50之间生成26个等间距点</code></pre><h3>教材说明</h3><pre><code>【例6-5】特殊数组创建。</code></pre><h3>教材代码单元</h3><pre><code># 纯0数组
+np.zeros(10)    # 10代表形状参数</code></pre><h3>教材代码单元</h3><pre><code># 纯1数组
+np.ones((2, 3))</code></pre><h3>教材代码单元</h3><pre><code># 和arr3形状相同的0数组
+np.zeros_like(arr3)</code></pre><h3>教材代码单元</h3><pre><code># 和arr3形状相同的1数组
+np.ones_like(arr3)</code></pre><h3>教材代码单元</h3><pre><code># 创建一个5×5的单位矩阵。
+np.eye(5)</code></pre><h3>教材说明</h3><pre><code>【例6-6】查看数组的属性。</code></pre><h3>教材代码单元</h3><pre><code># 数组形状
+arr1 = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr1.shape)</code></pre><h3>教材代码单元</h3><pre><code># 数据类型 
+print(arr1.dtype)</code></pre><h3>教材代码单元</h3><pre><code># 数组元素个数
+print(arr1.size)</code></pre><h3>教材代码单元</h3><pre><code># 数组维度
+print(arr1.ndim)</code></pre><h3>教材说明</h3><pre><code>【例6-7】将数组array([1, 2, 3]的数据类型分别指定为float64和int32。</code></pre><h3>教材代码单元</h3><pre><code>arr1 = np.array([1, 2, 3])
+arr1.dtype</code></pre><h3>教材代码单元</h3><pre><code>arr2 = np.array([1, 2, 3], dtype=np.float64)
+arr2.dtype</code></pre><h3>教材代码单元</h3><pre><code>arr3 = np.array([1, 2, 3], dtype=np.int32)
+arr3.dtype</code></pre><h3>教材说明</h3><pre><code>【例6-8】通过astype()方法转换数据类型。</code></pre><h3>教材代码单元</h3><pre><code>arr = np.array([1, 2, 3, 4, 5])
+arr.dtype</code></pre><h3>教材代码单元</h3><pre><code># 将整数型转化为浮点型
+float_arr = arr.astype(np.float64)
+float_arr</code></pre><h3>教材代码单元</h3><pre><code>float_arr.dtype</code></pre></section><section id="6.1.2-数组基本操作"><h2>6.1.2 数组基本操作</h2><h3>教材说明</h3><pre><code>【例6-9】使用整数索引和负索引方式提取数组元素。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个一维数组
+arr1 = np.array([10, 20, 30, 40, 50])</code></pre><h3>教材代码单元</h3><pre><code># 整数索引
+print(arr1[0])  # 第1个元素，数组的索引也是从0开始</code></pre><h3>教材代码单元</h3><pre><code># 负整数索引
+print(arr1[-1])  # 最后1个元素</code></pre><h3>教材代码单元</h3><pre><code># 创建一个二维数组
+arr2 = np.arange(0, 12).reshape(3, 4)
+arr2</code></pre><h3>教材代码单元</h3><pre><code># 二维数组索引
+arr2[1, 2]  # 取第1行第2列的元素</code></pre><h3>教材说明</h3><pre><code>【例6-10】使用where()函数筛选数组。</code></pre><h3>教材代码单元</h3><pre><code># 筛选出大于40的元素
+arr1 = np.array([10, 20, 30, 40, 50])
+np.where(arr1 &gt; 40)    # 返回满足条件的元素索引</code></pre><h3>教材代码单元</h3><pre><code># 返回满足条件的元素值
+arr1[np.where(arr1 &gt; 40)]</code></pre><h3>教材代码单元</h3><pre><code># 按条件替换元素：大于3，替换为10，否则替换为0
+arr2 = np.array([[1, 2, 3],[4, 5, 6]])
+np.where(arr2 &gt; 3, 10, 0)</code></pre><h3>教材代码单元</h3><pre><code>np.where(arr2 &gt; 3)</code></pre><h3>教材说明</h3><pre><code>【例6-11】分别对一维数组和多维数组切片。</code></pre><h3>教材代码单元</h3><pre><code># 一维数组切片
+arr = np.array([10, 20, 30, 40, 50])
+slice1 = arr[1:4]  # 从索引2到4（不包括 4）
+print(slice1)</code></pre><h3>教材代码单元</h3><pre><code># 多维数组切片
+matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+slice2 = matrix[0:2, 1:3]  # 行索引从 1到 3，列索引从 2 到 4
+print(slice2)</code></pre><h3>教材说明</h3><pre><code>【例6-12】一维数组和多维数组排序。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个NumPy数组
+arr = np.array([40, 10, 30, 20, 50])
+print(arr)</code></pre><h3>教材代码单元</h3><pre><code># 使用np.sort()返回一个排序的新数组
+sorted_arr = np.sort(arr)
+print(sorted_arr)</code></pre><h3>教材代码单元</h3><pre><code># 使用array.sort()在原地排序
+arr.sort()
+print(arr)</code></pre><h3>教材代码单元</h3><pre><code># 对多维数组排序
+matrix = np.array([[3, 1, 2], [6, 5, 4]])</code></pre><h3>教材代码单元</h3><pre><code># 对每行进行排序
+sorted_matrix = np.sort(matrix, axis=1)
+print(sorted_matrix)</code></pre></section><section id="6.1.3-数组相关运算"><h2>6.1.3 数组相关运算</h2><h3>教材说明</h3><pre><code>【例6-13】数组与一个标量之间的基本运算。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个2x3的二维数组
+array_2d = np.array([[1, 2, 3], [4, 5, 6]])
+print(array_2d)</code></pre><h3>教材代码单元</h3><pre><code># 数组加法：每个元素加上一个标量
+add_result = array_2d + 10
+print(add_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组减法：每个元素减去一个标量
+sub_result = array_2d - 3
+print(sub_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组乘法：每个元素乘以一个标量
+mul_result = array_2d * 2
+print(mul_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组除法：每个元素除以一个标量
+div_result = array_2d / 2
+print(div_result)</code></pre><h3>教材说明</h3><pre><code>【例6-14】数组与数组之间的基本运算。</code></pre><h3>教材代码单元</h3><pre><code># 定义两个数组
+arr_1 = np.array([[1, 2], [3, 4]])
+arr_2 = np.array([[5, 6], [7, 8]])
+print(arr_1)
+print(arr_2)</code></pre><h3>教材代码单元</h3><pre><code># 数组加法
+add_result = arr_1 + arr_2
+print(add_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组减法
+sub_result = arr_1 - arr_2
+print(sub_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组乘法
+mul_result = arr_1 * arr_2
+print(mul_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组除法
+div_result = arr_1 / arr_2
+print(div_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组的幂运算：平方
+array_1 = np.array([1, 2, 3])
+square_result = array_1**2
+print(square_result)</code></pre><h3>教材代码单元</h3><pre><code># 数组的立方
+cube_result = array_1**3
+print(cube_result)</code></pre><h3>教材说明</h3><pre><code>【例6-15】数组聚合运算示例。</code></pre><h3>教材代码单元</h3><pre><code># 创建数组
+x = np.arange(16).reshape((4, 4))
+print(x)</code></pre><h3>教材代码单元</h3><pre><code>print(np.sum(x)) # 求和</code></pre><h3>教材代码单元</h3><pre><code>print(np.prod(x + 1)) # 求积</code></pre><h3>教材代码单元</h3><pre><code>print(np.mean(x)) # 求均值</code></pre><h3>教材代码单元</h3><pre><code>print(np.std(x)) # 求标准差</code></pre><h3>教材代码单元</h3><pre><code>print(np.var(x)) # 求方差</code></pre><h3>教材代码单元</h3><pre><code>print(np.min(x)) # 求最小值</code></pre><h3>教材代码单元</h3><pre><code>print(np.max(x)) # 求最大值</code></pre><h3>教材代码单元</h3><pre><code>print(np.argmin(x)) # 求最小值的索引</code></pre><h3>教材代码单元</h3><pre><code>print(np.argmax(x)) # 求最大值的索引</code></pre><h3>教材代码单元</h3><pre><code>print(np.median(x)) # 求中位数</code></pre><h3>教材代码单元</h3><pre><code>print(np.percentile(x, q=50)) # 求分位数</code></pre><h3>教材说明</h3><pre><code>【例6-16】矩阵乘法。</code></pre><h3>教材代码单元</h3><pre><code># 定义两个矩阵
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+
+# 矩阵乘法
+C = np.dot(A, B)  # 或者使用 A @ B
+print(C)</code></pre><h3>教材说明</h3><pre><code>【例6-17】其他矩阵运算。</code></pre><h3>教材代码单元</h3><pre><code># 矩阵转置
+A_T = np.transpose(A)  # 或者使用 A.T
+print(A_T)</code></pre><h3>教材代码单元</h3><pre><code># 求逆矩阵
+A_inv = np.linalg.inv(A)
+print(A_inv)</code></pre><h3>教材代码单元</h3><pre><code># 求矩阵的行列式。
+det_A = np.linalg.det(A)
+print(det_A)</code></pre><h3>教材代码单元</h3><pre><code># 求矩阵的特征值和特征向量。
+eigenvalues, eigenvectors = np.linalg.eig(A)
+print(eigenvalues)
+print(eigenvectors)</code></pre><h3>教材说明</h3><pre><code>【例6-18】线性方程组求解。</code></pre><h3>教材代码单元</h3><pre><code># 定义方程组 Ax = b
+b = np.array([1, 2])
+# 求解 x
+x = np.linalg.solve(A, b)</code></pre></section><section id="6.1.4-利用数组生成伪随机数"><h2>6.1.4 利用数组生成伪随机数</h2><h3>教材说明</h3><pre><code>【例6-19】生成[0, 1)的随机数。</code></pre><h3>教材代码单元</h3><pre><code># 生成一个[0, 1)区间内的单个随机数
+random_number = np.random.rand()
+print(random_number)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个一维数组，包含5个[0, 1)区间内的随机数
+random_array_1d = np.random.rand(5)
+print(random_array_1d)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个二维数组，包含2*3个[0, 1)区间内的随机数
+random_array_2d = np.random.rand(2, 3)
+print(random_array_2d)</code></pre><h3>教材说明</h3><pre><code>【例6-20】使用numpy.random.randn生成标准正态分布。</code></pre><h3>教材代码单元</h3><pre><code># 生成一个标准正态分布的随机数
+normal_random_number = np.random.randn()
+print(normal_random_number)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个一维数组，包含5个标准正态分布的随机数
+normal_random_array_1d = np.random.randn(5)
+print(normal_random_array_1d)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个二维数组，包含2*3个标准正态分布的随机数
+normal_random_array_2d = np.random.randn(2, 3)
+print(normal_random_array_2d)</code></pre><h3>教材说明</h3><pre><code>【例6-21】生成指定范围的随机整数。</code></pre><h3>教材代码单元</h3><pre><code># 生成一个[0, 10)区间内的随机整数
+random_integer = np.random.randint(0, 10)
+print(random_integer)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个包含5个[0, 10)区间内随机整数的一维数组
+random_integers_1d = np.random.randint(0, 10, size=5)
+print(random_integers_1d)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个包含2*3个[0, 10)区间内随机整数的二维数组
+random_integers_2d = np.random.randint(0, 10, size=(2, 3))
+print(random_integers_2d)</code></pre><h3>教材说明</h3><pre><code>【例6-22】生成服从特定分布的随机数。</code></pre><h3>教材代码单元</h3><pre><code># 生成5个服从均值为3、标准差为2的正态分布的随机数
+normal_dist = np.random.normal(loc=3, scale=2, size=5)
+print(normal_dist)</code></pre><h3>教材代码单元</h3><pre><code># 生成服从λ=5的泊松分布的随机数
+poisson_dist = np.random.poisson(lam=5, size=5)
+print(poisson_dist)</code></pre><h3>教材说明</h3><pre><code>【例6-23】设置固定随机数种子。</code></pre><h3>教材代码单元</h3><pre><code># 固定随机数种子
+np.random.seed(42)</code></pre><h3>教材代码单元</h3><pre><code># 生成一个[0, 1)区间内的随机数
+fixed_random_number = np.random.rand()
+print(fixed_random_number)</code></pre></section><section id="6.2-Math模块"><h2>6.2 Math模块</h2><h3>教材代码单元</h3><pre><code># 导入Math模块
+import math</code></pre><h3>教材说明</h3><pre><code>【例6-24】调用圆周率和自然常数e。</code></pre><h3>教材代码单元</h3><pre><code>print(&quot;圆周率 π:&quot;, math.pi)
+print(&quot;自然常数 e:&quot;, math.e)</code></pre><h3>教材说明</h3><pre><code>【例6-25】Math基本算术函数。</code></pre><h3>教材代码单元</h3><pre><code># 计算16平方根
+sqrt_value = math.sqrt(16)
+sqrt_value</code></pre><h3>教材代码单元</h3><pre><code># 计算2的3次幂
+pow_value = math.pow(2, 3)
+pow_value</code></pre><h3>教材代码单元</h3><pre><code># 计算以2为底的8的对数
+log_value = math.log(8, 2)
+log_value</code></pre><h3>教材代码单元</h3><pre><code># 计算e的2次幂自然指数
+exp_value = math.exp(2)
+exp_value</code></pre><h3>教材说明</h3><pre><code>【例6-26】Math三角函数。</code></pre><h3>教材代码单元</h3><pre><code># 计算三角函数值
+angle_rad = math.pi / 4  # 45度角的弧度值</code></pre><h3>教材代码单元</h3><pre><code># 45度角的正弦值
+sin_value = math.sin(angle_rad)
+sin_value</code></pre><h3>教材代码单元</h3><pre><code># 45度角的余弦值
+cos_value = math.cos(angle_rad)
+cos_value</code></pre><h3>教材代码单元</h3><pre><code># 45度角的正切值
+tan_value = math.tan(angle_rad)
+tan_value</code></pre><h3>教材说明</h3><pre><code>【例6-27】Math几个特殊函数。</code></pre><h3>教材代码单元</h3><pre><code># 计算5的阶乘
+fact_value = math.factorial(5)
+fact_value</code></pre><h3>教材代码单元</h3><pre><code># 计算组合数：从5个元素中选2个的组合数
+comb_value = math.comb(5, 2)
+comb_value</code></pre><h3>教材代码单元</h3><pre><code># 计算48和18最大公约数
+gcd_value = math.gcd(48, 18)
+gcd_value</code></pre></section><section id="6.3-SciPy模块"><h2>6.3 SciPy模块</h2><h3>教材代码单元</h3><pre><code># 导入SciPy模块并查看其版本号
+import scipy   
+scipy.__version__</code></pre><h3>教材说明</h3><pre><code>【例6-28】线性代数运算。</code></pre><h3>教材代码单元</h3><pre><code>import numpy as np
+from scipy import linalg</code></pre><h3>教材代码单元</h3><pre><code># 定义一个矩阵
+A = np.array([[1, 2], [3, 4]])</code></pre><h3>教材代码单元</h3><pre><code># 计算矩阵的逆
+A_inv = linalg.inv(A)
+print(A_inv)</code></pre><h3>教材代码单元</h3><pre><code># 计算矩阵的特征值和特征向量
+eigenvalues, eigenvectors = linalg.eig(A)
+print(eigenvalues)
+print(eigenvectors)</code></pre><h3>教材代码单元</h3><pre><code># 计算矩阵的QR分解
+Q, R = linalg.qr(A)
+print(Q)
+print(R)</code></pre><h3>教材说明</h3><pre><code>【例6-29】函数优化和根查找。</code></pre><h3>教材代码单元</h3><pre><code>from scipy import optimize
+
+# 定义一个函数 f(x) = x^2 - 4x + 4
+def f(x):
+    return x**2 - 4*x + 4</code></pre><h3>教材代码单元</h3><pre><code># 最小化函数
+min_result = optimize.minimize(f, x0=0)
+print(min_result)</code></pre><h3>教材代码单元</h3><pre><code># 定义一个非线性方程g(x) = x^3 - 1
+def g(x):
+    return x**3 - 1</code></pre><h3>教材代码单元</h3><pre><code># 查找根
+root_result = optimize.root(g, x0=0)
+print(root_result.x)</code></pre><h3>教材说明</h3><pre><code>【例6-30】统计分析。</code></pre><h3>教材代码单元</h3><pre><code>from scipy import stats
+
+# 生成正态分布的随机样本
+np.random.seed(42)
+data = np.random.normal(loc=0, scale=1, size=1000)</code></pre><h3>教材代码单元</h3><pre><code># 计算样本的均值和标准差
+mean = np.mean(data)
+std = np.std(data)
+print(mean)
+print(std)</code></pre><h3>教材代码单元</h3><pre><code># 正态性检验
+k2, p_value = stats.normaltest(data)
+print(p_value)</code></pre><h3>教材代码单元</h3><pre><code># t检验
+t_stat, p_value = stats.ttest_1samp(data, 0)
+print(t_stat)
+print(p_value)</code></pre><h3>教材说明</h3><pre><code>【例6-31】数值积分和微分方程求解。</code></pre><h3>教材代码单元</h3><pre><code>from scipy import integrate
+
+# 定义一个函数f(x) = x^2
+def f(x):
+    return x**2</code></pre><h3>教材代码单元</h3><pre><code># 计算定积分∫0^1 x^2 dx
+integral, error = integrate.quad(f, 0, 1)
+print(integral)</code></pre><h3>教材代码单元</h3><pre><code># 求解常微分方程dy/dx = -2y, y(0) = 1
+def dy_dx(y, x):
+    return -2 * y</code></pre><h3>教材代码单元</h3><pre><code>x = np.linspace(0, 5, 100)
+y0 = 1
+y = integrate.odeint(dy_dx, y0, x)
+print(y[:5])  # 只显示前5个解</code></pre></section><section id="6.4-StatsModels模块"><h2>6.4 StatsModels模块</h2><h3>教材代码单元</h3><pre><code># 导入StatsModels模块并查看其版本信息
+import statsmodels     
+statsmodels.__version__</code></pre></section><section id="6.4.1-线性回归分析"><h2>6.4.1 线性回归分析</h2><h3>教材说明</h3><pre><code>【例6-32】使用StatsModels模块进行OLS回归。</code></pre><h3>教材代码单元</h3><pre><code># 生成一些模拟数据
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+import numpy as np
+import pandas as pd</code></pre><h3>教材代码单元</h3><pre><code># 设置随机数种子
+np.random.seed(0)
+# 生成自变量X
+X = np.random.normal(0, 1, 100)
+# 生成因变量Y，带有一些随机噪声
+Y = 2 * X + 1 + np.random.normal(0, 0.5, 100)
+# 将数据放入 DataFrame 中
+data = pd.DataFrame({&#x27;X&#x27;: X, &#x27;Y&#x27;: Y})
+print(data.head())</code></pre><h3>教材代码单元</h3><pre><code># 使用StatsModels中的OLS方法构建线性回归模型
+X_with_const = sm.add_constant(data[&#x27;X&#x27;])  # 增加常数项 (intercept) 
+# 构建并拟合线性回归模型
+model = sm.OLS(data[&#x27;Y&#x27;], X_with_const).fit()
+# 输出回归结果
+print(model.summary())</code></pre><h3>教材说明</h3><pre><code>【例6-33】生成一个模拟的时间序列数据，采用ARIMA模型对其进行建模和预测。</code></pre><h3>教材代码单元</h3><pre><code>import matplotlib.pyplot as plt
+from statsmodels.tsa.arima_process import ArmaProcess
+# 生成模拟的ARMA过程的时间序列数据
+np.random.seed(42)
+# 定义ARMA模型的参数
+ar_params = np.array([1, -0.5])  # AR部分的系数
+ma_params = np.array([1, 0.4])   # MA部分的系数
+# 创建ARMA过程
+arma_process = ArmaProcess(ar=ar_params, ma=ma_params)
+# 生成500个观测值
+n_samples = 500
+simulated_data = arma_process.generate_sample(nsample=n_samples)
+# 绘制生成的时间序列数据
+plt.plot(simulated_data)
+plt.title(&#x27;Simulated ARMA(1,1) Time Series Data&#x27;)
+plt.show()</code></pre><h3>教材代码单元</h3><pre><code># 拟合ARIMA(1,1,1) 模型
+model = sm.tsa.ARIMA(simulated_data, order=(1, 0, 1))
+result = model.fit()
+# 打印模型总结
+print(result.summary())</code></pre><h3>教材代码单元</h3><pre><code># 进行预测
+forecast_steps = 20
+forecast = result.forecast(steps=forecast_steps)
+# 预测结果已经是一个numpy数组，直接使用
+predicted_values = forecast
+# 绘制实际数据和预测数据
+plt.plot(simulated_data, label = &#x27;Observed&#x27;)
+plt.plot(range(len(simulated_data), len(simulated_data)+forecast_steps), 
+         predicted_values, label=&#x27;Forecast&#x27;, color=&#x27;red&#x27;)
+plt.legend()
+plt.show()</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

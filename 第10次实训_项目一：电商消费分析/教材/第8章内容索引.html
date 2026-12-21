@@ -1,0 +1,559 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第8章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第8章内容索引</h1></header><main><section><p>来源：第8章_Pandas数据处理进阶.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第8章_Pandas数据处理进阶.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第8章-Pandas数据处理进阶"><h2>第8章 Pandas数据处理进阶</h2><h3>教材说明</h3><pre><code>本章目录：    
+8.1 多级索引与数据重塑    
+8.2 数据框分组与聚合    
+8.3 数据框合并与连接    
+8.4 实战案例：中国知网数据清洗</code></pre></section><section id="8.1-多级索引与数据重塑"><h2>8.1 多级索引与数据重塑</h2></section><section id="8.1.1-多级索引"><h2>8.1.1 多级索引</h2><h3>教材说明</h3><pre><code>【例8-1】使用set_index()方法和笛卡尔积方法创建多级行索引和多级列索引。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+import numpy as np
+
+# 原始数据
+data = {&#x27;班级&#x27;: [&#x27;一年级&#x27;, &#x27;一年级&#x27;, &#x27;二年级&#x27;, &#x27;二年级&#x27;],
+        &#x27;小组&#x27;: [&#x27;A组&#x27;, &#x27;B组&#x27;, &#x27;A组&#x27;, &#x27;B组&#x27;],
+        &#x27;姓名&#x27;: [&#x27;小明&#x27;, &#x27;小红&#x27;, &#x27;小刚&#x27;, &#x27;小李&#x27;],
+        &#x27;成绩&#x27;: [85, 90, 88, 92]}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># set_index()方法创建多级行索引
+df_multi_index = df.set_index([&#x27;班级&#x27;, &#x27;小组&#x27;])
+print(df_multi_index)</code></pre><h3>教材代码单元</h3><pre><code># 索引对象
+print(df_multi_index.index)</code></pre><h3>教材代码单元</h3><pre><code># MultiIndex.from_product()方法创建多级列索引
+header = pd.MultiIndex.from_product([[&#x27;第一学期&#x27;, &#x27;第二学期&#x27;],
+                                     [&#x27;期中&#x27;, &#x27;期末&#x27;]])
+data_columns = pd.DataFrame(np.random.randint(60, 100, size=(3, 4)),
+                           index=[&#x27;小明&#x27;, &#x27;小红&#x27;, &#x27;小刚&#x27;],
+                           columns=header)
+print(data_columns)</code></pre><h3>教材代码单元</h3><pre><code># 列索引对象
+print(data_columns.columns)</code></pre><h3>教材说明</h3><pre><code>【例8-2】使用【例8-1】中的数据访问多级索引数据并进行层级选择操作。</code></pre><h3>教材代码单元</h3><pre><code># 访问&#x27;一年级&#x27;的所有数据
+print(df_multi_index.loc[&#x27;一年级&#x27;])</code></pre><h3>教材代码单元</h3><pre><code># 访问&#x27;二年级&#x27;, &#x27;A组&#x27;的数据
+print(df_multi_index.loc[(&#x27;二年级&#x27;, &#x27;A组&#x27;)])</code></pre><h3>教材代码单元</h3><pre><code># 访问&#x27;第一学期&#x27;的所有数据
+print(data_columns[&#x27;第一学期&#x27;])</code></pre><h3>教材代码单元</h3><pre><code># 访问&#x27;第二学期&#x27;, &#x27;期末&#x27;的数据
+print(data_columns[(&#x27;第二学期&#x27;, &#x27;期末&#x27;)])</code></pre><h3>教材代码单元</h3><pre><code># 使用xs方法进行更灵活的层级选择
+print(df_multi_index.xs(&#x27;A组&#x27;, level=&#x27;小组&#x27;))</code></pre></section><section id="8.1.2-多级索引转换"><h2>8.1.2 多级索引转换</h2><h3>教材说明</h3><pre><code>【例8-3】这是一个城市季度销售数据，对其进行多级索引转换。</code></pre><h3>教材代码单元</h3><pre><code># 创建数据集
+data = {
+    (&#x27;北京&#x27;, &#x27;第一季度&#x27;): [1200, 300],
+    (&#x27;北京&#x27;, &#x27;第二季度&#x27;): [1500, 400],
+    (&#x27;上海&#x27;, &#x27;第一季度&#x27;): [1000, 250],
+    (&#x27;上海&#x27;, &#x27;第二季度&#x27;): [1300, 350]
+}
+
+# 创建带有多层列索引的DataFrame
+df = pd.DataFrame(data, index=[&#x27;2023&#x27;, &#x27;2024&#x27;])
+df.columns.names = [&#x27;城市&#x27;, &#x27;季度&#x27;]
+df.index.name = &#x27;年份&#x27;
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># stack()方法转换：宽转长
+stacked = df.stack(future_stack=True)
+print(stacked)</code></pre><h3>教材代码单元</h3><pre><code># unstack()方法转换：长转宽
+unstacked = stacked.unstack()
+print(unstacked)</code></pre><h3>教材说明</h3><pre><code>【例8-4】设置level参数对指定层级进行stack和unstack操作。</code></pre><h3>教材代码单元</h3><pre><code># 创建更复杂的数据集
+arrays = [
+    [&#x27;北京&#x27;, &#x27;北京&#x27;, &#x27;北京&#x27;, &#x27;北京&#x27;, &#x27;上海&#x27;, &#x27;上海&#x27;, &#x27;上海&#x27;, &#x27;上海&#x27;],
+    [&#x27;电子产品&#x27;, &#x27;电子产品&#x27;, &#x27;日用品&#x27;, &#x27;日用品&#x27;, &#x27;电子产品&#x27;, &#x27;电子产品&#x27;, 
+     &#x27;日用品&#x27;, &#x27;日用品&#x27;],
+    [&#x27;Q1&#x27;, &#x27;Q2&#x27;, &#x27;Q1&#x27;, &#x27;Q2&#x27;, &#x27;Q1&#x27;, &#x27;Q2&#x27;, &#x27;Q1&#x27;, &#x27;Q2&#x27;]
+]
+
+# 设置三层索引
+columns = pd.MultiIndex.from_arrays(arrays, names=[&#x27;城市&#x27;, &#x27;品类&#x27;, &#x27;季度&#x27;])
+data = np.random.randint(1000, 5000, size=(3, 8))
+complex_df = pd.DataFrame(data, index=[&#x27;2022&#x27;, &#x27;2023&#x27;, &#x27;2024&#x27;], columns=columns)
+print(complex_df)</code></pre><h3>教材代码单元</h3><pre><code># 堆叠特定层级：stack(level=&#x27;品类&#x27;) 或者 stack(level=1)
+stacked_category = complex_df.stack(level=&#x27;品类&#x27;, future_stack=True)
+print(stacked_category)</code></pre><h3>教材代码单元</h3><pre><code># stacked_category的索引层级
+print(stacked_category.index.names)</code></pre><h3>教材代码单元</h3><pre><code># 解堆叠特定层级：unstack(level=&#x27;品类&#x27;)
+unstacked_quarter = stacked_category.unstack(level=&#x27;品类&#x27;) 
+print(unstacked_quarter)</code></pre></section><section id="8.1.3-数据透视与融合"><h2>8.1.3 数据透视与融合</h2><h3>教材说明</h3><pre><code>【例8-5】使用pivot()方法将长格式数据转换为宽格式。</code></pre><h3>教材代码单元</h3><pre><code># 准备一个长格式的DataFrame
+data_long = pd.DataFrame({
+    &#x27;日期&#x27;: [&#x27;2023-01-01&#x27;, &#x27;2023-01-01&#x27;, &#x27;2023-01-02&#x27;, &#x27;2023-01-02&#x27;, 
+           &#x27;2023-01-03&#x27;, &#x27;2023-01-03&#x27;],
+    &#x27;城市&#x27;: [&#x27;北京&#x27;, &#x27;上海&#x27;, &#x27;北京&#x27;, &#x27;北京&#x27;, &#x27;北京&#x27;, &#x27;上海&#x27;],
+    &#x27;指标&#x27;: [&#x27;温度&#x27;, &#x27;湿度&#x27;, &#x27;温度&#x27;, &#x27;湿度&#x27;, &#x27;温度&#x27;, &#x27;湿度&#x27;],
+    &#x27;值&#x27;: [0, 60, 2, 65, -1, 58]
+})
+print(data_long)</code></pre><h3>教材代码单元</h3><pre><code># 将&#x27;城市&#x27;作为列，&#x27;指标&#x27;作为值 (单一值列)
+df_temp = data_long[data_long[&#x27;指标&#x27;]==&#x27;温度&#x27;]
+print(df_temp)</code></pre><h3>教材代码单元</h3><pre><code># 使用pivot()方法转换数据格式
+df_pivoted_temp = df_temp.pivot(index=&#x27;日期&#x27;, columns=&#x27;城市&#x27;, values=&#x27;值&#x27;)
+print(df_pivoted_temp)</code></pre><h3>教材代码单元</h3><pre><code># data_long本身不适合直接 pivot(index=&#x27;日期&#x27;, columns=&#x27;城市&#x27;, values=&#x27;值&#x27;)
+try:
+    print(&quot;尝试对原始data_long进行pivot(预期会失败):&quot;)
+    data_long.pivot(index=&#x27;日期&#x27;, columns=&#x27;城市&#x27;, values=&#x27;值&#x27;)
+except ValueError as e:
+    print(f&quot;Pivot失败，错误信息: {e}&quot;)
+    print(&quot;这是因为&#x27;日期&#x27;和&#x27;城市&#x27;的组合对于&#x27;值&#x27;来说不是唯一的&quot;)</code></pre><h3>教材说明</h3><pre><code>【例8-6】选择多列值进行pivot()透视。</code></pre><h3>教材代码单元</h3><pre><code># 创建多值列
+data_multi_values = pd.DataFrame({
+    &#x27;学生&#x27;: [&#x27;小明&#x27;, &#x27;小明&#x27;, &#x27;小红&#x27;, &#x27;小红&#x27;],
+    &#x27;科目&#x27;: [&#x27;语文&#x27;, &#x27;数学&#x27;, &#x27;语文&#x27;, &#x27;数学&#x27;],
+    &#x27;期中成绩&#x27;: [80, 90, 85, 95],
+    &#x27;期末成绩&#x27;: [85, 92, 88, 96]
+})
+print(data_multi_values)</code></pre><h3>教材代码单元</h3><pre><code># 将&#x27;科目&#x27;转为列，&#x27;期中成绩&#x27;和&#x27;期末成绩&#x27;作为填充值
+df_pivoted_scores = data_multi_values.pivot(index=&#x27;学生&#x27;, 
+                                            columns=&#x27;科目&#x27;, 
+                                            values=[&#x27;期中成绩&#x27;, &#x27;期末成绩&#x27;])
+print(df_pivoted_scores)</code></pre><h3>教材说明</h3><pre><code>【例8-7】使用pivot_table()创建透视表。</code></pre><h3>教材代码单元</h3><pre><code>#  创建一个包含多个指标的DataFrame，包含需要聚合的数据
+data_long_agg = pd.DataFrame({
+    &#x27;日期&#x27;: [&#x27;2023-01-01&#x27;, &#x27;2023-01-01&#x27;, &#x27;2023-01-01&#x27;, &#x27;2023-01-01&#x27;, 
+           &#x27;2023-01-02&#x27;, &#x27;2023-01-02&#x27;],
+    &#x27;城市&#x27;: [&#x27;北京&#x27;, &#x27;北京&#x27;, &#x27;上海&#x27;, &#x27;上海&#x27;, &#x27;北京&#x27;, &#x27;上海&#x27;],
+    &#x27;指标&#x27;: [&#x27;温度&#x27;, &#x27;温度&#x27;, &#x27;温度&#x27;, &#x27;湿度&#x27;, &#x27;温度&#x27;, &#x27;湿度&#x27;], 
+    &#x27;值&#x27;: [0, -2, 1, 60, 2, 65]
+})
+print(data_long_agg)</code></pre><h3>教材代码单元</h3><pre><code># 使用pivot_table进行聚合 (求平均值)
+# 对于 (&#x27;2023-01-01&#x27;, &#x27;北京&#x27;, &#x27;温度&#x27;)，pivot_table会计算它们的平均值
+df_pivoted_agg = data_long_agg.pivot_table(index=[&#x27;日期&#x27;, &#x27;城市&#x27;],
+                                     columns=&#x27;指标&#x27;,
+                                     values=&#x27;值&#x27;,
+                                     aggfunc=&#x27;mean&#x27;) # 默认就是 &#x27;mean&#x27;
+print(df_pivoted_agg)</code></pre><h3>教材代码单元</h3><pre><code># 使用不同的聚合函数，例如&#x27;sum&#x27;
+df_pivoted_sum = data_long_agg.pivot_table(index=[&#x27;日期&#x27;, &#x27;城市&#x27;],
+                                          columns=&#x27;指标&#x27;,
+                                          values=&#x27;值&#x27;,
+                                          aggfunc=&#x27;sum&#x27;)
+print(df_pivoted_sum)</code></pre><h3>教材代码单元</h3><pre><code># 使用不同的聚合函数，例如&#x27;count&#x27;
+df_pivoted_count = data_long_agg.pivot_table(index=[&#x27;日期&#x27;, &#x27;城市&#x27;],
+                                             columns=&#x27;指标&#x27;,
+                                             values=&#x27;值&#x27;,
+                                             aggfunc=&#x27;count&#x27;,
+                                             fill_value=0) # 用0填充缺失的计数
+print(df_pivoted_count)</code></pre><h3>教材说明</h3><pre><code>【例8-8】使用pivot_table()方法对不同的值使用不同的聚合函数。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个复杂的DataFrame
+data_complex = pd.DataFrame({
+    &#x27;类型&#x27;: [&#x27;水果&#x27;, &#x27;水果&#x27;, &#x27;蔬菜&#x27;, &#x27;蔬菜&#x27;, &#x27;水果&#x27;, &#x27;蔬菜&#x27;],
+    &#x27;名称&#x27;: [&#x27;苹果&#x27;, &#x27;香蕉&#x27;, &#x27;白菜&#x27;, &#x27;土豆&#x27;, &#x27;苹果&#x27;, &#x27;白菜&#x27;],
+    &#x27;销量&#x27;: [100, 150, 200, 180, 120, 210],
+    &#x27;单价&#x27;: [5.0, 3.0, 1.5, 2.0, 5.2, 1.6]
+})
+print(data_complex)</code></pre><h3>教材代码单元</h3><pre><code># 不同列指定不同聚合函数
+pivot_complex = data_complex.pivot_table(index=&#x27;类型&#x27;,
+                                         columns=&#x27;名称&#x27;,
+                                         values=[&#x27;销量&#x27;, &#x27;单价&#x27;],
+                                         aggfunc={&#x27;销量&#x27;: &#x27;sum&#x27;, &#x27;单价&#x27;: &#x27;mean&#x27;})
+print(pivot_complex)</code></pre><h3>教材代码单元</h3><pre><code># 使用margins添加总计
+pivot_margins = data_complex.pivot_table(index=&#x27;类型&#x27;,
+                                         values=&#x27;销量&#x27;,
+                                         columns=&#x27;名称&#x27;,
+                                         aggfunc=&#x27;sum&#x27;,
+                                         margins=True,
+                                         margins_name=&#x27;总计&#x27;)
+print(pivot_margins)</code></pre><h3>教材说明</h3><pre><code>【例8-9】使用melt()方法将宽格式数据转换为长格式数据。</code></pre><h3>教材代码单元</h3><pre><code># 创建宽格式的DataFrame
+data_wide = pd.DataFrame({
+    &#x27;学生姓名&#x27;: [&#x27;小明&#x27;, &#x27;小红&#x27;, &#x27;小刚&#x27;],
+    &#x27;语文期中&#x27;: [85, 90, 88],
+    &#x27;数学期中&#x27;: [92, 85, 95],
+    &#x27;语文期末&#x27;: [88, 92, 85],
+    &#x27;数学期末&#x27;: [95, 88, 98]
+})
+print(data_wide)</code></pre><h3>教材代码单元</h3><pre><code># 基本的melt()操作
+df_melted = pd.melt(data_wide,
+                    id_vars=[&#x27;学生姓名&#x27;],
+                    var_name=&#x27;考试科目_类型&#x27;,
+                    value_name=&#x27;成绩&#x27;)
+print(df_melted)</code></pre><h3>教材代码单元</h3><pre><code># 指定value_vars：只融合期中成绩
+df_melted_specific_vars = pd.melt(data_wide,
+                                 id_vars=[&#x27;学生姓名&#x27;],
+                                 value_vars=[&#x27;语文期中&#x27;, &#x27;数学期中&#x27;],
+                                 var_name=&#x27;期中考试科目&#x27;,
+                                 value_name=&#x27;期中成绩&#x27;)
+print(df_melted_specific_vars)</code></pre></section><section id="8.2-数据框分组与聚合"><h2>8.2 数据框分组与聚合</h2></section><section id="8.2.1-分组操作"><h2>8.2.1 分组操作</h2><h3>教材说明</h3><pre><code>【例8-10】使用groupby()方法创建分组。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+import numpy as np
+
+# 创建示例DataFrame
+data = {
+    &#x27;Store&#x27;: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;A&#x27;, &#x27;C&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;A&#x27;, &#x27;B&#x27;],
+    &#x27;Product&#x27;: [&#x27;Apple&#x27;, &#x27;Banana&#x27;, &#x27;Orange&#x27;, &#x27;Banana&#x27;, &#x27;Apple&#x27;, &#x27;Apple&#x27;, &#x27;Orange&#x27;, &#x27;Banana&#x27;],
+    &#x27;Sales&#x27;: [100, 150, 80, 200, 120, 90, 70, 180],
+    &#x27;Quantity&#x27;: [10, 15, 8, 20, 12, 9, 7, 18]
+}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 按单列分组(&#x27;Store&#x27;)
+grouped_by_store = df.groupby(&#x27;Store&#x27;)
+print(grouped_by_store) # 这会打印出对象的类型和内存地址</code></pre><h3>教材代码单元</h3><pre><code># 按多列分组(&#x27;Store&#x27;和&#x27;Product&#x27;)
+grouped_by_store_product = df.groupby([&#x27;Store&#x27;, &#x27;Product&#x27;])
+print(grouped_by_store_product)</code></pre><h3>教材说明</h3><pre><code>【例8-11】查看【例8-10】分组后的索引。</code></pre><h3>教材代码单元</h3><pre><code># 分组信息
+print(grouped_by_store.groups)</code></pre><h3>教材代码单元</h3><pre><code># 分组信息：多列情形
+print(grouped_by_store_product.groups) # 当按多列分组时，键是元组</code></pre><h3>教材说明</h3><pre><code>【例8-12】选择【例8-10】分组后的对象。</code></pre><h3>教材代码单元</h3><pre><code># 获取&#x27;Store&#x27;为&#x27;A&#x27;的分组数据
+group_A = grouped_by_store.get_group(&#x27;A&#x27;)
+print(group_A)</code></pre><h3>教材代码单元</h3><pre><code># 获取&#x27;Store&#x27;为&#x27;B&#x27;且&#x27;Product&#x27;为&#x27;Apple&#x27;的分组数据
+group_B_Apple = grouped_by_store_product.get_group((&#x27;B&#x27;, &#x27;Apple&#x27;))
+print(group_B_Apple)</code></pre><h3>教材说明</h3><pre><code>【例8-13】对例8-10的分组进行迭代。</code></pre><h3>教材代码单元</h3><pre><code># 迭代&#x27;Store&#x27;分组
+for name, group in grouped_by_store:
+    print(f&quot;\nStore: {name}&quot;)
+    print(group)</code></pre><h3>教材代码单元</h3><pre><code># 迭代&#x27;Store&#x27;和&#x27;Product&#x27;分组
+for (store_name, product_name), group in grouped_by_store_product:
+    print(f&quot;\nStore: {store_name}, Product: {product_name}&quot;)
+    print(group)</code></pre></section><section id="8.2.2-聚合操作"><h2>8.2.2 聚合操作</h2><h3>教材说明</h3><pre><code>【例8-14】对分组进行聚合计算。</code></pre><h3>教材代码单元</h3><pre><code># 创建示例DataFrame
+data = {
+    &#x27;Store&#x27;: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;A&#x27;, &#x27;C&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;A&#x27;, &#x27;B&#x27;],
+    &#x27;Product&#x27;: [&#x27;Apple&#x27;, &#x27;Banana&#x27;, &#x27;Orange&#x27;, &#x27;Banana&#x27;, &#x27;Apple&#x27;, &#x27;Apple&#x27;, &#x27;Orange&#x27;, &#x27;Banana&#x27;],
+    &#x27;Sales&#x27;: [100, 150, 80, 200, 120, 90, 70, 180],
+    &#x27;Quantity&#x27;: [10, 15, 8, 20, 12, 9, 7, 18]
+}
+df = pd.DataFrame(data)
+
+# 按单列分组(&#x27;Store&#x27;)
+grouped_by_store = df.groupby(&#x27;Store&#x27;)
+
+# 计算各商店的记录数(使用.size())
+print(grouped_by_store.size()) # 返回Series</code></pre><h3>教材代码单元</h3><pre><code># 计算各商店的产品种类数
+print(grouped_by_store[&#x27;Product&#x27;].nunique())</code></pre><h3>教材代码单元</h3><pre><code># 计算各商店的平均销售额
+print(grouped_by_store[&#x27;Sales&#x27;].mean())</code></pre><h3>教材代码单元</h3><pre><code># 计算各商店各产品的最大销售量
+print(df.groupby([&#x27;Store&#x27;, &#x27;Product&#x27;])[&#x27;Quantity&#x27;].max())</code></pre><h3>教材说明</h3><pre><code>【例8-15】使用agg()对例8-10分组使用多个聚合函数。</code></pre><h3>教材代码单元</h3><pre><code># 对分组应用单个函数 (与直接调用内置函数效果类似)
+sales_sum_agg = grouped_by_store[&#x27;Sales&#x27;].agg(&#x27;sum&#x27;)
+print(sales_sum_agg)</code></pre><h3>教材代码单元</h3><pre><code># 对分组应用多个函数
+sales_agg_multi = grouped_by_store[&#x27;Sales&#x27;].agg([&#x27;sum&#x27;, &#x27;mean&#x27;, &#x27;count&#x27;])
+print(sales_agg_multi)</code></pre><h3>教材代码单元</h3><pre><code># 对不同列应用不同函数
+agg_dict_functions = {
+    &#x27;Sales&#x27;: [&#x27;sum&#x27;, &#x27;mean&#x27;],
+    &#x27;Quantity&#x27;: [&#x27;sum&#x27;, &#x27;max&#x27;]
+}
+sales_quantity_agg_specific = grouped_by_store.agg(agg_dict_functions)
+print(sales_quantity_agg_specific)</code></pre><h3>教材代码单元</h3><pre><code># 命名聚合结果
+named_agg_result = grouped_by_store.agg(
+    TotalSales=(&#x27;Sales&#x27;, &#x27;sum&#x27;),
+    AvgQuantity=(&#x27;Quantity&#x27;, &#x27;mean&#x27;),
+    ProductTypes=(&#x27;Product&#x27;, &#x27;nunique&#x27;)
+)
+print(named_agg_result)</code></pre><h3>教材代码单元</h3><pre><code># 使用自定义聚合函数
+def range_diff(series):
+    return series.max() - series.min()
+
+custom_agg_result = grouped_by_store[&#x27;Sales&#x27;].agg([&#x27;sum&#x27;, range_diff])
+print(custom_agg_result)</code></pre><h3>教材说明</h3><pre><code>【例8-16】对【例8-10】的分组对象进行描述性统计。</code></pre><h3>教材代码单元</h3><pre><code># 按&#x27;Store&#x27;分组后&#x27;Sales&#x27;列的描述性统计
+description_by_store = grouped_by_store[&#x27;Sales&#x27;].describe()
+print(description_by_store)</code></pre><h3>教材代码单元</h3><pre><code># 按&#x27;Store&#x27;和&#x27;Product&#x27;分组后所有数值列的描述性统计
+description_all_numeric_by_store_product = grouped_by_store_product.describe()
+# 为了更好的显示，可以unstack()
+print(description_all_numeric_by_store_product.unstack())</code></pre><h3>教材说明</h3><pre><code>【例8-17】不对数据进行分组，使用transform()函数进行转换操作。</code></pre><h3>教材代码单元</h3><pre><code># 创建示例数据
+df = pd.DataFrame({
+    &#x27;Sales&#x27;: [100, 120, None, 150, 200],  # 包含缺失值
+    &#x27;Price&#x27;: [5.0, 5.5, 6.0, 6.5, 7.0]
+})
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 不分组场景：对单列执行转换
+# 标准化数值列 (即使没有缺失值，transform也保持形状)
+df[&#x27;Price_Z&#x27;] = df[&#x27;Price&#x27;].transform(lambda x: (x - x.mean()) / x.std())
+
+# 填充缺失值(使用列均值)
+fill_mean = lambda x: x.fillna(x.mean())
+df[&#x27;Sales_Filled&#x27;] = df[&#x27;Sales&#x27;].transform(fill_mean)  
+
+# 数值范围缩放[0-1]
+df[&#x27;Sales_Scaled&#x27;] = df[&#x27;Sales_Filled&#x27;].transform(lambda x: (x - x.min()) /
+                                                  (x.max() - x.min()))
+
+# 不分组转换结果
+print(df[[&#x27;Price_Z&#x27;, &#x27;Sales_Filled&#x27;, &#x27;Sales_Scaled&#x27;]])</code></pre><h3>教材说明</h3><pre><code>【例8-18】transform()函数与groupby()结合使用，对每个分组进行逐元素操作，并广播回原数据集。</code></pre><h3>教材代码单元</h3><pre><code># 创建包含分组的示例数据
+data = {
+    &#x27;Department&#x27;: [&#x27;HR&#x27;, &#x27;HR&#x27;, &#x27;Tech&#x27;, &#x27;Tech&#x27;, &#x27;Tech&#x27;, &#x27;Finance&#x27;, &#x27;Finance&#x27;],
+    &#x27;Employee&#x27;: [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Eva&#x27;, &#x27;Frank&#x27;, &#x27;Grace&#x27;],
+    &#x27;Salary&#x27;: [5000, 5500, 8000, 8200, 7500, 9000, 9500],
+    &#x27;Age&#x27;: [30, 28, 35, None, 32, 40, 38]
+}
+df = pd.DataFrame(data)</code></pre><h3>教材代码单元</h3><pre><code># 组内标准化工资(Z-Score)
+df[&#x27;Salary_Z&#x27;] = df.groupby(&#x27;Department&#x27;)[&#x27;Salary&#x27;].transform(
+    lambda x:(x - x.mean()) / x.std()
+)
+
+# 用组中位数填充年龄缺失值
+df[&#x27;Age_Filled&#x27;] = df.groupby(&#x27;Department&#x27;)[&#x27;Age&#x27;].transform(
+    lambda x:x.fillna(x.median())
+)
+
+# 计算部门内薪资排名(百分比)
+df[&#x27;Salary_Rank&#x27;] = df.groupby(&#x27;Department&#x27;)[&#x27;Salary&#x27;].transform(
+    lambda x: x.rank(pct=True, ascending=False).round(2)) # 降序排名百分比
+
+# 分组转换结果
+print(df[[&#x27;Department&#x27;, &#x27;Employee&#x27;, &#x27;Salary_Z&#x27;, &#x27;Age_Filled&#x27;, &#x27;Salary_Rank&#x27;]])</code></pre></section><section id="8.2.3-筛选操作"><h2>8.2.3 筛选操作</h2><h3>教材说明</h3><pre><code>【例8-19】按照特定条件分组后进行筛选。</code></pre><h3>教材代码单元</h3><pre><code># 创建示例数据
+data = {
+    &#x27;Department&#x27;: [&#x27;HR&#x27;, &#x27;HR&#x27;, &#x27;Tech&#x27;, &#x27;Tech&#x27;, &#x27;Tech&#x27;, &#x27;Finance&#x27;, &#x27;Finance&#x27;],
+    &#x27;Employee&#x27;: [&#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Eva&#x27;, &#x27;Frank&#x27;, &#x27;Grace&#x27;],
+    &#x27;Salary&#x27;: [5000, 5500, 8000, 8200, 7500, 9000, 9500]
+}
+df = pd.DataFrame(data)</code></pre><h3>教材代码单元</h3><pre><code># 筛选每个部门的第3名的员工
+second_employee = df.groupby(&#x27;Department&#x27;).nth(2)
+print(second_employee)</code></pre><h3>教材代码单元</h3><pre><code># 筛选部门成员数&gt;=3的部门
+df_filtered1 = df.groupby(&#x27;Department&#x27;).filter(lambda x: len(x) &gt;= 3)
+print(df_filtered1)</code></pre><h3>教材代码单元</h3><pre><code># 筛选平均薪资&gt;6000的部门
+df_filtered2 = df.groupby(&#x27;Department&#x27;).filter(
+    lambda x: x[&#x27;Salary&#x27;].mean() &gt; 6000)
+print(df_filtered2)</code></pre><h3>教材代码单元</h3><pre><code># 筛选同时满足以下条件的部门：成员数≥2和最高薪资≥8000
+filter_func = lambda x: (len(x) &gt;= 2) and (x[&#x27;Salary&#x27;].max() &gt;= 8000)
+df_filtered3 = df.groupby(&#x27;Department&#x27;).filter(filter_func)
+print(df_filtered3)</code></pre></section><section id="8.2.5-灵活的apply"><h2>8.2.5 灵活的apply()</h2><h3>教材说明</h3><pre><code>【例8-20】使用apply()函数进行聚合操作运算。</code></pre><h3>教材代码单元</h3><pre><code># 创建班级成绩数据
+data = {&#x27;班级&#x27;: [&#x27;A&#x27;, &#x27;A&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;C&#x27;, &#x27;C&#x27;],
+        &#x27;学生&#x27;: [&#x27;小明&#x27;, &#x27;小红&#x27;, &#x27;小刚&#x27;, &#x27;小丽&#x27;, &#x27;小华&#x27;, &#x27;小林&#x27;, &#x27;小芳&#x27;, &#x27;小强&#x27;],
+        &#x27;分数&#x27;: [85, 90, 78, 92, 88, 76, 95, 82]}
+df = pd.DataFrame(data)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># 使用apply()方法计算所有学生的平均分
+print(&quot;所有学生的平均分:&quot;, df[&#x27;分数&#x27;].mean())</code></pre><h3>教材代码单元</h3><pre><code># 使用apply()函数计算每班平均分
+avg_scores = df.groupby(&#x27;班级&#x27;)[&#x27;分数&#x27;].apply(lambda x: x.mean())
+print(avg_scores)</code></pre><h3>教材代码单元</h3><pre><code># 计算了每个班的最高分
+def format_report(group):
+    top_student = group.loc[group[&#x27;分数&#x27;].idxmax(), &#x27;学生&#x27;]
+    return f&quot;{group.name}班最高分: {group[&#x27;分数&#x27;].max()}分 ({top_student})&quot;
+
+# 应用格式化函数
+reports = df.groupby(&#x27;班级&#x27;).apply(format_report, include_groups=False)
+for report in reports:
+    print(report)</code></pre></section><section id="8.3-数据框合并与连接"><h2>8.3 数据框合并与连接</h2></section><section id="8.3.1-concat-函数"><h2>8.3.1 concat()函数</h2><h3>教材说明</h3><pre><code>【例8-21】按行堆叠多个数据框。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+import numpy as np
+
+# 创建示例 DataFrame
+df1 = pd.DataFrame({
+    &#x27;A&#x27;: [&#x27;A0&#x27;, &#x27;A1&#x27;, &#x27;A2&#x27;],
+    &#x27;B&#x27;: [&#x27;B0&#x27;, &#x27;B1&#x27;, &#x27;B2&#x27;],
+    &#x27;C&#x27;: [&#x27;C0&#x27;, &#x27;C1&#x27;, &#x27;C2&#x27;]
+}, index=[0, 1, 2])
+
+df2 = pd.DataFrame({
+    &#x27;A&#x27;: [&#x27;A3&#x27;, &#x27;A4&#x27;, &#x27;A5&#x27;],
+    &#x27;B&#x27;: [&#x27;B3&#x27;, &#x27;B4&#x27;, &#x27;B5&#x27;],
+    &#x27;C&#x27;: [&#x27;C3&#x27;, &#x27;C4&#x27;, &#x27;C5&#x27;]
+}, index=[0, 1, 2])
+
+df3 = pd.DataFrame({
+    &#x27;A&#x27;: [&#x27;A6&#x27;, &#x27;A7&#x27;, &#x27;A8&#x27;],
+    &#x27;B&#x27;: [&#x27;B6&#x27;, &#x27;B7&#x27;, &#x27;B8&#x27;],
+    &#x27;D&#x27;: [&#x27;D6&#x27;, &#x27;D7&#x27;, &#x27;D8&#x27;]   # 注意这里列名不同
+}, index=[0, 1, 2])           # 注意这里索引与df1重复
+
+# df1，df2和df3的数据结构
+print(&quot;df1:\n&quot;, df1)
+print(&quot;\ndf2:\n&quot;, df2)
+print(&quot;\ndf3:\n&quot;, df3)</code></pre><h3>教材代码单元</h3><pre><code># 基本的按行堆叠 (df1和df2，索引不冲突)
+concat_basic = pd.concat([df1, df2])
+print(concat_basic)</code></pre><h3>教材代码单元</h3><pre><code># 忽略索引(ignore_index=True)
+concat_ignore_index = pd.concat([df1, df2], ignore_index=True)
+print(concat_ignore_index)</code></pre><h3>教材代码单元</h3><pre><code># 处理列不匹配的情况(df1和df3)
+# 默认 join=&#x27;outer&#x27;，保留df1和df3所有列
+concat_outer_join = pd.concat([df1, df3])
+print(concat_outer_join) # 列C和列D不匹配处会用NaN填充</code></pre><h3>教材代码单元</h3><pre><code># join=&#x27;inner&#x27;，保留df1和df3共同列
+concat_inner_join = pd.concat([df1, df3], join=&#x27;inner&#x27;)
+print(concat_inner_join) # 只保留共有的列 A 和 B</code></pre><h3>教材代码单元</h3><pre><code># 使用keys参数创建层次化索引
+concat_with_keys = pd.concat([df1, df3], keys=[&#x27;Source1&#x27;, &#x27;Source2&#x27;])
+print(concat_with_keys)</code></pre><h3>教材代码单元</h3><pre><code># 可以通过外层索引访问：读者自行运行下列代码展示结果
+print(concat_with_keys.loc[&#x27;Source1&#x27;])</code></pre><h3>教材说明</h3><pre><code>【例8-22】使用pd.concat()按列堆叠。</code></pre><h3>教材代码单元</h3><pre><code>df4 = pd.DataFrame({
+    &#x27;D&#x27;: [&#x27;D0&#x27;, &#x27;D1&#x27;, &#x27;D2&#x27;]
+}, index=[0, 1, 2])
+
+df5 = pd.DataFrame({
+    &#x27;E&#x27;: [&#x27;E1&#x27;, &#x27;E2&#x27;, &#x27;E3&#x27;],
+    &#x27;F&#x27;: [&#x27;F1&#x27;, &#x27;F2&#x27;, &#x27;F3&#x27;]
+}, index=[1, 2, 3]) # 注意索引与df1不完全匹配
+
+print(&quot;df1:\n&quot;, df1)    
+print(&quot;\ndf4 (与df1索引完全匹配):\n&quot;, df4)
+print(&quot;\ndf5 (与df1索引匹配):\n&quot;, df5)
+print(&quot;\ndf5 (与df1索引部分匹配):\n&quot;, df5)</code></pre><h3>教材代码单元</h3><pre><code># 按列堆叠(df1和df4，索引完全匹配)
+concat_axis1_match = pd.concat([df1, df4], axis=1)
+print(concat_axis1_match)</code></pre><h3>教材代码单元</h3><pre><code># 按列堆叠，索引不完全匹配(df1和df5)
+# 默认 join=&#x27;outer&#x27;，保留df1和df5所有的索引的并集行
+concat_axis1_outer = pd.concat([df1, df5], axis=1)
+print(concat_axis1_outer) # 索引0和3处会有NaN</code></pre><h3>教材代码单元</h3><pre><code># join=&#x27;inner&#x27;，保留df1和df5共同索引行
+concat_axis1_inner = pd.concat([df1, df5], axis=1, join=&#x27;inner&#x27;)
+print(concat_axis1_inner)</code></pre></section><section id="8.3.2-merge-函数"><h2>8.3.2 merge()函数</h2><h3>教材说明</h3><pre><code>【例8-23】以左表为主表进行合并。</code></pre><h3>教材代码单元</h3><pre><code># 定义左表
+left_df = pd.DataFrame({
+      &quot;key1&quot;: [&quot;K0&quot;, &quot;K0&quot;, &quot;K1&quot;, &quot;K2&quot;],
+      &quot;key2&quot;: [&quot;K0&quot;, &quot;K1&quot;, &quot;K0&quot;, &quot;K1&quot;],
+      &quot;A&quot;: [&quot;A0&quot;, &quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;],
+      &quot;B&quot;: [&quot;B0&quot;, &quot;B1&quot;, &quot;B2&quot;, &quot;B3&quot;],
+})
+
+# 定义右表
+right_df = pd.DataFrame({
+      &quot;key1&quot;: [&quot;K0&quot;, &quot;K1&quot;, &quot;K1&quot;, &quot;K2&quot;],
+      &quot;key2&quot;: [&quot;K0&quot;, &quot;K0&quot;, &quot;K0&quot;, &quot;K0&quot;],
+      &quot;C&quot;: [&quot;C0&quot;, &quot;C1&quot;, &quot;C2&quot;, &quot;C3&quot;],
+      &quot;D&quot;: [&quot;D0&quot;, &quot;D1&quot;, &quot;D2&quot;, &quot;D3&quot;],	
+})
+
+# 左右表合并
+result = pd.merge(left_df, right_df, how=&quot;left&quot;, on=[&quot;key1&quot;, &quot;key2&quot;])
+result</code></pre><h3>教材说明</h3><pre><code>【例8-24】将具有不同连接键列名的数据框使用merge()连接起来。</code></pre><h3>教材代码单元</h3><pre><code># 定义左表：含lkey列
+left_df_keys = pd.DataFrame({
+    &#x27;lkey&#x27;: [&#x27;K0&#x27;, &#x27;K1&#x27;, &#x27;K2&#x27;],
+    &#x27;value_left&#x27;: [&#x27;L0&#x27;, &#x27;L1&#x27;, &#x27;L2&#x27;]
+})
+
+# 定义右表：含rkey列
+right_df_keys = pd.DataFrame({
+    &#x27;rkey&#x27;: [&#x27;K0&#x27;, &#x27;K1&#x27;, &#x27;K3&#x27;],    
+    &#x27;value_right&#x27;: [&#x27;R0&#x27;, &#x27;R1&#x27;, &#x27;R3&#x27;]
+})
+
+# 使用left_on和right_on(当连接键列名不同时)
+merge_diff_keys = pd.merge(left_df_keys, right_df_keys, 
+                           left_on=&#x27;lkey&#x27;,right_on=&#x27;rkey&#x27;, how=&#x27;inner&#x27;)
+
+# &#x27;lkey&#x27; 和 &#x27;rkey&#x27; 都会出现在结果中
+print(merge_diff_keys)</code></pre><h3>教材说明</h3><pre><code>【例8-25】合并包括重复列的数据框。</code></pre><h3>教材代码单元</h3><pre><code># 定义左表
+left_sfx = pd.DataFrame({
+    &#x27;id&#x27;: [1, 2, 3],
+    &#x27;value&#x27;: [&#x27;L_A&#x27;, &#x27;L_B&#x27;, &#x27;L_C&#x27;],
+    &#x27;common_col&#x27;: [10, 20, 30]
+})
+
+# 定义右表
+right_sfx = pd.DataFrame({
+    &#x27;id&#x27;: [2, 3, 4],
+    &#x27;value&#x27;: [&#x27;R_X&#x27;, &#x27;R_Y&#x27;, &#x27;R_Z&#x27;], 
+    &#x27;common_col&#x27;: [200, 300, 400]  
+})
+
+# 默认后缀
+merge_default_sfx = pd.merge(left_sfx, right_sfx, on=&#x27;id&#x27;, how=&#x27;inner&#x27;)
+print(merge_default_sfx)</code></pre><h3>教材代码单元</h3><pre><code># 自定义后缀
+merge_custom_sfx = pd.merge(left_sfx, right_sfx, on=&#x27;id&#x27;,
+                            how=&#x27;inner&#x27;, suffixes=(&#x27;_left&#x27;, &#x27;_right&#x27;))
+print(merge_custom_sfx)</code></pre></section><section id="8.3.3-join-函数"><h2>8.3.3 join()函数</h2><h3>教材说明</h3><pre><code>【例8-26】合并不同索引的数据框，分别进行左连接和外连接。</code></pre><h3>教材代码单元</h3><pre><code># 定义左表
+left_df = pd.DataFrame(
+    {&quot;A&quot;: [&quot;A0&quot;, &quot;A1&quot;, &quot;A2&quot;], &quot;B&quot;: [&quot;B0&quot;, &quot;B1&quot;, &quot;B2&quot;]}, index=[&quot;K0&quot;, &quot;K1&quot;, &quot;K2&quot;]
+)
+
+# 定义右表
+right_df = pd.DataFrame(
+    {&quot;C&quot;: [&quot;C0&quot;, &quot;C2&quot;, &quot;C3&quot;], &quot;D&quot;: [&quot;D0&quot;, &quot;D2&quot;, &quot;D3&quot;]}, index=[&quot;K0&quot;, &quot;K2&quot;, &quot;K3&quot;]
+)
+
+# 默认左连接
+result = left_df.join(right_df)
+print(result)</code></pre><h3>教材代码单元</h3><pre><code># 外连接
+result = left_df.join(right_df, how=&quot;outer&quot;)
+print(result)</code></pre><h3>教材说明</h3><pre><code>【例8-27】合并不同索引的数据框，通过参数on传递数据框要对齐的列。</code></pre><h3>教材代码单元</h3><pre><code># 定义左表
+left_df = pd.DataFrame({
+        &quot;A&quot;: [&quot;A0&quot;, &quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;],
+        &quot;B&quot;: [&quot;B0&quot;, &quot;B1&quot;, &quot;B2&quot;, &quot;B3&quot;],
+        &quot;key&quot;: [&quot;K0&quot;, &quot;K1&quot;, &quot;K0&quot;, &quot;K1&quot;],
+})
+
+# 定义右表
+right_df = pd.DataFrame({&quot;C&quot;: [&quot;C0&quot;, &quot;C1&quot;], &quot;D&quot;: [&quot;D0&quot;, &quot;D1&quot;]},
+                     index=[&quot;K0&quot;, &quot;K1&quot;])
+
+# 通过参数on传递要对齐的列
+result = left_df.join(right_df, on=&quot;key&quot;)
+print(result)</code></pre></section><section id="8.3.4-combine_first-函数"><h2>8.3.4 combine_first()函数</h2><h3>教材说明</h3><pre><code>【例8-28】使用combine_first()将一个数据框的非缺失值填充另一数据框的缺失值。</code></pre><h3>教材代码单元</h3><pre><code># 定义两个数据框
+df_c1 = pd.DataFrame({&#x27;A&#x27;: [1.0, np.nan, 3.0], &#x27;B&#x27;: [np.nan, 5.0, 6.0]})
+df_c2 = pd.DataFrame({&#x27;A&#x27;: [10.0, 11.0, 12.0], &#x27;B&#x27;: [20.0, 21.0, 22.0], 
+                      &#x27;C&#x27;: [30.0, 31.0, 32.0]}, index=[0,1,2])
+
+# 缺失值填充
+combined_df = df_c1.combine_first(df_c2)
+print(combined_df)</code></pre></section><section id="8.4-实战案例-中国知网数据清洗"><h2>8.4 实战案例：中国知网数据清洗</h2></section><section id="8.4.1-加载与查看数据"><h2>8.4.1 加载与查看数据</h2><h3>教材代码单元</h3><pre><code># 导入所需模块
+import pandas as pd 
+import numpy as np 
+import os
+
+# 设置默认工作路径
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第8章/&quot;)
+df = pd.read_csv(&#x27;cssci_org_test.csv&#x27;)</code></pre><h3>教材代码单元</h3><pre><code>print(&quot;数据形状：&quot;, df.shape)</code></pre><h3>教材代码单元</h3><pre><code># 查看前3行，默认是前5行，版面限制，用户可自行运行代码查看具体结果。
+df.head(3)</code></pre><h3>教材代码单元</h3><pre><code># 默认查看后3行，默认为后5行
+df.tail(3)</code></pre><h3>教材代码单元</h3><pre><code># 随机抽取样本，默认抽取1行，按比例抽取可使用frac参数
+df.sample(3)</code></pre><h3>教材代码单元</h3><pre><code># 也可以查看特定列
+df[&#x27;author&#x27;][20: 25]</code></pre><h3>教材代码单元</h3><pre><code># 求一列均值，自动排除空值
+print(df[&#x27;page_num&#x27;].mean())</code></pre><h3>教材代码单元</h3><pre><code># 求两列均值
+print(df[[&#x27;page_num&#x27;, &#x27;cited&#x27;]].mean())</code></pre><h3>教材代码单元</h3><pre><code># 查看某列的最大值
+print(df[&#x27;page_num&#x27;].max())</code></pre><h3>教材代码单元</h3><pre><code># 查看某列的最小值
+print(df[&#x27;page_num&#x27;].min())</code></pre><h3>教材代码单元</h3><pre><code># 一次性查看标准差、非空数据的数量、中位数和25%分位数
+print(df[&#x27;page_num&#x27;].agg([&#x27;std&#x27;, &#x27;count&#x27;, &#x27;median&#x27;, &#x27;quantile&#x27;]))</code></pre><h3>教材代码单元</h3><pre><code># 查看数据的统计值，只对数值数据有效
+print(df.describe())</code></pre></section><section id="8.4.2-初步清洗"><h2>8.4.2 初步清洗</h2><h3>教材代码单元</h3><pre><code># 删除重复数据
+df.drop_duplicates(subset = [&#x27;title&#x27;, &#x27;author&#x27;, &#x27;mag_name&#x27;], inplace = True)
+print(&quot;删除重复爬虫后数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 删除空值，这里删除author列为空的行
+df.dropna(subset = [&#x27;author&#x27;], inplace=True)
+print(&quot;删除作者列存在空值的行后的数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 删除非论文文章：删除标题中存在以下字段的数据
+npaper = &quot;&quot;&quot;卷首语|寄语|发刊词|序言|简讯|会讯|会议简述|会议综述|会议纪实|
+        研讨会|名单|纪要|诞辰|悼词|评奖|目录|启事|广告|公告&quot;&quot;&quot;
+df = df[~df[&#x27;title&#x27;].str.contains(npaper)]
+print(&quot;删除非论文后的数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 删除异常期刊名称
+amagazine = &quot;&quot;&quot;China&amp; WorldEconomy|China Leagal Science|湘潭大学社会科学学报研究生论丛|湘潭大学学报研究生论丛|
+            中央民族大学学报自然科学版|商情财经研究|科技广场管理科学|云南经济管理干部学院学报|山东农业农村经济|中国电视纪录|
+            公民与法法学|China International Studies|新课程研究教育研究与实验|北京联合大学学报自然科学版|北京联合大学学报教育教学研究专辑|
+            山西财经大学学报高等教育版|Chinese Journal of Library and Information Science|上海包装|药物评价研究|智能系统学报|中国战略新兴产业|
+            吉林大学学报工学版|商丘职业技术学院学报|食品科学|玉米科学|电脑知识与技术学术交流&quot;&quot;&quot;
+df = df[~df[&#x27;mag_name&#x27;].str.contains(amagazine)]
+print(&quot;删除异常期刊后的数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 删除标题异常样本
+df[&#x27;title_length&#x27;] = df[&#x27;title&#x27;].str.len()
+df = df[df[&#x27;title_length&#x27;] &lt; 100]
+df = df[df[&#x27;title_length&#x27;] &gt; 2]
+print(&quot;删除异常标题后的数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 删除论文页码长度异常的样本
+df = df[(df[&#x27;page_num&#x27;] &gt; 0) &amp; (df[&#x27;page_num&#x27;] &lt; 50)]
+print(&quot;删除页码异常后的数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 删除作者信息中包含”编辑部“的样本
+df = df[~df[&#x27;author&#x27;].str.contains(&#x27;编辑部&#x27;)]</code></pre><h3>教材代码单元</h3><pre><code># 作者人数计算
+df[&#x27;author_num&#x27;] = df[&#x27;author&#x27;].str.count(&#x27;;&#x27;) + 1
+# 删除作者数量大于等于20的样本
+df = df[df[&#x27;author_num&#x27;] &lt; 20]
+print(&quot;删除作者异常后的数量：&quot;, len(df))</code></pre><h3>教材代码单元</h3><pre><code># 期刊名称整理
+df[&quot;mag_name&quot;] = df[&#x27;mag_name&#x27;].str.replace(&quot;[()（）\n]&quot;, &quot;&quot;, regex=True)
+
+# 期刊名称样本读取
+mag_name = pd.read_csv(&#x27;mag_name_adj.csv&#x27;)
+print(mag_name.head(2))</code></pre><h3>教材代码单元</h3><pre><code># 替换不规范期刊名称
+for i in range(0, len(mag_name)):
+    df[&#x27;mag_name&#x27;] = df[&#x27;mag_name&#x27;].str.replace(str(mag_name.mag_name_ord[i]), 
+                                                str(mag_name.mag_name_new[i]))</code></pre><h3>教材代码单元</h3><pre><code># 查看分类号情况
+print(df[&quot;class_num&quot;].head(2))</code></pre><h3>教材代码单元</h3><pre><code># 分类号处理：只保留第一个字母
+df[&#x27;class_num&#x27;] = df[&#x27;class_num&#x27;].str.replace(&quot;分类号：&quot;, &quot;&quot;, regex=False).str.replace(r&#x27;\d+&#x27;, &quot;&quot;, regex=True).str.replace(&#x27;[.+-]&#x27;, &quot;&quot;, regex=True)
+print(df[&quot;class_num&quot;].head(2))</code></pre></section><section id="8.4.3-日期处理"><h2>8.4.3 日期处理</h2><h3>教材代码单元</h3><pre><code># 查看发表日期数据情况
+print(df[&#x27;year_period&#x27;].sample(5))</code></pre><h3>教材代码单元</h3><pre><code># 发表日期数据整理
+df[&#x27;year_period&#x27;] = df[&#x27;year_period&#x27;].str[0: 10]  
+df[&#x27;year&#x27;] = df[&#x27;year_period&#x27;].str[0: 4]
+df[&#x27;month&#x27;] = df[&#x27;year_period&#x27;].str[5: 7]
+
+# 删除样本日期存在错误的样本
+df = df[df[&#x27;year&#x27;].str.len() &gt; 0]
+
+# 将年和月数据都转换成整数
+df[&#x27;year&#x27;] = df[&#x27;year&#x27;].astype(&#x27;int&#x27;)</code></pre><h3>教材代码单元</h3><pre><code>df[&#x27;month&#x27;] = df[&#x27;month&#x27;].astype(&#x27;int&#x27;)
+print(df[&#x27;year&#x27;].head())</code></pre><h3>教材代码单元</h3><pre><code># 剔除发表年份异常样本
+df = df[(df[&#x27;year&#x27;] &gt; 1997) &amp; (df[&#x27;year&#x27;] &lt; 2019)]
+
+# 发表日期重整，均为某月1号
+df[&#x27;ym&#x27;] = df[&#x27;year&#x27;].astype(&#x27;str&#x27;) + &#x27;-&#x27; + df[&#x27;month&#x27;].astype(&#x27;str&#x27;) + &#x27;-&#x27; + &#x27;01&#x27;
+df[&#x27;ym&#x27;] = pd.to_datetime(df[&#x27;ym&#x27;])
+print(df[&#x27;ym&#x27;][0: 5])</code></pre><h3>教材代码单元</h3><pre><code># 查看最新样本量
+print(&quot;删除年份异常后的数量：&quot;, len(df))</code></pre></section><section id="8.4.4-数据的追加与合并"><h2>8.4.4 数据的追加与合并</h2><h3>教材代码单元</h3><pre><code>df2 = pd.read_csv(&#x27;cssci_org_test.csv&#x27;)
+print(df2.shape)</code></pre><h3>教材代码单元</h3><pre><code># 数据追加
+df_new = pd.concat([df, df2])
+print(df_new.shape)</code></pre><h3>教材代码单元</h3><pre><code># 读取期刊主办单位等信息
+fmag = pd.read_csv(&#x27;mag_unit.csv&#x27;)
+print(fmag.shape)</code></pre><h3>教材代码单元</h3><pre><code># 数据合并：补充期刊主办单位等信息
+df = pd.merge(df, fmag, on = [&#x27;mag_name&#x27;], how=&#x27;left&#x27;)
+df.dropna(subset=[&#x27;mag_city_code&#x27;], inplace=True)
+df.shape</code></pre></section><section id="8.4.5-数据分组与聚合"><h2>8.4.5 数据分组与聚合</h2><h3>教材代码单元</h3><pre><code># 按照期刊进行聚合
+cssci_mcount = df.groupby([&#x27;mag_name&#x27;], as_index=False)[&#x27;title&#x27;].count()
+cssci_mcount.to_csv(&#x27;cssci_mcount.csv&#x27;, encoding=&#x27;utf-8&#x27;, index=False)
+
+# 抽样样本中一共涉及11个期刊
+print(cssci_mcount.shape)</code></pre><h3>教材代码单元</h3><pre><code>print(cssci_mcount.head(2))</code></pre><h3>教材代码单元</h3><pre><code># 展示作者信息
+print(df[&#x27;author&#x27;][0: 5])</code></pre><h3>教材代码单元</h3><pre><code># 识别第一作者
+df[&#x27;author_first&#x27;] = df[&#x27;author&#x27;].str.split(&#x27;;&#x27;, expand=True)[0]
+print(df[&#x27;author_first&#x27;][0: 5])</code></pre><h3>教材代码单元</h3><pre><code># 合作者提取
+df[&#x27;coauthor&#x27;] = df[&#x27;author&#x27;].str.split(&#x27;;&#x27;, )[1:]
+print(df[&#x27;coauthor&#x27;][0: 5])</code></pre><h3>教材代码单元</h3><pre><code># 按照作者聚合数据
+author_units = df.groupby(&#x27;author_first&#x27;).agg(
+    title_sum=(&#x27;title&#x27;, &#x27;sum&#x27;),
+    paper_num=(&#x27;title&#x27;, &#x27;count&#x27;),
+    mag_name=(&#x27;mag_name&#x27;, &#x27;sum&#x27;)
+).reset_index()
+
+# 聚合样本量
+print(&quot;作者聚合后样本量：&quot;, len(author_units))</code></pre><h3>教材代码单元</h3><pre><code># 数据保存
+author_units.to_csv(&#x27;author_units.csv&#x27;, encoding=&#x27;utf-8&#x27;)</code></pre></section><section id="8.4.6-生成新字段"><h2>8.4.6 生成新字段</h2><h3>教材代码单元</h3><pre><code># 合并标题、关键词和摘要，方便后面计算主题模型
+df[&#x27;keyword&#x27;] = df[&#x27;keyword&#x27;].fillna(&#x27;;&#x27;)
+df[&#x27;content&#x27;] = df[&#x27;title&#x27;] + &#x27;#&#x27; + df[&#x27;keyword&#x27;] + &#x27;#&#x27; + df[&#x27;abstract&#x27;]
+
+# 将标题+关键词+摘要少于100字的样本删除
+df = df[df[&#x27;content&#x27;].str.len() &gt; 100]
+print(df.shape)</code></pre><h3>教材代码单元</h3><pre><code># 关键词和资助信息整理
+df[&quot;keyword&quot;] = df[&#x27;keyword&#x27;].str.replace(&quot;关键词：|\n&quot;, &quot;&quot;, regex=True)
+df[&quot;keyword_num&quot;] = df[&#x27;keyword&#x27;].str.count(&quot;;&quot;)
+df[&#x27;abstract_len&#x27;] = df[&#x27;abstract&#x27;].str.len()</code></pre><h3>教材代码单元</h3><pre><code># 基金资助信息查询
+print(df[&quot;fund&quot;].head(3))</code></pre><h3>教材代码单元</h3><pre><code># 清洗基金字段：只保留课题编号
+df[&#x27;fund&#x27;]= df[&#x27;fund&#x27;].str.findall(&#x27;\(*([A-Z0-9-]+)\)&#x27;)
+print(df[&#x27;fund&#x27;][0: 3])</code></pre><h3>教材代码单元</h3><pre><code># 计算作者发表的论文所在的期刊种类数量
+print(author_units[&#x27;mag_name&#x27;][20: 25])</code></pre><h3>教材代码单元</h3><pre><code>author_units[&#x27;mag_num&#x27;] = author_units[&#x27;mag_name&#x27;].apply(lambda x: len(set(x[0:-1].split(&#x27;;&#x27;))))
+print(author_units.mag_num[20: 25])</code></pre><h3>教材代码单元</h3><pre><code># 全部数据保存
+print(df.shape)
+df.to_csv(&#x27;cssci_clean.csv&#x27;, encoding=&#x27;utf-8&#x27;, index=False)
+
+# 原始样本数据量太大，另保存一个只包含部分列的数据
+dfs=df[[&#x27;mag_name&#x27;,&#x27;cited&#x27;,&#x27;download&#x27;]] [0:20]
+print(df.shape) 
+dfs.to_csv(&#x27;cssci_short.csv&#x27;, encoding=&#x27;utf-8&#x27;, index=False)</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

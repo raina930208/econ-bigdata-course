@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第01次理论｜课程导论与AI环境（课件）</title><style>*{box-sizing:border-box}body{margin:0;color:#172f45;background:#eef3f6;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.7}a{color:#087388}button{font:inherit;cursor:pointer}.toolbar{position:sticky;top:0;z-index:3;background:#102f49;color:#fff;display:flex;gap:.6rem;align-items:center;padding:.55rem 1rem;flex-wrap:wrap}.toolbar button{border:1px solid #9bcbd2;background:transparent;color:white;border-radius:6px;padding:.2rem .7rem}.toolbar a{color:#bceff1}.progress{margin-left:auto}.deck{max-width:1200px;margin:auto;padding:1rem}.slide{background:white;border-radius:14px;margin:1rem auto;padding:clamp(1.3rem,3.5vw,3rem);min-height:60vh;box-shadow:0 4px 24px #17324d14}.slide h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.25}.slide h2{font-size:clamp(1.5rem,2.8vw,2.3rem);color:#125f70;line-height:1.3}.kicker{color:#ad681a;font-weight:bold;letter-spacing:.08em}.lead{font-size:1.18rem;line-height:1.7}.box{background:#eef8f7;border-left:5px solid #168575;padding:.8rem 1rem;margin:1rem 0}.warn{background:#fff6e8;border-left-color:#d6942d}.tip{background:#f0edff;border-left-color:#6b4ce6}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142b3d;color:#f4fafb;border-radius:8px;padding:1rem;line-height:1.5;font-size:.94rem}code{font-family:Consolas,monospace}details{background:#f0f6f9;padding:.6rem 1rem;border-radius:8px;margin:.6rem 0}.note{color:#506779}.small{font-size:.9rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.split>div{background:#f4f8fa;padding:1rem;border-radius:8px}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.cols3>div{background:#f4f8fa;padding:.8rem;border-radius:8px}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid #cbd5e0;padding:.5rem .8rem;text-align:left}th{background:#e8f0f6}ul,ol{margin:.4rem 0;padding-left:1.3rem}footer{max-width:1100px;margin:auto;padding:2rem;color:#536c7b}.hidden{display:none!important}@media(max-width:700px){.split,.cols3{grid-template-columns:1fr}.slide{min-height:45vh}}@media print{.toolbar{display:none}.slide{display:block!important;min-height:0;break-after:page;box-shadow:none}}</style></head><body><nav class="toolbar"><a href="本课导航.html">← 本课导航</a><button id="prev">← 上一页</button><button id="next">下一页 →</button><button id="mode">切换演示 / 全文</button><span id="page" class="progress"></span></nav><main class="deck">
+<!-- ====== 第一部分：课程概览 ====== -->
+<section class="slide"><div class="kicker">课程导入</div><h2>课程导论与AI环境</h2><p class="lead">第01次理论 · 2标准学时</p><div class="box"><strong>核心问题：</strong>5000行是否等于5000个不同订单？</div><p>郭峰《Python语言与经济大数据分析》配套 · 经济问题驱动＋AI辅助＋数据核验</p></section>
+
+<section class="slide"><div class="kicker">本课地图</div><h2>本次课你将学到什么</h2><p class="lead">完成本单元后，你应能够：</p><div class="split"><div><strong>🧠 解释</strong><ul><li>经济大数据分析的基本流程</li><li>观察单位、样本与指标的区别</li><li>AI在数据分析中的角色与边界</li></ul></div><div><strong>🔧 完成</strong><ul><li>打开教材数据并查看基本信息</li><li>判断"5000行≠5000个订单"</li><li>使用Cline解释df.shape的含义</li></ul></div></div><div class="box"><strong>课时：</strong>第1学时讲课程问题与数据思维；第2学时使用教师已有手册完成环境配置。</div></section>
+
+<section class="slide"><div class="kicker">教材定位</div><h2>从教材进入课堂</h2><p class="lead">本课对应郭峰教材以下小节。先浏览原教材内容，再回到本课件学习。</p><ul><li><strong><a href="教材/第1章内容索引.html#1.1">1.1 经济大数据的内涵与特征</a></strong> — 理解什么是经济大数据，它与传统统计数据的区别</li><li><strong><a href="教材/第1章内容索引.html#1.3">1.3 软件安装与环境配置</a></strong> — Python、VS Code、Jupyter与AI工具的配置</li><li><strong><a href="教材/第7章内容索引.html#7.1">7.1 Pandas数据类型简介</a></strong> — 数据框（DataFrame）的初步接触</li></ul></section>
+
+<section class="slide"><div class="kicker">为什么要学这门课</div><h2>经济学＋Python＋AI</h2><p class="lead">三个支柱，一个目标：用数据和代码回答经济问题。</p><div class="cols3"><div><strong>📊 经济问题</strong><p class="small">从"这个地区的消费水平怎么样"到"这份文件里哪些政策更常见"，把研究问题写成可测量的表述。</p></div><div><strong>💻 Python处理</strong><p class="small">读取数据、清洗、计算、画图——每一步代码都对应一个分析动作。</p></div><div><strong>🤖 AI辅助</strong><p class="small">Cline可以解释代码、建议修改、调试错误——但决定和核验由你来做。</p></div></div></section>
+
+<section class="slide"><div class="kicker">课程全景</div><h2>16次理论＋16次实训</h2><table><tr><th>阶段</th><th>内容</th><th>周次</th></tr><tr><td>基础数据</td><td>Python基础、Pandas、数据读取、清洗</td><td>1—8</td></tr><tr><td>可视化与项目</td><td>图表、电商消费分析简报</td><td>9—10</td></tr><tr><td>文本与AI</td><td>政府报告、词典指标、大模型抽取</td><td>11—14</td></tr><tr><td>综合与答辩</td><td>文本证据简报、项目展示与复现</td><td>15—16</td></tr></table></section>
+
+<section class="slide"><div class="kicker">评分规则</div><h2>这门课怎么考核</h2><table><tr><th>项目</th><th>占比</th><th>形式</th></tr><tr><td>个人基础与实训</td><td>40%</td><td>每次实训的Notebook提交与核验</td></tr><tr><td>项目一：电商消费分析</td><td>20%</td><td>Notebook＋简报（~800字）</td></tr><tr><td>项目二：文本证据简报</td><td>25%</td><td>Notebook＋指标表＋原文证据</td></tr><tr><td>个人现场解释</td><td>15%</td><td>第16次答辩与复现修改</td></tr></table><div class="box warn"><strong>注意：</strong>AI代码流畅运行不等于结果正确。核验和评分由教师负责。</div></section>
+
+<!-- ====== 第二部分：核心概念拆解 ====== -->
+<section class="slide"><div class="kicker">核心概念</div><h2>什么是"经济大数据分析"？</h2><p class="lead">从经济问题出发，用代码处理数据，得出有边界的答案。</p><div class="split"><div><strong>不是</strong><ul><li>会写代码就等于会分析</li><li>模型跑通了就对了</li><li>AI说的一定对</li></ul></div><div><strong>而是</strong><ul><li>先定问题，再选方法</li><li>每一步都要核验</li><li>AI是工具，你是决策者</li></ul></div></div><p class="small note">本课程所有数据来自郭峰教材配套文件，是教学样本，未经核实不能代表真实总体。</p></section>
+
+<section class="slide"><div class="kicker">核心概念</div><h2>观察单位——分析的基本单元</h2><p class="lead">数据分析的第一步：搞清楚"每一行代表什么"。</p><p>教材电商文件每行是一条<strong>记录</strong>。但一条记录不一定等于一笔独立订单——订单号（order_id）可能重复。</p><div class="box"><strong>关键区分：</strong><br>• 一条<strong>记录</strong> = 数据表中的一行<br>• 一个<strong>订单</strong> = 一次交易事件，由order_id标识<br>• 记录数 ≠ 订单数，需要先检查重复</div></section>
+
+<section class="slide"><div class="kicker">核心概念</div><h2>样本与总体——你能说什么</h2><p class="lead">你手里的数据代表什么范围？</p><table><tr><th>概念</th><th>本课对应</th><th>可以说什么</th></tr><tr><td>样本</td><td>5000条电商记录</td><td>"在该样本中……"</td></tr><tr><td>总体</td><td>某个电商平台的（未知）全量数据</td><td>不自动等同于</td></tr><tr><td>更广的现实</td><td>中国居民消费水平</td><td><strong>不能</strong>从该样本推断</td></tr></table><div class="box warn"><strong>原则：</strong>只说你数据范围内的结论。来源、代表性未核实时必须如实说明。</div></section>
+
+<section class="slide"><div class="kicker">核心概念</div><h2>指标——怎么量化的</h2><p class="lead">"订单金额"不是一个数字，你需要定义：</p><ul><li><strong>分子：</strong>哪个字段？（amount）</li><li><strong>分母：</strong>按什么口径？（所有记录？去重后的订单？某一地区？）</li><li><strong>单位：</strong>是什么？（教材未告知货币单位，需标注"待核实"）</li><li><strong>时间范围：</strong>包含了哪些日期？</li></ul><div class="box"><strong>本课示例：</strong>在教材电商文件的5000条记录中，amount字段的均值是多少？如果按order_id去重，结果会变吗？</div></section>
+
+<section class="slide"><div class="kicker">数据简介</div><h2>本课数据：电商平台销售数据</h2><p class="lead">来源：郭峰教材第7章配套文件 <code>电商平台销售数据.csv</code>。</p><table><tr><th>字段</th><th>含义</th><th>类型</th><th>注意事项</th></tr><tr><td>order_id</td><td>订单编号</td><td>字符串</td><td>可能存在重复，非唯一主键</td></tr><tr><td>order_date</td><td>订单日期</td><td>字符串</td><td>需转为日期类型</td></tr><tr><td>user_id</td><td>用户编号</td><td>字符串</td><td>—</td></tr><tr><td>amount</td><td>订单金额</td><td>数值</td><td>货币单位待核实</td></tr><tr><td>product_category</td><td>产品品类</td><td>字符串</td><td>—</td></tr><tr><td>payment_method</td><td>支付方式</td><td>字符串</td><td>—</td></tr><tr><td>rating</td><td>评分</td><td>数值</td><td>—</td></tr><tr><td>region</td><td>地区</td><td>字符串</td><td>样本地区，不具总体代表性</td></tr></table><p class="small note">数据为原样副本（SHA-256已记录在材料清单中）。地区字段为样本地区，不代表真实地理分布。</p></section>
+
+<!-- ====== 第三部分：核心问题展开 ====== -->
+<section class="slide"><div class="kicker">问题导入</div><h2>核心问题：5000行＝5000个订单？</h2><p class="lead">先别跑代码，用你的直觉回答。</p><div class="split"><div><strong>如果等于：</strong><ul><li>每条记录对应一个独立订单</li><li>order_id没有重复</li><li>可以直接按记录计算订单指标</li></ul></div><div><strong>如果不等于：</strong><ul><li>某些订单被拆成多行</li><li>或者同一编号对应不同事件</li><li>需要先处理重复才能计算订单层面指标</li></ul></div></div><div class="box tip"><strong>课堂活动：</strong>举手或投票，看看班里有多少人选"等于"、多少人选"不等于"。然后我们用数据来验证。</div></section>
+
+<section class="slide"><div class="kicker">核心知识 1/5</div><h2>经济问题如何收窄</h2><p class="lead">宽泛的问题无法直接用代码回答。你需要把它写成：</p><div class="box"><strong>公式：</strong>"在<em>（指定数据来源）</em>中，<em>（指定观察单位）</em>的<em>（指定指标）</em>在<em>（指定时期/分组）</em>如何分布？"</div><p><strong>举例：</strong></p><ul><li>❌ "消费水平怎么样？"（太宽泛）</li><li>✅ "在教材电商文件的5000条记录中，不同region的amount记录均值是多少？"</li></ul></section>
+
+<section class="slide"><div class="kicker">易错点 1/5</div><h2>收窄问题时的常见错误</h2><div class="box warn"><strong>不能在数据来源和代表性未知时说成"居民消费水平"。</strong></div><p>教材电商数据不等于全国居民消费数据。你只能说"在本文件的样本中"。</p><details><summary>🔍 如何检查自己是否犯错？</summary><ul><li>你的结论里有没有出现"居民""全国""整体"这类词？</li><li>你是否说明了数据来源和样本量？</li><li>你是否提到了该数据的局限？</li></ul></details></section>
+
+<section class="slide"><div class="kicker">核心知识 2/5</div><h2>观察单位与主键</h2><p class="lead">一行不等于一个订单。order_id是"候选主键"，需要验证。</p><div class="split"><div><strong>什么情况下order_id是主键？</strong><ul><li>每个order_id只出现一次</li><li>同一order_id不会对应多行</li></ul></div><div><strong>什么情况下不是？</strong><ul><li>同一订单拆成多行（如分期）</li><li>数据录入错误导致重复</li><li>多笔交易共用编号</li></ul></div></div><p class="small">第06次课会系统学习数据清洗（缺失、重复、异常），这里先建立"不能假设唯一"的意识。</p></section>
+
+<section class="slide"><div class="kicker">易错点 2/5</div><h2>看见重复就删除？</h2><div class="box warn"><strong>看见重复编号就删除，会在不知道业务关系时改变样本。</strong></div><p>重复的原因多种多样：</p><ul><li>可能是合理的（退款重下单、补偿订单）</li><li>可能是数据问题（录入重复、导出错误）</li><li>也可能需要更多字段才能判断</li></ul><p>删除前，先看重复记录的其他字段是否相同，记录你的决定和理由。</p></section>
+
+<section class="slide"><div class="kicker">核心知识 3/5</div><h2>AI在课程中的位置</h2><p class="lead">Cline是你的编程助手，不是你的替代品。</p><table><tr><th>AI可以做</th><th>你必须做</th></tr><tr><td>解释df.shape的含义</td><td>核对AI解释是否正确</td></tr><tr><td>建议数据清洗代码</td><td>审查代码逻辑和适用范围</td></tr><tr><td>调试报错信息</td><td>理解错误原因，不只复制粘贴</td></tr><tr><td>草拟分析报告</td><td>逐个核验报告中的数字和结论</td></tr></table><div class="box tip"><strong>协作原则：</strong>先写清楚你的输入、预期输出和验收标准，再让AI给建议。</div></section>
+
+<section class="slide"><div class="kicker">易错点 3/5</div><h2>模型输出流畅≠结果正确</h2><div class="box warn"><strong>模型输出流畅和代码成功运行，都不构成结果正确的证据。</strong></div><p>你需要做的核验：</p><ol><li>代码跑了<br><span class="small note">→ 检查：有输出就是对的？不，输出必须和原始数据对上。</span></li><li>没有报错<br><span class="small note">→ 检查：Pandas的errors='coerce'静默把问题值变NaN，你可能不知道。</span></li><li>结果看起来合理<br><span class="small note">→ 检查：手算5条记录验证均值和中位数。</span></li></ol></section>
+
+<section class="slide"><div class="kicker">核心知识 4/5</div><h2>环境的四次验证</h2><p class="lead">四项独立检查，任何一项失败都不等于其他也失败。</p><div class="cols3"><div><strong>1️⃣ Python解释器</strong><p class="small">终端输入<code>python --version</code>；确认版本≥3.9。</p></div><div><strong>2️⃣ Notebook内核</strong><p class="small">Jupyter中选对kernel，运行<code>import sys; print(sys.executable)</code>。</p></div><div><strong>3️⃣ 文件路径</strong><p class="small">在VS Code打开本课文件夹；<code>os.getcwd()</code>应指向本文件夹。</p></div></div><div class="cols3"><div><strong>4️⃣ Cline连接</strong><p class="small">发送一条简单问题确认AI可用；API Key不写入代码。</p></div></div></section>
+
+<section class="slide"><div class="kicker">易错点 4/5</div><h2>不要把API密钥泄露出去</h2><div class="box warn"><strong>不在截图、笔记、课件、Notebook或雨课堂作业中展示API密钥。</strong></div><p>API密钥（长串字符）等于你的账户密码：</p><ul><li>❌ 写在代码里再截图</li><li>❌ 粘贴到Notebook的markdown里</li><li>❌ 通过雨课堂提交</li><li>✅ 单独在安全渠道管理（如教师分发的凭据文件）</li></ul></section>
+
+<section class="slide"><div class="kicker">核心知识 5/5</div><h2>雨课堂——本课唯一教学管理平台</h2><p class="lead">雨课堂负责：发布材料、收取作业、教师批注、导出成绩。</p><div class="split"><div><strong>雨课堂做</strong><ul><li>发布课件和通知</li><li>收集Notebook/ZIP提交</li><li>教师在线批注</li><li>导出成绩</li></ul></div><div><strong>雨课堂不做</strong><ul><li>在线运行Notebook</li><li>自动代码判分</li><li>管理API密钥</li></ul></div></div><p class="small note">学生本地用VS Code/Jupyter运行代码，作业通过雨课堂提交。</p></section>
+
+<section class="slide"><div class="kicker">易错点 5/5</div><h2>不要把"记录"说成"事实"</h2><div class="box warn"><strong>分析结果只是对数据文件的描述，不等于现实世界的真相。</strong></div><p>正确的说法：</p><ul><li>✅ "在该样本中，wyoming地区的记录金额均值为……"</li><li>❌ "wyoming居民的消费水平是……"</li></ul></section>
+
+<!-- ====== 第四部分：代码演示与逐行讲解 ====== -->
+<section class="slide"><div class="kicker">教师演示</div><h2>第一步：读取并查看数据</h2><p class="lead">确认当前工作目录是本课文件夹，运行以下代码。</p><pre><code>import pandas as pd
+df = pd.read_csv('数据/电商平台销售数据.csv')
+print('数据维度:', df.shape)
+print(df[['order_id','amount','region']].head(3).to_string(index=False))</code></pre><div class="box"><strong>预期输出：</strong><br>• shape应该输出<code>(5000, 8)</code>——5000行，8列<br>• head(3)显示前3行的order_id、amount和region</div></section>
+
+<section class="slide"><div class="kicker">代码讲解</div><h2>逐行解读：读取数据</h2><table><tr><th>代码</th><th>做什么</th></tr><tr><td><code>import pandas as pd</code></td><td>导入pandas库，别名pd。pandas是Python处理表格数据的核心工具。</td></tr><tr><td><code>pd.read_csv('数据/电商...')</code></td><td>读取CSV文件。"数据/"是相对路径，指本文件夹下的"数据"子文件夹。</td></tr><tr><td><code>df = ...</code></td><td>把读取结果赋值给变量df（DataFrame对象）。</td></tr><tr><td><code>df.shape</code></td><td>返回(行数, 列数)的元组。</td></tr><tr><td><code>df[['order_id',...]]</code></td><td>选取指定的三列，返回一个子DataFrame。</td></tr><tr><td><code>.head(3)</code></td><td>取前3行。</td></tr><tr><td><code>.to_string(index=False)</code></td><td>转字符串输出，不显示行索引。</td></tr></table></section>
+
+<section class="slide"><div class="kicker">代码讲解</div><h2>pandas是什么？</h2><p class="lead">pandas是Python中最常用的数据处理库。我们这门课大量用到它。</p><p><strong>DataFrame（数据框）：</strong>pandas的核心数据结构，类似Excel表格，有行和列。</p><ul><li>每列有列名（如order_id, amount）</li><li>每行有一条记录</li><li>可以按列筛选、按条件过滤、分组计算</li></ul><p class="small note">第07—08次课会系统学习pandas的筛选、分组和聚合操作。本课先建立直观认识。</p></section>
+
+<section class="slide"><div class="kicker">代码讲解</div><h2>相对路径——文件在哪里？</h2><p class="lead">'数据/电商平台销售数据.csv' 是一个<strong>相对路径</strong>。</p><p>它以当前工作目录（cwd）为起点去找文件。</p><pre><code>本课文件夹/
+├── 课件.html          ← 你在这里
+├── 学生实训.ipynb
+├── 数据/              ← "数据/"指向这里
+│   └── 电商平台销售数据.csv  ← 实际文件
+├── 教材/
+│   └── ...
+└── 教师参考/
+    └── ...</code></pre><div class="box"><strong>关键：</strong>在VS Code打开<strong>本课文件夹</strong>（不是上级目录），再运行Notebook。否则路径对不上。</div></section>
+
+<section class="slide"><div class="kicker">代码讲解</div><h2>df.shape 返回什么？</h2><p class="lead">一个<strong>元组(tuple)</strong>，包含两个整数：(行数, 列数)。</p><pre><code>df.shape   →   (5000, 8)
+#                     ^行   ^列</code></pre><p>重要：<code>df.shape[0]</code>是<strong>记录条数</strong>，不是独立订单数。要查订单数，需要用：</p><pre><code>df['order_id'].nunique()      # 不同order_id的数量
+df['order_id'].duplicated().sum()  # 重复的条数</code></pre></section>
+
+<section class="slide"><div class="kicker">代码讲解</div><h2>.head() 和 .tail()</h2><p class="lead">快速预览数据的前几行或后几行。</p><pre><code>df.head()    # 默认前5行
+df.head(10)  # 前10行
+df.tail()    # 最后5行</code></pre><p><strong>为什么用head而不是直接print(df)？</strong>5000行全部打印会刷屏，看不到重点。先看前几行确认数据读对了。</p><div class="box tip">常见习惯：读完数据后立即<code>df.head()</code> + <code>df.info()</code> + <code>df.describe()</code>三步检查。</div></section>
+
+<section class="slide"><div class="kicker">教师演示</div><h2>第二步：检查订单唯一性</h2><p class="lead">现在来回答核心问题。</p><pre><code>print('总记录数:', len(df))
+print('不同订单号数:', df['order_id'].nunique())
+print('重复编号的记录数:', df['order_id'].duplicated().sum())
+# 查看重复编号的例子
+dup_mask = df['order_id'].duplicated(keep=False)
+print('\n涉及重复的记录（前6行）:')
+print(df.loc[dup_mask, ['order_id','amount','region']].head(6).to_string(index=False))</code></pre><div class="box"><strong>预期发现：</strong>记录数(5000) > 不同订单号数 → 存在重复。重复编号涉及多少条记录？这些记录的amount是否相同？</div></section>
+
+<section class="slide"><div class="kicker">代码讲解</div><h2>逐行解读：检查唯一性</h2><table><tr><th>代码</th><th>做什么</th></tr><tr><td><code>len(df)</code></td><td>返回DataFrame的行数，等价于df.shape[0]。</td></tr><tr><td><code>.nunique()</code></td><td>返回该列有多少个不同的值（unique count）。</td></tr><tr><td><code>.duplicated()</code></td><td>返回布尔序列：True表示该行是之前出现过的重复值。</td></tr><tr><td><code>.duplicated(keep=False)</code></td><td>标记所有重复的行（包括第一次出现），用于查看重复组。</td></tr><tr><td><code>.sum()</code></td><td>对布尔值求和（True=1, False=0），得到重复记录数。</td></tr><tr><td><code>df.loc[mask, 列]</code></td><td>按布尔掩码选取行，再选指定列。</td></tr></table></section>
+
+<section class="slide"><div class="kicker">判断与讨论</div><h2>结论：5000行 ≠ 5000个订单</h2><p class="lead">实际唯一订单号数小于5000。这说明有重复编号。</p><div class="box"><strong>这意味着什么？</strong><ul><li>如果计算"订单层面"的指标，需要先去重</li><li>如果不关心订单唯一性（只做记录层面的统计），可以直接用5000条</li><li>关键是<strong>明确你计算的口径是什么</strong></li></ul></div><div class="box warn"><strong>教师追问：</strong>这些重复是数据录入错误，还是合理的业务场景？仅从数据本身无法判断——需要数据和业务知识。</div></section>
+
+<!-- ====== 第五部分：AI协作详解 ====== -->
+<section class="slide"><div class="kicker">AI协作</div><h2>Cline怎么帮你</h2><p class="lead">Cline是你VS Code里的AI助手，可以对话、看代码、建议修改。</p><div class="split"><div><strong>它能做什么</strong><ul><li>解释代码含义</li><li>建议修改和优化</li><li>帮助调试报错</li><li>补全代码片段</li></ul></div><div><strong>需要你做什么</strong><ul><li>描述清楚你要什么</li><li>审查它的建议再执行</li><li>核对修改后的结果</li><li>不把密钥发给它</li></ul></div></div></section>
+
+<section class="slide"><div class="kicker">AI协作</div><h2>本课AI任务示范</h2><p class="lead">在Cline中输入以下提示词：</p><pre><code>解释df.shape和head的含义。不要修改任何文件。</code></pre><p>预期Cline会回复：</p><ul><li>df.shape返回(行数, 列数)的元组</li><li>.head(n)返回DataFrame的前n行，默认5行</li><li>这两个操作都是"只读"的，不修改原始数据</li></ul><div class="box tip"><strong>检查：</strong>把Cline的解释和你自己的理解对照；有疑问追问，不要盲信。</div></section>
+
+<section class="slide"><div class="kicker">AI协作</div><h2>写好提示词的六要素</h2><table><tr><th>要素</th><th>示例</th></tr><tr><td>角色</td><td>"你是一位Python数据分析助教"</td></tr><tr><td>背景</td><td>"我正在学习pandas，刚读入了一个5000行的CSV文件"</td></tr><tr><td>任务</td><td>"请解释df.shape的含义"</td></tr><tr><td>约束</td><td>"不要修改任何文件；只用中文回复"</td></tr><tr><td>格式</td><td>"请用1-2段话回答，附带一个代码示例"</td></tr><tr><td>自检</td><td>"请在回复末尾检查你的解释是否涵盖了shape的两个维度"</td></tr></table><p class="small note">本周的AI任务先练习简单的。第02次课开始逐步学习更结构化的提示词写作。</p></section>
+
+<section class="slide"><div class="kicker">AI协作</div><h2>AI协商流程：三步法</h2><p class="lead">不要直接接受AI的修改建议。用一个固定流程：</p><div class="cols3"><div><strong>1️⃣ 阅读</strong><p class="small">先读AI建议，理解它要改什么。看diff（文件差异），不是看摘要。</p></div><div><strong>2️⃣ 批准</strong><p class="small">确认修改的方向和范围都对，再批准执行。不确定的先追问。</p></div><div><strong>3️⃣ 核验</strong><p class="small">修改后重新运行代码，检查输出是否合理。必要时要回到原始数据核对。</p></div></div></section>
+
+<!-- ====== 第六部分：学生任务 ====== -->
+<section class="slide"><div class="kicker">学生任务</div><h2>任务1：环境测试与数据读取</h2><p class="lead">运行环境测试并记录Python解释器、Notebook内核与文件路径。</p><pre><code>import sys
+import pandas as pd
+import os
+
+print('Python版本:', sys.version)
+print('Python路径:', sys.executable)
+print('工作目录:', os.getcwd())
+
+df = pd.read_csv('数据/电商平台销售数据.csv')
+print('数据维度:', df.shape)
+print(df[['order_id','amount','region']].head(3))</code></pre><div class="box"><strong>✅ 自查：</strong>输出显示(5000, 8)了吗？工作目录指向本课文件夹了吗？</div></section>
+
+<section class="slide"><div class="kicker">学生任务</div><h2>任务2：提出一个经济问题</h2><p class="lead">以教材订单表为基础，写出一个可以回答的经济问题。</p><p><strong>要求：</strong></p><ol><li>观察单位是什么？（记录？订单？用户？）</li><li>样本范围是什么？（全部5000条？某个地区？某个时间段？）</li><li>指标是什么？（金额？数量？评分？）</li></ol><div class="box"><strong>示例：</strong>"在教材电商文件的5000条记录中，不同product_category的记录数量各是多少？"<br>— 观察单位：记录<br>— 样本范围：全部5000条<br>— 指标：记录数量（按品类分组）</div></section>
+
+<section class="slide"><div class="kicker">学生任务</div><h2>任务3：AI辅助与核验</h2><p class="lead">让Cline解释df.shape，并判断记录数是否等于不同订单数。</p><div class="split"><div><strong>AI任务步骤</strong><ol><li>向Cline发送提示词</li><li>阅读AI的回复</li><li>对照前面的代码结果核查</li><li>记录一处AI可能忽略的细节</li></ol></div><div><strong>记录格式</strong><ul><li>提示词原文</li><li>AI回复要点</li><li>你发现的差异或补充</li><li>你采取的行动</li></ul></div></div></section>
+
+<!-- ====== 第七部分：核验与自查 ====== -->
+<section class="slide"><div class="kicker">人工验收</div><h2>提交前必做的五步自查</h2><table><tr><th>步骤</th><th>做什么</th><th>✅ 通过标志</th></tr><tr><td>1. 重启内核</td><td>Kernel → Restart & Run All</td><td>所有cell无报错</td></tr><tr><td>2. 检查输出</td><td>逐个cell看输出是否合理</td><td>shape为(5000,8)</td></tr><tr><td>3. 确认来源</td><td>数据路径是否正确</td><td>文件在本课"数据"目录</td></tr><tr><td>4. 解释重复</td><td>说明订单重复的风险</td><td>明确记录数≠订单数</td></tr><tr><td>5. 清理密钥</td><td>搜索全文有无API Key</td><td>无长串密钥字符</td></tr></table></section>
+
+<section class="slide"><div class="kicker">提交规范</div><h2>雨课堂提交什么</h2><p class="lead">每次实训提交以下内容：</p><ol><li><strong>Notebook（.ipynb文件）或ZIP压缩包</strong> — 包含可运行的代码和输出</li><li><strong>结果说明（100—300字）</strong> — 数据来源、处理方式、核心发现和局限</li><li><strong>AI协作记录</strong> — 一次关键提示、采用的修改、发现的错误和核验方法</li></ol><div class="box warn"><strong>不得提交：</strong>API密钥截图、含个人敏感信息的文件、未经授权的第三方数据。</div></section>
+
+<!-- ====== 第八部分：扩展与衔接 ====== -->
+<section class="slide"><div class="kicker">与实训衔接</div><h2>理论课后，实训课做什么</h2><p class="lead">01次实训（2学时）是本次理论的对应实践。</p><table><tr><th>实训环节</th><th>内容</th><th>时长建议</th></tr><tr><td>环境验收</td><td>逐项检查Python/Jupyter/Cline是否可用</td><td>~30分钟</td></tr><tr><td>独立运行</td><td>打开学生Notebook，从头运行代码</td><td>~20分钟</td></tr><tr><td>提出并回答一个问题</td><td>自己提出一个经济问题并用代码回答</td><td>~30分钟</td></tr><tr><td>AI协作</td><td>用Cline解释代码，记录交互过程</td><td>~20分钟</td></tr><tr><td>提交作业</td><td>整理Notebook和说明后提交雨课堂</td><td>~20分钟</td></tr></table></section>
+
+<section class="slide"><div class="kicker">常见问题预览</div><h2>这些问题你大概率会碰到</h2><p><strong>Q: Cline能否代替我决定观察单位？</strong><br>A: 不能。AI可提候选方案，决定和核验由你完成。</p><p><strong>Q: 找不到数据文件怎么办？</strong><br>A: 在VS Code打开本课文件夹，确认工作目录是该文件夹。<code>import os; print(os.getcwd())</code>检查。</p><p><strong>Q: Notebook选不到Python内核？</strong><br>A: 检查Python和Jupyter扩展是否安装，所选解释器是否可用，ipykernel是否安装。</p><p><strong>Q: Cline或API不可用还能完成吗？</strong><br>A: 可以。先用已有Notebook完成离线计算，向教师报告连接故障。</p><p><a href="常见问题.html">打开完整常见问题与排错手册 →</a></p></section>
+
+<section class="slide"><div class="kicker">课后延伸</div><h2>如果你想走得更远</h2><ul><li><strong>阅读教材：</strong>完整浏览第1章和第7章7.1节；试运行教材原Notebook中的其他示例。</li><li><strong>探索数据：</strong>用<code>df.info()</code>、<code>df.describe()</code>查看数据类型和统计量；用<code>df.columns</code>列出所有列名。</li><li><strong>换个关键词：</strong>向Cline提问"df.info()和df.describe()的区别是什么？"</li><li><strong>预习02课：</strong>了解Python的基本数据类型（字符串、数值、列表、字典），为下次课做准备。</li></ul></section>
+
+<section class="slide"><div class="kicker">收束</div><h2>本次课总结</h2><p class="lead">你学到了三件事：</p><div class="cols3"><div><strong>📐 经济问题</strong><p class="small">把宽泛的问题写成观察对象、样本和指标。5000行≠5000个订单。</p></div><div><strong>💻 代码操作</strong><p class="small">用pandas读取CSV、查看shape、检查重复。理解了相对路径。</p></div><div><strong>🤖 AI协作</strong><p class="small">Cline可以解释代码，但决定和核验是你的事。不泄露密钥。</p></div></div><div class="box"><strong>下次课预告：</strong>第02次理论——变量类型、列表、字典与数据结构。制作3条虚构订单，理解Python如何表示数据。</div><p><a href="上机材料.html">打开分步上机材料</a> · <a href="常见问题.html">常见问题与排错</a> · <a href="学生实训.ipynb">学生Notebook</a></p></section>
+
+</main><footer>经济大数据分析本科课程｜参考郭峰教材配套数据；教学示例仅对所附文件有效。</footer><script>const slides=[...document.querySelectorAll('.slide')];let index=0;let present=false;const indicator=document.querySelector('#page');function show(){slides.forEach((s,i)=>s.classList.toggle('hidden',present&&i!==index));indicator.textContent=present?(index+1)+' / '+slides.length:'浏览模式 · '+slides.length+'页';}function go(d){if(!present){present=true;index=0}else index=Math.max(0,Math.min(slides.length-1,index+d));show();window.scrollTo(0,0)}document.querySelector('#prev').onclick=()=>go(-1);document.querySelector('#next').onclick=()=>go(1);document.querySelector('#mode').onclick=()=>{present=!present;show();window.scrollTo(0,0)};document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}if(e.key==='Escape'){present=false;show()}});show();</script></body></html>

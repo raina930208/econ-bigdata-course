@@ -1,0 +1,766 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第10章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第10章内容索引</h1></header><main><section><p>来源：第10章_文本数据处理进阶.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第10章_文本数据处理进阶.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第10章-文本数据处理进阶"><h2>第10章 文本数据处理进阶</h2><h3>教材说明</h3><pre><code>本章目录：    
+10.1 文本表征方法    
+10.2 文本情绪分类    
+10.3 文本主题分类    
+10.4 文本相似度    
+10.5 实战案例：管理层讨论与分析文本特征</code></pre></section><section id="10.1-文本表征方法"><h2>10.1 文本表征方法</h2></section><section id="10.1.1-独热表示法"><h2>10.1.1 独热表示法</h2><h3>教材说明</h3><pre><code>【例10-1】独热表示法示例。</code></pre><h3>教材代码单元</h3><pre><code>import numpy as np
+from sklearn.preprocessing import OneHotEncoder
+
+# 准备数据，Scikit-learn通常需要二维数组作为输入
+data = np.array([[&#x27;红&#x27;], [&#x27;黄&#x27;], [&#x27;蓝&#x27;], [&#x27;红&#x27;]])
+print(data)</code></pre><h3>教材代码单元</h3><pre><code># 初始化并拟合编码器
+# sparse_output=False 使得输出结果是标准的数组，而不是稀疏矩阵，方便查看
+encoder = OneHotEncoder(sparse_output=False)
+one_hot_encoded = encoder.fit_transform(data)
+print(one_hot_encoded)</code></pre><h3>教材代码单元</h3><pre><code># 查看编码器学习到的类别顺序
+print(encoder.categories_)</code></pre></section><section id="10.1.2-词袋模型"><h2>10.1.2 词袋模型</h2><h3>教材说明</h3><pre><code>【例10-2】使用词袋模型对文本进行向量表征。</code></pre><h3>教材代码单元</h3><pre><code>import jieba
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+
+# 准备语料库
+corpus = [
+    &#x27;我爱自然语言处理技术。&#x27;,
+    &#x27;自然语言处理是人工智能的一个分支。&#x27;,
+    &#x27;机器学习是实现人工智能的一种方法，深度学习是机器学习的一个子领域。&#x27;
+]
+
+# 使用jieba进行分词，并返回用空格连接的字符串
+def chinese_word_cut(text):
+    return &quot; &quot;.join(jieba.lcut(text))
+
+# 对语料库中的每个句子进行分词
+tokenized_corpus = [chinese_word_cut(sentence) for sentence in corpus]
+print(tokenized_corpus)</code></pre><h3>教材代码单元</h3><pre><code># 初始化CountVectorizer
+vectorizer = CountVectorizer()
+# 学习词典并转换文本数据
+# fit_transform()函数学习词典并将分词后的语料库转换为词袋向量矩阵
+X = vectorizer.fit_transform(tokenized_corpus)
+
+# 查看学习到的词典词语-&gt;索引的映射）
+print(vectorizer.vocabulary_)</code></pre><h3>教材代码单元</h3><pre><code># 为了更直观地查看，使用Pandas来展示词袋矩阵
+df = pd.DataFrame(X.toarray(), columns=vectorizer.get_feature_names_out(),
+                  index=[&#x27;文档1&#x27;, &#x27;文档2&#x27;, &#x27;文档3&#x27;])
+print(df)</code></pre></section><section id="10.1.3-TF-IDF算法"><h2>10.1.3 TF-IDF算法</h2><h3>教材说明</h3><pre><code>【例10-3】文本向量表征的TF-IDF方法。</code></pre><h3>教材代码单元</h3><pre><code>from sklearn.feature_extraction.text import TfidfVectorizer
+
+# 假设我们有三篇文档
+corpus = [
+    &#x27;苹果很好吃，我喜欢吃苹果。&#x27;,     
+    &#x27;香蕉和苹果都是很常见的水果。&#x27;,             
+    &#x27;橘子富含维生素C。&#x27;        
+]
+
+# 创建TfidfVectorizer实例
+# smooth_idf=True是默认选项，它会在分子和分母上都+1，防止除零错误。
+vectorizer = TfidfVectorizer(smooth_idf=True)
+
+# 学习语料库并转换成TF-IDF矩阵
+# fit_transform() 方法会学习词汇表，并计算每个文档的 TF-IDF 向量
+tfidf_matrix = vectorizer.fit_transform(corpus)
+
+# 获取词汇表（即所有不重复的词）
+feature_names = vectorizer.get_feature_names_out()
+
+# 将稀疏矩阵转换为更易读的Pandas数据框
+# toarray()将稀疏矩阵转为密集矩阵
+df_tfidf = pd.DataFrame(tfidf_matrix.toarray(), columns=feature_names, 
+                        index=[&#x27;文档1&#x27;, &#x27;文档2&#x27;, &#x27;文档3&#x27;])
+print(feature_names)</code></pre><h3>教材代码单元</h3><pre><code># TF-IDF矩阵
+print(df_tfidf)</code></pre></section><section id="10.1.4-Word2Vec词嵌入"><h2>10.1.4 Word2Vec词嵌入</h2><h3>教材说明</h3><pre><code>【例10-4】利用Word2Vec词嵌入表示文本。</code></pre><h3>教材代码单元</h3><pre><code># 导入gensim库中的Word2Vec模型
+from gensim.models import Word2Vec
+
+# 准备训练数据
+sentences = [
+    [&#x27;深度&#x27;, &#x27;学习&#x27;, &#x27;是&#x27;, &#x27;机器&#x27;, &#x27;学习&#x27;, &#x27;的&#x27;, &#x27;一个&#x27;, &#x27;分支&#x27;],
+    [&#x27;自然&#x27;, &#x27;语言&#x27;, &#x27;处理&#x27;, &#x27;是&#x27;, &#x27;人工智能&#x27;, &#x27;的&#x27;, &#x27;重要&#x27;, &#x27;领域&#x27;],
+    [&#x27;词&#x27;, &#x27;嵌入&#x27;, &#x27;是&#x27;, &#x27;自然&#x27;, &#x27;语言&#x27;, &#x27;处理&#x27;, &#x27;中&#x27;, &#x27;的&#x27;, &#x27;关键&#x27;, &#x27;技术&#x27;],
+    [&#x27;我&#x27;, &#x27;喜欢&#x27;, &#x27;用&#x27;, &#x27;Python&#x27;, &#x27;进行&#x27;, &#x27;机器&#x27;, &#x27;学习&#x27;, &#x27;项目&#x27;],
+    [&#x27;国王&#x27;, &#x27;是&#x27;, &#x27;一个&#x27;, &#x27;国家&#x27;, &#x27;的&#x27;, &#x27;男性&#x27;, &#x27;统治者&#x27;],
+    [&#x27;王后&#x27;, &#x27;是&#x27;, &#x27;一个&#x27;, &#x27;国家&#x27;, &#x27;的&#x27;, &#x27;女性&#x27;, &#x27;统治者&#x27;],
+    [&#x27;男人&#x27;, &#x27;和&#x27;, &#x27;女人&#x27;, &#x27;是&#x27;, &#x27;人类&#x27;, &#x27;的&#x27;, &#x27;两性&#x27;]
+]</code></pre><h3>教材代码单元</h3><pre><code># 训练Word2Vec模型
+model = Word2Vec(sentences=sentences, vector_size=100, window=5, 
+                 min_count=1, workers=4, sg=1)</code></pre><h3>教材代码单元</h3><pre><code># 保存和加载模型
+import os
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第10章/&quot;)
+model.save(&quot;word2vec_model.model&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 加载模型
+model = Word2Vec.load(&quot;word2vec_model.model&quot;)</code></pre><h3>教材代码单元</h3><pre><code># a.获取一个词的向量表示
+try:
+    word = &#x27;机器&#x27;
+    vector = model.wv[word]
+    print(f&quot;&#x27;{word}&#x27;词向量(前10维): \n{vector[:10]}&quot;)
+except KeyError:
+    print(f&quot;词&#x27;{word}&#x27;不在词汇表中。&quot;)</code></pre><h3>教材代码单元</h3><pre><code># b.寻找最相似的词
+# most_similar()函数可以找出与给定词最相关的词列表。
+try:
+    similar_words = model.wv.most_similar(&#x27;学习&#x27;, topn=3)
+    print(f&quot;与&#x27;学习&#x27;最相似的3个词是: {similar_words}&quot;)
+except KeyError:
+    print(&quot;词&#x27;学习&#x27;不在词汇表中。&quot;)</code></pre><h3>教材代码单元</h3><pre><code># c.计算两个词之间的余弦相似度
+try:
+    similarity = model.wv.similarity(&#x27;男人&#x27;, &#x27;女人&#x27;)
+    print(f&quot;&#x27;男人&#x27;和&#x27;女人&#x27;的余弦相似度是: {similarity:.4f}&quot;)
+    similarity_low = model.wv.similarity(&#x27;男人&#x27;, &#x27;处理&#x27;)
+    print(f&quot;&#x27;男人&#x27;和&#x27;处理&#x27;的余弦相似度是: {similarity_low:.4f}&quot;)
+except KeyError as e:
+    print(f&quot;计算相似度失败，因为词&#x27;{e.args[0]}&#x27;不在词汇表中。&quot;)</code></pre><h3>教材代码单元</h3><pre><code># d.进行词义类比
+# 著名的 &quot;国王-男人+女人=王后&quot; 例子）
+# most_similar() 同样支持这种向量运算。
+try:
+    analogy = model.wv.most_similar(positive=[&#x27;国王&#x27;, &#x27;女人&#x27;], 
+                                    negative=[&#x27;男人&#x27;], topn=1)
+    print(f&quot;&#x27;国王&#x27;-&#x27;男人&#x27;+&#x27;女人&#x27; ≈ {analogy}&quot;)
+except KeyError as e:
+    print(f&quot;词义类比失败，因为词&#x27;{e.args[0]}&#x27; 不在词汇表中。&quot;)</code></pre></section><section id="10.1.5-GloVe词嵌入"><h2>10.1.5 GloVe词嵌入</h2><h3>教材说明</h3><pre><code>【例10-5】GloVe词嵌入算法表示文本。</code></pre><h3>教材代码单元</h3><pre><code># 定义加载GloVe模型的函数
+def load_glove_model(glove_file):
+    model = {}
+    with open(glove_file, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+        for line in f:
+            split_line = line.split()
+            word = split_line[0]
+            embedding = np.array([float(val) for val in split_line[1:]])
+            model[word] = embedding
+    return model
+
+# 调用函数
+glove_model = load_glove_model(&#x27;glove.6B.100d.txt&#x27;)</code></pre><h3>教材代码单元</h3><pre><code># 示例：获取词向量
+word = &quot;cat&quot;
+if word in glove_model:
+    print(f&quot;单词&#x27;{word}&#x27;的词向量（前5维）：{glove_model[word][0:5]}&quot;)
+else:
+    print(f&quot;单词&#x27;{word}&#x27;不在GloVe词汇表中&quot;)</code></pre></section><section id="10.2-文本情绪分类"><h2>10.2 文本情绪分类</h2></section><section id="10.2.1-词典法"><h2>10.2.1 词典法</h2><h3>教材说明</h3><pre><code>【例10-6】词典法统计文本情绪：姚加权会计金融词典。</code></pre><h3>教材代码单元</h3><pre><code>import csv
+import os
+
+# 设置默认工作路径
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第10章/&quot;)
+
+# 读取文件内容
+with open(&#x27;平安银行2007年管理层讨论与分析.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    text_content = f.read()
+
+# 辅助函数：从CSV文件读取词语
+def load_sentiment_words_from_csv(file_path):
+    words = set()
+    with open(file_path, &#x27;r&#x27;, encoding=&#x27;ANSI&#x27;) as f:
+        reader = csv.reader(f)
+        # 跳过标题行
+        next(reader)
+        for row in reader:
+          if row:
+                words.add(row[0])
+    return words
+positive_words = load_sentiment_words_from_csv(&#x27;年报正面词语.csv&#x27;)
+negative_words = load_sentiment_words_from_csv(&#x27;年报负面词语.csv&#x27;)</code></pre><h3>教材代码单元</h3><pre><code># 统计词语数量
+positive_count = 0
+negative_count = 0
+
+# 遍历正面词语，检查是否在文本中
+for word in positive_words:
+    if word in text_content:
+        positive_count += 1
+
+# 遍历负面词语，检查是否在文本中
+for word in negative_words:
+     if word in text_content:
+         negative_count += 1
+
+# 计算情感得分
+sentiment_score = positive_count - negative_count
+
+# 打印结果
+print(f&quot;正面词语总数: {positive_count}&quot;)
+print(f&quot;负面词语总数: {negative_count}&quot;)
+print(f&quot;情感得分(正面词语-负面词语): {sentiment_score}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 判断文本情感整体倾向性
+if sentiment_score &gt; 0:
+  print(&quot;整体语调: 积极&quot;)
+elif sentiment_score &lt; 0:
+    print(&quot;整体语调: 消极&quot;)
+else:
+  print(&quot;整体语调: 中性&quot;)</code></pre></section><section id="10.2.2-机器学习法-朴素贝叶斯"><h2>10.2.2 机器学习法：朴素贝叶斯</h2><h3>教材说明</h3><pre><code>【例10-7】机器学习法文本情绪分类：朴素贝叶斯。</code></pre><h3>教材代码单元</h3><pre><code>import pandas as pd
+import jieba
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# 加载和处理数据
+train_data = pd.read_csv(&#x27;train_post.csv&#x27;)
+
+# 加载需要分类的文本文件
+with open(&#x27;平安银行2007年管理层讨论与分析.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    text_to_classify = f.read()</code></pre><h3>教材代码单元</h3><pre><code># 文本预处理与分词
+# 定义一个简单的分词函数，用于后续处理
+def word_cut(mytext):
+    return &quot; &quot;.join(jieba.cut(mytext))
+
+# 对训练数据和待分类文本进行分词
+train_data[&#x27;cut_content&#x27;] = train_data[&#x27;content_new&#x27;].astype(str).apply(word_cut)
+text_to_classify_cut = word_cut(text_to_classify)
+
+# 特征提取(文本向量化)
+vect = CountVectorizer()
+X_train = vect.fit_transform(train_data[&#x27;cut_content&#x27;])
+y_train = train_data[&#x27;post&#x27;]
+X_test = vect.transform([text_to_classify_cut])</code></pre><h3>教材代码单元</h3><pre><code># 训练朴素贝叶斯模型:多项式分布
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+# 进行情感预测
+prediction = model.predict(X_test)
+
+# 输出结果
+print(f&quot;预测标签: {prediction}&quot;)</code></pre></section><section id="10.2.3-机器学习法-随机森林"><h2>10.2.3 机器学习法：随机森林</h2><h3>教材说明</h3><pre><code>【例10-8】机器学习法识别文本情绪：随机森林。</code></pre><h3>教材代码单元</h3><pre><code>from sklearn.ensemble import RandomForestClassifier
+
+# 随机森林算法拟合
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+# 进行情感预测
+prediction = model.predict(X_test)
+
+# 输出结果
+print(f&quot;预测标签: {prediction}&quot;)</code></pre></section><section id="10.2.4-深度学习法-词袋模型-TextCNN"><h2>10.2.4 深度学习法：词袋模型+TextCNN</h2><h3>教材说明</h3><pre><code>【例10-9】使用One-hot和TextCNN识别文本情绪。</code></pre><h3>教材代码单元</h3><pre><code># 导入必要模块
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.models import Model
+from tensorflow.keras.layers import Input, Embedding, Conv1D, MaxPooling1D, Concatenate, Flatten, Dense, Dropout
+from tensorflow.keras.utils import to_categorical
+
+# 模型超参数
+VOCAB_SIZE = 10000      # 词汇表大小，选择最常见的10000个词
+MAX_SEQ_LEN = 200       # 文本最大序列长度，超过则截断，不足则填充
+EMBEDDING_DIM = 128     # 词嵌入维度
+BATCH_SIZE = 64         # 每批训练的样本数
+EPOCHS = 5              # 训练轮数
+
+# 加载训练数据
+train_data = pd.read_csv(&#x27;train_post.csv&#x27;)
+
+# 删除缺失值
+train_data.dropna(subset=[&#x27;content_new&#x27;, &#x27;post&#x27;], inplace=True)
+
+# 加载需要分类的文本文件
+with open(&#x27;平安银行2007年管理层讨论与分析.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    text_to_classify = f.read()
+
+# 定义分词函数
+def word_cut(mytext):
+        return &quot; &quot;.join(jieba.cut(mytext))
+
+# 对训练数据和待分类文本进行分词
+train_data[&#x27;cut_content&#x27;] = train_data[&#x27;content_new&#x27;].astype(str).apply(word_cut)
+text_to_classify_cut = word_cut(text_to_classify)</code></pre><h3>教材代码单元</h3><pre><code># 特征工程：文本向量化
+# 初始化Tokenizer，它会为每个词创建一个索引。
+# num_words=VOCAB_SIZE表示只考虑最常见的词。
+tokenizer = Tokenizer(num_words=VOCAB_SIZE)
+tokenizer.fit_on_texts(train_data[&#x27;cut_content&#x27;]) # 在训练文本上构建词汇表</code></pre><h3>教材代码单元</h3><pre><code># 将训练文本和测试文本转换为整数序列
+X = tokenizer.texts_to_sequences(train_data[&#x27;cut_content&#x27;])
+X_pred_seq = tokenizer.texts_to_sequences([text_to_classify_cut])
+
+# 序列填充 (Padding)：将每个序列填充或截断到相同的长度
+X_pad = pad_sequences(X, maxlen=MAX_SEQ_LEN, padding=&#x27;post&#x27;,
+                      truncating=&#x27;post&#x27;)
+X_pred_pad = pad_sequences(X_pred_seq, maxlen=MAX_SEQ_LEN,
+                           padding=&#x27;post&#x27;, truncating=&#x27;post&#x27;)
+
+# 标签编码：将文本标签（如 &#x27;positive&#x27;, &#x27;negative&#x27;）转换为整数（0, 1）
+label_encoder = LabelEncoder()
+y_int = label_encoder.fit_transform(train_data[&#x27;post&#x27;])
+
+# 将整数标签转换为 one-hot 编码，这是多分类任务通常需要的格式
+y_one_hot = to_categorical(y_int)
+num_classes = y_one_hot.shape[1]</code></pre><h3>教材代码单元</h3><pre><code># 划分训练集和验证集
+X_train, X_val, y_train, y_val = train_test_split(X_pad, y_one_hot,
+                                                  test_size=0.2, random_state=42)
+print(f&quot;数据准备完成，训练集大小: {X_train.shape}, 验证集大小: {X_val.shape}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 构建Text-CNN模型
+# 定义模型输入
+main_input = Input(shape=(MAX_SEQ_LEN,), dtype=&#x27;int32&#x27;)
+
+# 词嵌入层(Embedding Layer)
+# 这里的Embedding层可以理解为一种更高级的&quot;one-hot&quot;转换。
+# 它将每个词的整数索引映射到一个 EMBEDDING_DIM 维的稠密向量。
+embedder = Embedding(VOCAB_SIZE, EMBEDDING_DIM, input_length=MAX_SEQ_LEN)
+embed = embedder(main_input)</code></pre><h3>教材代码单元</h3><pre><code># 卷积层和池化层 (Convolution &amp; Pooling)
+# 使用不同大小的卷积核 (3, 4, 5) 来捕捉不同长度的n-gram信息
+cnn_layers = []
+for kernel_size in [3, 4, 5]:
+    conv = Conv1D(filters=128, kernel_size=kernel_size, 
+                  activation=&#x27;relu&#x27;)(embed)
+    pool = MaxPooling1D(pool_size=MAX_SEQ_LEN - kernel_size + 1)(conv)
+    cnn_layers.append(pool)
+
+# 合并层(Concatenate)
+cnn_merged = Concatenate()(cnn_layers)</code></pre><h3>教材代码单元</h3><pre><code># 全连接层和输出层(Dense &amp; Output)
+flat = Flatten()(cnn_merged)
+drop = Dropout(0.5)(flat)
+main_output = Dense(num_classes, activation=&#x27;softmax&#x27;)(drop)
+model = Model(inputs=main_input, outputs=main_output)</code></pre><h3>教材代码单元</h3><pre><code># 编译模型
+model.compile(optimizer=&#x27;adam&#x27;, loss=&#x27;categorical_crossentropy&#x27;, 
+              metrics=[&#x27;accuracy&#x27;])
+model.summary() # 打印模型结构</code></pre><h3>教材代码单元</h3><pre><code># 训练模型
+model.fit(X_train, y_train, batch_size=BATCH_SIZE, 
+          epochs=EPOCHS, validation_data=(X_val, y_val))
+
+# 进行情感预测
+prediction_probs = model.predict(X_pred_pad)
+# 获取概率最高的类别的索引
+predicted_class_index = np.argmax(prediction_probs, axis=1)
+# 将索引转换回原始的文本标签
+prediction_label = label_encoder.inverse_transform(predicted_class_index)
+ 
+# 输出结果
+print(f&quot;预测标签: {prediction_label[0]}&quot;)
+print(f&quot;各类别的预测概率: {prediction_probs[0]}&quot;)
+# 打印每个标签对应的概率
+for i, label in enumerate(label_encoder.classes_):
+    print(f&quot;  - 标签 &#x27;{label}&#x27;: {prediction_probs[0][i]:.4f}&quot;)</code></pre></section><section id="10.2.5-深度学习法-Word2Vec-TextCNN"><h2>10.2.5 深度学习法：Word2Vec+TextCNN</h2><h3>教材说明</h3><pre><code>【例10-10】基于深度学习的方法——Word2Vec+TextCNN。</code></pre><h3>教材代码单元</h3><pre><code># 导入必要模块
+from gensim.models import Word2Vec # 导入Gensim的Word2Vec
+
+# 模型超参数
+VOCAB_SIZE = 10000          # 词汇表大小，选择最常见的10000个词
+MAX_SEQ_LEN = 200           # 文本最大序列长度
+EMBEDDING_DIM = 128         # 词嵌入维度 (需要与Word2Vec的维度一致)
+BATCH_SIZE = 64             # 每批训练的样本数
+EPOCHS = 5                  # 训练轮数
+
+# 加载训练数据
+train_data = pd.read_csv(&quot;train_post.csv&quot;)
+# 删除缺失值
+train_data.dropna(subset=[&#x27;content_new&#x27;, &#x27;post&#x27;], inplace=True)
+# 加载需要分类的文本文件
+with open(&quot;平安银行2007年管理层讨论与分析.txt&quot;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    text_to_classify = f.read()
+
+# 定义分词函数(返回词列表，用于Word2Vec训练)
+def chinese_word_list(mytext):
+    return list(jieba.cut(mytext))
+
+# 对训练数据进行分词，得到一个嵌套列表
+train_sentences = train_data[&#x27;content_new&#x27;].astype(str).apply(
+    chinese_word_list).tolist()
+
+# 对待分类文本进行分词，并用空格连接
+text_to_classify_cut = &quot; &quot;.join(jieba.cut(text_to_classify))
+
+# 使用分词后的训练语料训练Word2Vec模型
+word2vec_model = Word2Vec(sentences=train_sentences, 
+                          vector_size=EMBEDDING_DIM, window=5, 
+                          min_count=1, workers=4)</code></pre><h3>教材代码单元</h3><pre><code># 文本向量化：初始化Tokenizer
+tokenizer = Tokenizer(num_words=VOCAB_SIZE)
+# Word2Vec需要空格连接的字符串来构建词汇表
+train_data[&#x27;cut_content_str&#x27;] = [&#x27; &#x27;.join(words) for words in train_sentences]
+tokenizer.fit_on_texts(train_data[&#x27;cut_content_str&#x27;])
+
+ # 将训练文本和测试文本转换为整数序列
+X = tokenizer.texts_to_sequences(train_data[&#x27;cut_content_str&#x27;])
+X_pred_seq = tokenizer.texts_to_sequences([text_to_classify_cut])
+
+# 序列填充(Padding)
+X_pad = pad_sequences(X, maxlen=MAX_SEQ_LEN, padding=&#x27;post&#x27;, truncating=&#x27;post&#x27;)
+X_pred_pad = pad_sequences(X_pred_seq, maxlen=MAX_SEQ_LEN, 
+                           padding=&#x27;post&#x27;, truncating=&#x27;post&#x27;)
+
+# 创建词向量权重矩阵：初始化一个全零的矩阵
+embedding_matrix = np.zeros((VOCAB_SIZE, EMBEDDING_DIM))
+# tokenizer.word_index 是一个 &#x27;词:索引&#x27; 的字典
+for word, i in tokenizer.word_index.items():
+    if i &lt; VOCAB_SIZE: # 只处理词汇表大小以内的词
+        if word in word2vec_model.wv: # 如果词在Word2Vec模型中
+            embedding_matrix[i] = word2vec_model.wv[word] # 获取该词的向量
+
+# 标签编码
+label_encoder = LabelEncoder()
+y_int = label_encoder.fit_transform(train_data[&#x27;post&#x27;])
+y_one_hot = to_categorical(y_int)
+num_classes = y_one_hot.shape[1]
+
+# 划分训练集和验证集
+X_train, X_val, y_train, y_val = train_test_split(X_pad, y_one_hot, 
+                                                  test_size=0.2, 
+                                                  random_state=42)</code></pre><h3>教材代码单元</h3><pre><code># 构建并加载权重的Text-CNN模型
+# 定义模型输入
+main_input = Input(shape=(MAX_SEQ_LEN,), dtype=&#x27;int32&#x27;)
+
+# 词嵌入层(Embedding Layer)
+# 使用我们创建的embedding_matrix来初始化权重
+# trainable=False表示在训练过程中不更新这些词向量
+embedder = Embedding(VOCAB_SIZE,
+                     EMBEDDING_DIM,
+                     weights=[embedding_matrix], 
+                     input_length=MAX_SEQ_LEN,
+                     trainable=False) # 设置为不可训练
+embed = embedder(main_input)</code></pre><h3>教材代码单元</h3><pre><code># 卷积层和池化层(Convolution &amp; Pooling)
+cnn_layers = []
+for kernel_size in [3, 4, 5]:
+    conv = Conv1D(filters=128, kernel_size=kernel_size, activation=&#x27;relu&#x27;)(embed)
+    pool = MaxPooling1D(pool_size=MAX_SEQ_LEN - kernel_size + 1)(conv)
+    cnn_layers.append(pool)
+
+# 合并层(Concatenate)
+cnn_merged = Concatenate()(cnn_layers)
+
+# 全连接层和输出层(Dense &amp; Output)
+flat = Flatten()(cnn_merged)
+drop = Dropout(0.5)(flat)
+main_output = Dense(num_classes, activation=&#x27;softmax&#x27;)(drop)
+model = Model(inputs=main_input, outputs=main_output)
+
+# 编译模型
+model.compile(optimizer=&#x27;adam&#x27;, loss=&#x27;categorical_crossentropy&#x27;, 
+              metrics=[&#x27;accuracy&#x27;])
+model.summary() # 打印模型结构</code></pre><h3>教材代码单元</h3><pre><code># 训练模型
+model.fit(X_train, y_train, batch_size=BATCH_SIZE, 
+          epochs=EPOCHS, validation_data=(X_val, y_val))
+
+# 进行情感预测
+prediction_probs = model.predict(X_pred_pad)
+predicted_class_index = np.argmax(prediction_probs, axis=1)
+prediction_label = label_encoder.inverse_transform(predicted_class_index)
+
+# 输出结果
+print(f&quot;预测标签: {prediction_label[0]}&quot;)
+print(f&quot;各类别的预测概率: {prediction_probs[0]}&quot;)
+# 打印每个标签对应的概率
+for i, label in enumerate(label_encoder.classes_):
+    print(f&quot;-标签 &#x27;{label}&#x27;: {prediction_probs[0][i]:.4f}&quot;)</code></pre></section><section id="10.3-文本主题分类"><h2>10.3 文本主题分类</h2></section><section id="10.3.1-LDA主题模型原理"><h2>10.3.1 LDA主题模型原理</h2></section><section id="10.3.2-LDA主题模型实操"><h2>10.3.2 LDA主题模型实操</h2><h3>教材说明</h3><pre><code>【例10-11】LDA主题模型数据预处理。</code></pre><h3>教材代码单元</h3><pre><code># 导入所需库
+import pandas as pd
+import numpy as np
+import os
+
+# 设置工作目录
+os.chdir(&#x27;D:/Python/Python教材/数据与结果/第10章/&#x27;)
+ 
+# 读取数据
+df = pd.read_csv(&#x27;cssci_clean_test.csv&#x27;, encoding=&#x27;utf-8&#x27;)
+print(f&quot;原始样本量: {df.shape}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 数据预处理：仅保留需要的列
+df = df[[&#x27;title&#x27;, &#x27;keyword&#x27;, &#x27;abstract&#x27;]]
+
+# 使用分号&#x27;;&#x27;填充&#x27;keyword&#x27;列中的缺失值 (NaN)
+df[&#x27;keyword&#x27;] = df[&#x27;keyword&#x27;].fillna(&quot;;&quot;)
+
+# 将&#x27;title&#x27;, &#x27;keyword&#x27;, &#x27;abstract&#x27;合并成一个新的&#x27;content&#x27;列，用于后续分析
+df[&#x27;content&#x27;] = df[&#x27;title&#x27;].astype(str) + &#x27;;&#x27; + df[&#x27;keyword&#x27;].astype(str) + df[&#x27;abstract&#x27;].astype(str)
+
+# 筛选掉&#x27;content&#x27;列文本长度不足100个字符的行
+df = df[df[&#x27;content&#x27;].str.len() &gt; 100]
+print(f&quot;筛选后(内容&gt;100字) 的样本量: {len(df)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 剔除&#x27;title&#x27;或&#x27;abstract&#x27;列为空的行
+df = df.dropna(subset=[&#x27;title&#x27;, &#x27;abstract&#x27;])
+
+# 剔除数据集中完全重复的行
+df = df.drop_duplicates()
+
+# 再次确认&#x27;content&#x27;长度大于100（保之前的步骤没有引入问题）
+df = df[df[&#x27;content&#x27;].str.len() &gt; 100]
+print(f&quot;剔除空值和重复行后的最终样本量: {len(df)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 保存处理后的数据
+df.to_csv(&#x27;cssci_lda.csv&#x27;, encoding=&#x27;utf-8&#x27;, index=False)</code></pre><h3>教材说明</h3><pre><code>【例10-12】LDA主题模型建模。</code></pre><h3>教材代码单元</h3><pre><code># 导入所需的库
+import jieba
+import re
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.decomposition import LatentDirichletAllocation
+
+# 参数配置
+N_TOPICS = 20
+N_TOP_WORDS = 10 # 每个主题显示多少个关键词
+
+# 加载停用词表
+def load_stopwords(filepath):
+    with open(filepath, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+        # 使用set以便快速查询
+        stopwords = set([line.strip() for line in f])
+    return stopwords</code></pre><h3>教材代码单元</h3><pre><code># 中文分词与预处理函数
+def chinese_word_cut(text):
+    # 1. 将文本转为字符串
+    text = str(text)
+    # 2. 使用正则表达式去除所有非中文字符（保留汉字）
+    text = re.sub(r&#x27;[^\u4e00-\u9fa5]&#x27;, &#x27;&#x27;, text)
+    # 3. 使用jieba进行分词（此时已加载自定义词典）
+    words = jieba.cut(text)
+     # 4. 过滤掉单个字的词和停用词
+    filtered_words = [w for w in words if len(w) &gt; 1 and w not in stopwords]
+    return &quot; &quot;.join(filtered_words) # 返回用空格连接的字符串
+
+# 加载自定义词典与停用词
+jieba.load_userdict(&#x27;keywords.txt&#x27;)
+stopwords = load_stopwords(&#x27;stopwords.txt&#x27;)</code></pre><h3>教材代码单元</h3><pre><code># 加载数据
+df = pd.read_csv(&#x27;cssci_lda.csv&#x27;, encoding=&#x27;utf-8&#x27;)
+
+# 删除&#x27;content&#x27;列中的缺失值
+df.dropna(subset=[&#x27;content&#x27;], inplace=True)
+
+# 对&#x27;content&#x27;列应用分词函数
+df[&#x27;content_cut&#x27;] = df[&#x27;content&#x27;].apply(chinese_word_cut)
+
+# 获取处理后的文本列表
+documents = df[&#x27;content_cut&#x27;]</code></pre><h3>教材代码单元</h3><pre><code># 文本向量化 (Bag-of-Words) 
+# max_df 过滤掉在超过 95% 文档中都出现的词
+# min_df 过滤掉在少于 2 篇文档中出现的词
+vectorizer = CountVectorizer(max_df=0.95, min_df=2)
+doc_term_matrix = vectorizer.fit_transform(documents)
+print(f&quot;创建的文档-词项矩阵形状: {doc_term_matrix.shape}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 训练 LDA 模型
+lda = LatentDirichletAllocation(
+    n_components=N_TOPICS,
+    random_state=42,       # 设置随机种子以便结果可复现
+    learning_method=&#x27;batch&#x27;,
+    n_jobs=-1              # 使用所有可用的CPU核心
+)
+lda.fit(doc_term_matrix)</code></pre><h3>教材代码单元</h3><pre><code># 显示主题结果
+def print_top_words(model, feature_names, n_top_words):
+    &quot;&quot;&quot;打印每个主题的顶部关键词&quot;&quot;&quot;
+    for topic_idx, topic in enumerate(model.components_):
+        # 获取排序后（从小到大）的词汇索引
+        top_words_indices = topic.argsort()
+        # 倒序切片，获取最大的 n_top_words 个词的索引
+        top_words_indices = top_words_indices[:-n_top_words - 1:-1]
+            # 将索引映射回实际单词
+        top_words = [feature_names[i] for i in top_words_indices]
+        
+        print(f&quot;主题 #{topic_idx + 1}: {&#x27; &#x27;.join(top_words)}&quot;)
+
+# 获取词汇表（特征名称）
+feature_names = vectorizer.get_feature_names_out()
+
+# 打印结果
+print_top_words(lda, feature_names, N_TOP_WORDS)</code></pre><h3>教材代码单元</h3><pre><code># LDA主题模型可视化
+import pyLDAvis
+import pyLDAvis.lda_model
+pic = pyLDAvis.lda_model.prepare(lda, doc_term_matrix, vectorizer, mds=&#x27;mmds&#x27;)
+# pyLDAvis.save_html(pic, &#x27;lda_pass&#x27;+str(n_topics)+&#x27;.html&#x27;)
+pyLDAvis.display(pic)</code></pre></section><section id="10.4-文本相似度"><h2>10.4 文本相似度</h2></section><section id="10.4.1-基于编辑距离"><h2>10.4.1 基于编辑距离</h2><h3>教材说明</h3><pre><code>【例10-13】利用Levenshtein距离计算文本相似度。</code></pre><h3>教材代码单元</h3><pre><code>import numpy as np
+
+# 定义Levenshtein距离计算函数
+def levenshtein_distance(s1, s2):
+    len_s1, len_s2 = len(s1), len(s2)
+    dp = np.zeros((len_s1 + 1, len_s2 + 1), dtype=int)
+    for i in range(len_s1 + 1):
+        dp[i][0] = i
+    for j in range(len_s2 + 1):
+        dp[0][j] = j
+    for i in range(1, len_s1 + 1):
+        for j in range(1, len_s2 + 1):
+            if s1[i - 1] == s2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+              dp[i][j] = min(dp[i - 1][j] + 1,  # 删除
+                            dp[i][j - 1] + 1,  # 插入
+                            dp[i - 1][j - 1] + 1)  # 替换
+    return dp[len_s1][len_s2]
+
+# 计算两个字符串的Levenshtein距离
+s1 = &quot;你好世界&quot;
+s2 = &quot;你好中国&quot;
+distance = levenshtein_distance(s1, s2)
+print(f&quot;Levenshtein距离: {distance}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例10-14】利用Hamming距离计算文本相似度。</code></pre><h3>教材代码单元</h3><pre><code>def hamming_distance(s1, s2):
+    if len(s1) != len(s2):
+        raise ValueError(&quot;字符串长度必须相同&quot;)
+    return sum(el1 != el2 for el1, el2 in zip(s1, s2))
+
+s1 = &quot;你好世界&quot;
+s2 = &quot;你好世人&quot;
+distance = hamming_distance(s1, s2)
+print(f&quot;Hamming距离: {distance}&quot;)</code></pre></section><section id="10.4.2-基于向量空间模型"><h2>10.4.2 基于向量空间模型</h2><h3>教材说明</h3><pre><code>【例10-15】基于Word2Vec+余弦相似度计算文本相似度。</code></pre><h3>教材代码单元</h3><pre><code>from gensim.models import Word2Vec
+from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+import os
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第10章/&quot;)
+
+# 训练Word2Vec模型
+sentences = [
+    &quot;你好世界&quot;,
+    &quot;你好中国&quot;,
+    &quot;世界那么大&quot;,
+    &quot;中国欢迎你&quot;
+]
+sentences = [list(sentence) for sentence in sentences]
+model = Word2Vec(sentences, vector_size=100, window=5,
+                 min_count=1, workers=4)
+model.save(&quot;word2vec_similarity.model&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 加载模型
+model = Word2Vec.load(&quot;word2vec_similarity.model&quot;)
+
+# 定义获取文本向量的函数
+def get_text_vector(text, model):
+    words = list(text)
+    word_vectors = [model.wv[word] for word in words if word in model.wv]
+    if not word_vectors:
+       return np.zeros(model.vector_size)
+    text_vector = np.mean(word_vectors, axis=0)
+    return text_vector
+
+# 定义计算余弦相似度的函数
+def cosine_similarity_word2vec(vectors):
+    cos_sim_matrix = cosine_similarity(vectors)
+    return cos_sim_matrix
+
+# 示例文本
+texts = [&quot;你好世界&quot;, &quot;你好中国&quot;]
+text_vectors = np.array([get_text_vector(text, model) for text in texts])
+cos_sim_matrix = cosine_similarity_word2vec(text_vectors)
+
+# 读者自行运行展示
+print(&quot;Word2Vec文本向量表示:\n&quot;, text_vectors)</code></pre><h3>教材代码单元</h3><pre><code># Word2Vec文本向量余弦相似度矩阵
+print(cos_sim_matrix)</code></pre></section><section id="10.5-实战案例-管理层讨论与分析文本特征"><h2>10.5 实战案例：管理层讨论与分析文本特征</h2></section><section id="10.5.1文本情绪指标计算"><h2>10.5.1文本情绪指标计算</h2><h3>教材代码单元</h3><pre><code># 导入第三方库
+import os
+import re
+import pandas as pd
+import numpy as np
+import jieba
+from itertools import chain
+from collections import Counter
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.models import Model
+from tensorflow.keras.layers import Input, Embedding, Conv1D, MaxPooling1D, Concatenate, Flatten, Dense, Dropout
+from tensorflow.keras.utils import to_categorical
+from gensim.models import Word2Vec
+
+# 设置工作目录
+os.chdir(&#x27;D:/Python/Python教材/数据与结果/第10章/&#x27;)</code></pre><h3>教材代码单元</h3><pre><code># 模型超参数
+VOCAB_SIZE = 10000            # 词汇表大小
+MAX_SEQ_LEN = 200            # 文本最大序列长度
+EMBEDDING_DIM = 128          # 词嵌入维度
+BATCH_SIZE = 64              # 每批训练的样本数
+EPOCHS = 5                   # 训练轮数
+
+# 加载和处理训练数据
+train_data = pd.read_csv(&#x27;train_post.csv&#x27;)
+train_data.dropna(subset=[&#x27;content_new&#x27;, &#x27;post&#x27;], inplace=True)</code></pre><h3>教材代码单元</h3><pre><code># 训练数据分词
+def chinese_word_list(mytext):
+    return list(jieba.cut(mytext))
+train_sentences = train_data[&#x27;content_new&#x27;].astype(str).apply(
+    chinese_word_list).tolist()
+
+# 训练Word2Vec模型
+word2vec_model = Word2Vec(sentences=train_sentences, 
+                          vector_size=EMBEDDING_DIM, window=5, 
+                          min_count=1, workers=4)</code></pre><h3>教材代码单元</h3><pre><code># 特征工程 (Tokenizer 和 Embedding Matrix) 
+tokenizer = Tokenizer(num_words=VOCAB_SIZE)
+train_data[&#x27;cut_content_str&#x27;] = [&#x27; &#x27;.join(words) for words in train_sentences]
+tokenizer.fit_on_texts(train_data[&#x27;cut_content_str&#x27;])
+X = tokenizer.texts_to_sequences(train_data[&#x27;cut_content_str&#x27;])
+X_pad = pad_sequences(X, maxlen=MAX_SEQ_LEN, padding=&#x27;post&#x27;, truncating=&#x27;post&#x27;)
+embedding_matrix = np.zeros((VOCAB_SIZE, EMBEDDING_DIM))
+for word, i in tokenizer.word_index.items():
+    if i &lt; VOCAB_SIZE and word in word2vec_model.wv:
+        embedding_matrix[i] = word2vec_model.wv[word]
+
+# 标签编码
+label_encoder = LabelEncoder()
+y_int = label_encoder.fit_transform(train_data[&#x27;post&#x27;])
+y_one_hot = to_categorical(y_int)
+num_classes = y_one_hot.shape[1]</code></pre><h3>教材代码单元</h3><pre><code># 构建Text-CNN模型
+main_input = Input(shape=(MAX_SEQ_LEN,), dtype=&#x27;int32&#x27;)
+embedder = Embedding(VOCAB_SIZE, EMBEDDING_DIM, weights=[embedding_matrix], 
+                     input_length=MAX_SEQ_LEN, trainable=False)
+embed = embedder(main_input)
+
+cnn_layers = []
+for kernel_size in [3, 4, 5]:
+    conv = Conv1D(filters=128, kernel_size=kernel_size, 
+                  activation=&#x27;relu&#x27;)(embed)
+    pool = MaxPooling1D(pool_size=MAX_SEQ_LEN - kernel_size + 1)(conv)
+    cnn_layers.append(pool)
+cnn_merged = Concatenate()(cnn_layers)
+flat = Flatten()(cnn_merged)
+drop = Dropout(0.5)(flat)
+main_output = Dense(num_classes, activation=&#x27;softmax&#x27;)(drop)
+sentiment_model = Model(inputs=main_input, outputs=main_output)
+sentiment_model.compile(optimizer=&#x27;adam&#x27;, 
+                        loss=&#x27;categorical_crossentropy&#x27;, metrics=[&#x27;accuracy&#x27;])
+sentiment_model.summary()</code></pre><h3>教材代码单元</h3><pre><code># 训练模型
+X_train, X_val, y_train, y_val = train_test_split(X_pad, y_one_hot, 
+                                                  test_size=0.2,
+                                                  random_state=42)
+sentiment_model.fit(X_train, y_train, batch_size=BATCH_SIZE, 
+                    epochs=EPOCHS, validation_data=(X_val, y_val))</code></pre></section><section id="10.5.2-其他文本特征指标计算"><h2>10.5.2 其他文本特征指标计算</h2><h3>教材代码单元</h3><pre><code># 计算文本的情绪得分（积极情绪的概率）
+def calculate_sentiment(text_content, model, tokenizer, label_encoder):
+    # 文本预处理
+    text_cut = &quot; &quot;.join(jieba.cut(text_content))
+    seq = tokenizer.texts_to_sequences([text_cut])
+    pad_seq = pad_sequences(seq, maxlen=MAX_SEQ_LEN,
+                            padding=&#x27;post&#x27;, truncating=&#x27;post&#x27;)
+    # 预测
+    prediction_probs = model.predict(pad_seq)
+    # 确定&quot;积极&quot;标签对应的索引
+    positive_label_index = np.where(label_encoder.classes_==1)[0][0] 
+    # 假设1代表积极
+    sentiment_score = prediction_probs[0][positive_label_index]
+    return sentiment_score</code></pre><h3>教材代码单元</h3><pre><code># 计算文本的可读性指数(Fog Index)
+def calculate_readability(text_content):
+    # 分句
+    sentences_list = re.split(r&#x27;[。！？\n]&#x27;, text_content)
+    sentences_list = [s.strip() for s in sentences_list if s.strip()]
+    if not sentences_list:
+        return 0
+    # 分词
+    doc = [list(jieba.cut(sentence)) for sentence in sentences_list]
+    # 计算指标
+    all_words_list = list(chain(*doc))
+    Words = len(all_words_list)
+    Sentences = len(doc)
+    if Words == 0 or Sentences == 0:
+        return 0
+    ComplexWords = len([word for word in all_words_list if len(word) &gt; 3])
+    # 计算Fog Index
+    fog_index = 0.4 * (Words / Sentences + 100 * ComplexWords / Words)
+    return fog_index</code></pre><h3>教材代码单元</h3><pre><code># 定义管理层短视主义相关词语
+MYOPIA_WORDS = [
+    &quot;严峻考验&quot;, &quot;之时&quot;, &quot;关头&quot;, &quot;前夕&quot;, &quot;之际&quot;, &quot;即刻&quot;, &quot;压力&quot;, &quot;双重压力&quot;, 
+    &quot;困境&quot;, &quot;在即&quot;, &quot;天内&quot;, &quot;契机&quot;, &quot;尽快&quot;, &quot;年内&quot;, &quot;恰逢&quot;, &quot;数天&quot;, &quot;数月&quot;, 
+    &quot;日内&quot;, &quot;最晚&quot;, &quot;最迟&quot;, &quot;来临之际&quot;, &quot;正逢&quot;, &quot;立刻&quot;, &quot;考验&quot;, &quot;适逢&quot;, 
+  &quot;通胀压力&quot;, &quot;遇上&quot;, &quot;随即&quot;, &quot;难度&quot;, &quot;马上&quot;
+]
+
+# 计算管理层短视主义指数
+def calculate_myopia(text_content, myopia_word_list):
+    all_words = list(jieba.cut(text_content))
+    total_word_count = len(all_words)
+    if total_word_count == 0:
+        return 0
+    word_counts = Counter(all_words)
+    total_myopia_count = sum(word_counts.get(w, 0) for w in myopia_word_list)
+    managerial_myopia_index = total_myopia_count / total_word_count
+    return managerial_myopia_index</code></pre><h3>教材代码单元</h3><pre><code># 主处理流程
+# 存储最终结果的列表
+results_list = []
+
+# 待处理样本路径
+TARGET_DIR = r&quot;D:\Python\Python教材\数据与结果\第10章\管理层讨论与分析&quot;
+
+# 遍历目录中的所有文件
+for filename in os.listdir(TARGET_DIR):
+    if filename.endswith(&quot;.txt&quot;):
+        print(f&quot;--- 正在处理文件: {filename} ---&quot;)
+        # --- a. 解析文件名 ---
+        match = re.match(r&quot;(\d{6}).*?(\d{4})&quot;, filename)
+        if not match:
+            print(f&quot;文件名格式不匹配，跳过: {filename}&quot;)
+            continue
+        stock_code, year = match.groups()
+        # --- b. 读取文件内容 ---
+        file_path = os.path.join(TARGET_DIR, filename)
+        try:
+            with open(file_path, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+                content = file.read()
+        except Exception as e:
+            print(f&quot;读取文件失败: {file_path}, 错误: {e}&quot;)
+            continue
+        # --- c. 计算各项指标 ---
+        sentiment = calculate_sentiment(content, sentiment_model, 
+                                        tokenizer, label_encoder)
+        readability = calculate_readability(content)
+        myopia = calculate_myopia(content, MYOPIA_WORDS)
+         # --- d. 保存结果 ---
+        results_list.append({
+          &quot;股票代码&quot;: stock_code,
+          &quot;年度&quot;: year,
+          &quot;文本情绪&quot;: sentiment,
+          &quot;文本可读性&quot;: readability,
+          &quot;文本管理层短视主义&quot;: myopia
+        })
+        print(f&quot;处理完成: 股票代码={stock_code}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 生成并展示最终的DataFrame
+final_df = pd.DataFrame(results_list)
+
+# 展示结果
+print(final_df)</code></pre><h3>教材代码单元</h3><pre><code># 将结果保存到CSV文件
+final_df.to_csv(&quot;年报文本分析结果.csv&quot;, index=False, encoding=&#x27;utf-8-sig&#x27;)</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

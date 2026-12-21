@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第01次理论｜上机材料</title><style>*{box-sizing:border-box}body{margin:0;color:#172f45;background:#eef3f6;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.7}a{color:#087388}button{font:inherit;cursor:pointer}.toolbar{position:sticky;top:0;z-index:3;background:#102f49;color:#fff;display:flex;gap:.6rem;align-items:center;padding:.55rem 1rem;flex-wrap:wrap}.toolbar button{border:1px solid #9bcbd2;background:transparent;color:white;border-radius:6px;padding:.2rem .7rem}.toolbar a{color:#bceff1}.deck{max-width:1200px;margin:auto;padding:1rem}.slide{background:white;border-radius:14px;margin:1rem auto;padding:clamp(1.3rem,3.5vw,3rem);min-height:55vh;box-shadow:0 4px 24px #17324d14}.slide h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.25}.slide h2{font-size:clamp(1.5rem,2.8vw,2.3rem);color:#125f70;line-height:1.3}.kicker{color:#ad681a;font-weight:bold;letter-spacing:.08em}.lead{font-size:1.18rem}.box{background:#eef8f7;border-left:5px solid #168575;padding:.8rem 1rem;margin:1rem 0}.warn{background:#fff6e8;border-left-color:#d6942d}.tip{background:#f0edff;border-left-color:#6b4ce6}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142b3d;color:#f4fafb;border-radius:8px;padding:1rem;line-height:1.5;font-size:.94rem}code{font-family:Consolas,monospace}details{background:#f0f6f9;padding:.6rem 1rem;border-radius:8px;margin:.6rem 0}.note{color:#506779}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.split>div{background:#f4f8fa;padding:1rem;border-radius:8px}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid #cbd5e0;padding:.5rem .8rem;text-align:left}th{background:#e8f0f6}ul,ol{margin:.4rem 0;padding-left:1.3rem}footer{max-width:1100px;margin:auto;padding:2rem;color:#536c7b}.hidden{display:none!important}@media(max-width:700px){.split{grid-template-columns:1fr}.slide{min-height:45vh}}@media print{.toolbar{display:none}.slide{display:block!important;min-height:0;break-after:page;box-shadow:none}}</style></head><body><nav class="toolbar"><a href="本课导航.html">← 本课导航</a> <a href="在线演示课件.html">在线演示课件</a> <a href="上机材料.html">上机材料</a> <a href="常见问题.html">常见问题</a></nav><main class="deck">
+
+<section class="slide"><h1>上机材料 · 课程导论与AI环境</h1><p class="lead">第01次理论配套练习。从数据观察到人工核验：四个练习，完成本课核心任务。</p><div class="box"><strong>完成标准：</strong>文件为5000行、8列；解释重复订单编号带来的风险。不得提交API密钥。</div><p><a href="#lab1">练习一：环境检查</a> · <a href="#lab2">练习二：读取数据与观察</a> · <a href="#lab3">练习三：订单唯一性</a> · <a href="#lab4">练习四：AI协作与提交</a></p></section>
+
+<section class="slide" id="lab0"><div class="kicker">上机导航</div><h2>练习一览与运行纪律</h2><table><tr><th>练习</th><th>做什么</th><th>关键自查</th><th>时间建议</th></tr><tr><td><a href="#lab1">一：环境检查</a></td><td>检查Python、Jupyter、路径、Cline四件套</td><td>所有检查项通过</td><td>~15分钟</td></tr><tr><td><a href="#lab2">二：读取数据与观察</a></td><td>读取CSV，查看shape、列名和前几行</td><td>shape=(5000,8)</td><td>~15分钟</td></tr><tr><td><a href="#lab3">三：订单唯一性</a></td><td>检查order_id重复，理解记录≠订单</td><td>记录数>唯一订单数</td><td>~20分钟</td></tr><tr><td><a href="#lab4">四：AI协作与提交</a></td><td>用Cline解释代码，记录交互，整理提交</td><td>AI解释经人工核实</td><td>~25分钟</td></tr></table><div class="box warn"><strong>纪律：</strong>使用本文件夹内的郭峰教材数据副本；原始数据只读不覆盖；API密钥不写入任何文件。</div></section>
+
+<!-- ====== 练习一 ====== -->
+<section class="slide" id="lab1"><div class="kicker">练习一</div><h2>环境检查：四件套验证</h2><p class="lead">四项独立检查，逐一通过。任何一项失败，先单独排查再继续。</p>
+
+<h3>第一步：检查Python解释器</h3><pre><code>import sys
+print('Python版本:', sys.version)
+print('Python路径:', sys.executable)</code></pre><div class="box"><strong>✅ 自查：</strong>版本号 ≥ 3.9。如果不是，检查VS Code右下角选择的解释器。</div>
+
+<h3>第二步：检查工作目录</h3><pre><code>import os
+print('当前工作目录:', os.getcwd())
+# 应该输出类似：.../第01次理论_课程导论与AI环境</code></pre><div class="box"><strong>✅ 自查：</strong>路径末尾是本课文件夹名。不是的话，在VS Code打开本课文件夹再运行。</div></section>
+
+<section class="slide"><div class="kicker">练习一（续）</div><h2>环境检查（续）</h2>
+
+<h3>第三步：检查pandas是否可用</h3><pre><code>import pandas as pd
+print('pandas版本:', pd.__version__)</code></pre><div class="box"><strong>✅ 自查：</strong>输出pandas版本号，无报错。如果报ModuleNotFoundError，在终端运行<code>pip install pandas</code>。</div>
+
+<h3>第四步：检查notebook内核</h3><p>在VS Code中：</p><ol><li>打开<code>学生实训.ipynb</code></li><li>查看右上角的内核名称（应显示Python 3.x）</li><li>点击运行第一个cell：<code>import pandas as pd; print('ok')</code></li><li>如果选不到内核：检查Python扩展 + Jupyter扩展 + ipykernel</li></ol><div class="box"><strong>✅ 自查：</strong>第一个cell运行成功，输出"ok"。</div>
+
+<div class="box tip"><strong>四项全通过了吗？</strong>在本课Notebook的记录区写下每项的结果。有任何一项失败的，先查阅<a href="常见问题.html">常见问题</a>，再向教师求助。</div></section>
+
+<!-- ====== 练习二 ====== -->
+<section class="slide" id="lab2"><div class="kicker">练习二</div><h2>读取数据与观察</h2><p class="lead">读取教材电商数据，执行三步标准检查。</p>
+
+<h3>第一步：读取并查看基本信息</h3><pre><code>import pandas as pd
+df = pd.read_csv('数据/电商平台销售数据.csv')
+
+print('=== 数据形状 ===')
+print('行数:', df.shape[0])
+print('列数:', df.shape[1])
+
+print('\n=== 列名 ===')
+print(df.columns.tolist())
+
+print('\n=== 前5行 ===')
+print(df.head())</code></pre><div class="box"><strong>✅ 自查：</strong><br>• 行数 = 5000<br>• 列数 = 8<br>• 列名含order_id, order_date, user_id, amount, product_category, payment_method, rating, region<br>• head()显示了5行数据</div></section>
+
+<section class="slide"><div class="kicker">练习二（续）</div><h2>读取数据与观察（续）</h2>
+
+<h3>第二步：检查数据类型和缺失值</h3><pre><code>print('=== 数据类型和缺失值 ===')
+print(df.info())
+
+print('\n=== 各列缺失值数量 ===')
+print(df.isnull().sum())</code></pre><div class="box"><strong>✅ 自查：</strong><br>• info()显示了每列的dtype（object=字符串, float64/int64=数值）<br>• 缺失值数量不为0属正常——记录下来，后面会处理</div>
+
+<h3>第三步：查看数值列的统计量</h3><pre><code>print('=== 数值列描述统计 ===')
+print(df.describe())</code></pre><div class="box"><strong>✅ 自查：</strong>describe()显示了amount和rating的count/mean/std/min/max等。amount的mean是多少？min是负数吗？</div>
+
+<div class="box tip"><strong>记录：</strong>在Notebook记录区写下你发现的任何不寻常之处（如负金额、缺失值等）。第05/07次课会系统学习这些的处理方法。</div></section>
+
+<!-- ====== 练习三 ====== -->
+<section class="slide" id="lab3"><div class="kicker">练习三</div><h2>订单唯一性检查</h2><p class="lead">回答本课核心问题：5000行是否等于5000个不同订单？</p>
+
+<h3>第一步：数记录与数订单</h3><pre><code>total_records = len(df)
+unique_orders = df['order_id'].nunique()
+duplicate_records = df['order_id'].duplicated().sum()
+
+print(f'总记录数: {total_records}')
+print(f'不同订单号数: {unique_orders}')
+print(f'重复编号的记录数: {duplicate_records}')
+print(f'\n结论: 5000行 {"=" if total_records==unique_orders else "≠"} {total_records}个不同订单')</code></pre><div class="box"><strong>✅ 自查：</strong>unique_orders &lt; total_records。确认结论为"不等于"。</div></section>
+
+<section class="slide"><div class="kicker">练习三（续）</div><h2>订单唯一性检查（续）</h2>
+
+<h3>第二步：查看重复订单的具体内容</h3><pre><code># 标记所有重复出现的order_id（含首次出现）
+dup_all = df['order_id'].duplicated(keep=False)
+
+print(f'涉及重复的记录总数: {dup_all.sum()}')
+print(f'\n--- 前8条涉及重复的记录 ---')
+print(df.loc[dup_all, ['order_id','order_date','amount','region']].head(8).to_string(index=False))</code></pre><div class="box"><strong>✅ 自查：</strong>查看输出的前8条：同一order_id是否多次出现？amount是否相同？order_date是否相同？</div>
+
+<h3>第三步：解释重复的风险</h3><p>在Notebook记录区写下你的分析：</p><ul><li>重复编号可能代表什么业务场景？（至少列出两种可能性）</li><li>如果计算"平均订单金额"，去重和不去重会有什么不同？</li><li>你决定如何处理这些重复？理由是什么？</li></ul><div class="box warn"><strong>关键意识：</strong>没有对错之分，但必须有<strong>记录和理由</strong>。这是数据分析的核心素养。</div></section>
+
+<!-- ====== 练习四 ====== -->
+<section class="slide" id="lab4"><div class="kicker">练习四</div><h2>AI协作与提交</h2><p class="lead">使用Cline完成一次AI协作，记录全流程，然后整理提交。</p>
+
+<h3>第一步：向Cline提问</h3><p>在Cline中输入以下内容（或根据你的理解修改）：</p><pre><code>你是一位Python数据分析助教。我正在运行以下代码：
+import pandas as pd
+df = pd.read_csv('数据/电商平台销售数据.csv')
+print(df.shape)
+
+请解释：
+1. df.shape返回什么？每个数字代表什么？
+2. df.shape[0]和len(df)是同一个值吗？
+3. 5000行是否一定等于5000个订单？为什么？
+
+不要修改任何文件，用中文回答。</code></pre></section>
+
+<section class="slide"><div class="kicker">练习四（续）</div><h2>AI协作与提交（续）</h2>
+
+<h3>第二步：审阅AI的回复</h3><p>将AI的回复与以下标准答案对照：</p><table><tr><th>检查点</th><th>预期</th></tr><tr><td>shape返回什么</td><td>(行数, 列数)的元组，即(5000, 8)</td></tr><tr><td>shape[0] vs len(df)</td><td>对DataFrame来说是一样的</td></tr><tr><td>5000行=5000订单？</td><td>明确指出"不一定"，需检查order_id重复</td></tr></table><div class="box"><strong>✅ 自查：</strong>AI有没有遗漏"需要检查重复"这个关键点？如果遗漏了，追问AI补充。</div>
+
+<h3>第三步：在Notebook记录AI协作</h3><pre><code>## AI协作记录
+- 提示词内容：[粘贴上面发给Cline的原话]
+- AI回复要点：[摘录AI回复的核心内容，2-3句话]
+- 我的核验：[对照标准答案，找到AI可能遗漏或不准确的地方]
+- 我采取的行动：[追问/修正/接受]</code></pre></section>
+
+<section class="slide"><div class="kicker">练习四（续）</div><h2>整理提交</h2>
+
+<h3>第四步：提交前最终检查</h3><table><tr><th>序号</th><th>检查项</th><th>通过 ✓</th></tr><tr><td>1</td><td>Kernel → Restart & Run All，所有cell无报错</td><td>☐</td></tr><tr><td>2</td><td>shape显示(5000, 8)</td><td>☐</td></tr><tr><td>3</td><td>订单唯一性检查完成，结论明确</td><td>☐</td></tr><tr><td>4</td><td>AI协作记录完整（提示词+AI回复要点+核验）</td><td>☐</td></tr><tr><td>5</td><td>全文搜索无API密钥或密码</td><td>☐</td></tr><tr><td>6</td><td>数据来源、样本范围、结论局限已说明</td><td>☐</td></tr></table>
+
+<h3>提交</h3><p>将完成的学生实训Notebook和结果说明通过<strong>雨课堂</strong>提交。文件名建议：<code>学号_姓名_第01次实训.ipynb</code></p><div class="box"><strong>提交内容清单：</strong><br>☐ Notebook（含所有练习的输出）<br>☐ 经济问题与回答<br>☐ AI协作记录<br>☐ 100-300字简要说面（数据、方法、结果、局限）</div></section>
+
+<section class="slide"><div class="kicker">完成</div><h2>本课自查总表</h2><p class="lead">提交前，确认以下所有项：</p><ol><li>Python解释器、Jupyter内核、工作目录、pandas全部可用</li><li>成功读取CSV，shape为(5000, 8)</li><li>完成订单唯一性检查，理解5000行≠5000个订单</li><li>完成AI协作，记录提示词和核验结果</li><li>从新内核重新运行全部cell，无报错</li><li>不包含API密钥、个人敏感数据</li><li>数据和结论局限已说明（来源、代表性）</li></ol><p><a href="在线演示课件.html">返回课件</a> · <a href="常见问题.html">遇到问题？查看FAQ</a></p></section>
+
+</main><footer>经济大数据分析本科课程｜参考郭峰教材配套数据；教学示例仅对所附文件有效。</footer></body></html>

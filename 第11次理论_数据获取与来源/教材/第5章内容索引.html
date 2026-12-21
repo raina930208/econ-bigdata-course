@@ -1,0 +1,656 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第5章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第5章内容索引</h1></header><main><section><p>来源：第5章_网络数据爬取.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第5章_网络数据爬取.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第5章-网络数据爬取"><h2>第5章 网络数据爬取</h2><h3>教材说明</h3><pre><code>本章目录：    
+5.1 网络爬虫的原理    
+5.2 静态网页爬取    
+5.3 动态网页爬取    
+5.4 反爬机制与应对策略    
+5.5 实战案例：自动化爬取巨潮资讯网泛ESG报告</code></pre></section><section id="5.1-网络爬虫的原理"><h2>5.1 网络爬虫的原理</h2></section><section id="5.1.1-网络爬虫概念"><h2>5.1.1 网络爬虫概念</h2><h3>教材说明</h3><pre><code>【例5-1】使用requests库模拟一次GET请求。</code></pre><h3>教材代码单元</h3><pre><code># 导入requests库，这是一个专门用来发送HTTP请求的强大工具
+import requests
+
+# 定义我们要访问的目标URL
+url = &#x27;https://www.baidu.com/&#x27;
+
+# 定义一个请求头，伪装成一个普通的浏览器
+# User-Agent是反爬虫的第一道防线
+default_ua = (
+    &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &#x27;
+    &#x27;AppleWebKit/537.36 (KHTML, like Gecko) &#x27;
+    &#x27;Chrome/91.0.4472.124 Safari/537.36&#x27;
+)
+
+headers = { &#x27;User-Agent&#x27;: default_ua}
+
+# 使用requests.get()方法发送一个GET请求
+# 我们传入了URL和我们定义的请求头
+response = requests.get(url, headers=headers)</code></pre><h3>教材代码单元</h3><pre><code># 打印状态码：如果是200，说明请求成功
+print(f&quot;响应状态码: {response.status_code}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 打印部分响应头
+print(f&quot;内容类型: {response.headers.get(&#x27;Content-Type&#x27;)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 打印响应体
+print(response.text)</code></pre></section><section id="5.1.2-网页结构解析"><h2>5.1.2 网页结构解析</h2><h3>教材说明</h3><pre><code>【例5-2】一个基础的HTML页面结构，包含了一些最常见的标签。</code></pre><h3>教材代码单元</h3><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;我的第一个网页&lt;/title&gt;
+    &lt;!-- 这里可以链接CSS和JavaScript文件 --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div id=&quot;header&quot; class=&quot;section&quot;&gt;
+        &lt;h1&gt;欢迎来到我的网站&lt;/h1&gt;
+        &lt;p&gt;这是一个介绍网络爬虫基础的页面。&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;content&quot; class=&quot;section&quot;&gt;
+        &lt;h2&gt;核心概念&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#html&quot;&gt;HTML: 网页的骨架&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#css&quot;&gt;CSS: 网页的样式&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#js&quot;&gt;JavaScript: 网页的行为&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;p class=&quot;special-text&quot;&gt;学习这些基础知识对于爬虫至关重要。&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;footer&quot;&gt;
+        &lt;p&gt;&amp;copy; 2025 教材编写组&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><h3>教材说明</h3><pre><code>【例5-3】为【例5-2】的HTML添加样式。</code></pre><h3>教材代码单元</h3><pre><code>/* 这是一个CSS注释 */
+
+/* 元素选择器：选中所有的&lt;body&gt;标签 */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* ID选择器：选中id为&quot;header&quot;的元素 */
+#header {
+    background-color: #f4f4f4;
+    padding: 20px;
+    text-align: center;
+}
+
+/* 类选择器：选中所有class为&quot;section&quot;的元素 */
+.section {
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    padding: 15px;
+}
+
+/* 后代选择器：选中id为&quot;content&quot;的元素内部的所有&lt;li&gt;标签 */
+#content li {
+    list-style-type: square;
+}
+
+/* 选中class为&quot;special-text&quot;的&lt;p&gt;标签 */
+p.special-text {
+    color: navy;
+    font-weight: bold;
+}</code></pre><h3>教材说明</h3><pre><code>【例5-4】为【例5-2】的HTML添加交互行为。</code></pre><h3>教材代码单元</h3><pre><code>// 这是一个JavaScript注释
+
+// 等待整个HTML文档加载完成后再执行代码
+document.addEventListener(&#x27;DOMContentLoaded&#x27;, function() {
+
+    // 1. DOM操作：修改内容
+    const header = document.getElementById(&#x27;header&#x27;);
+    const welcomeMessage = header.querySelector(&#x27;h1&#x27;);
+    
+    // 2. 事件监听：为标题添加点击事件
+    welcomeMessage.addEventListener(&#x27;click&#x27;, function() {
+        alert(&#x27;用户点击了标题！&#x27;);
+    });
+
+    // 3. 模拟AJAX：动态加载新内容
+    // 创建一个新的&lt;p&gt;元素
+    const dynamicContent = document.createElement(&#x27;p&#x27;);
+    dynamicContent.textContent = &#x27;这部分内容是由JavaScript动态加载的！&#x27;;
+    dynamicContent.style.color = &#x27;red&#x27;;
+
+    // 将新元素添加到id为&quot;content&quot;的div中
+    const contentDiv = document.getElementById(&#x27;content&#x27;);
+    contentDiv.appendChild(dynamicContent);
+
+});</code></pre></section><section id="5.2-静态网页爬取"><h2>5.2 静态网页爬取</h2></section><section id="5.2.1-Requests库"><h2>5.2.1 Requests库</h2><h3>教材说明</h3><pre><code>【例5-5】requests.get()用法演示。</code></pre><h3>教材代码单元</h3><pre><code>import requests
+
+# 目标URL：古诗文网的诗文页面
+url = &#x27;https://www.gushiwen.cn/shiwens/&#x27;
+
+# 使用headers来模拟浏览器访问，这是一个必须养成的良好习惯
+default_ua = (
+    &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &#x27;
+    &#x27;AppleWebKit/537.36 (KHTML, like Gecko) &#x27;
+    &#x27;Chrome/91.0.4472.124 Safari/537.36&#x27;
+)
+
+headers = { &#x27;User-Agent&#x27;: default_ua}
+
+# 发送GET请求，设置超时时间为10秒
+response = requests.get(url, headers=headers, timeout=10)
+
+# 检查请求是否成功 (状态码是否为2xx)，否则抛出异常
+response.raise_for_status() 
+
+# 解读响应
+print(f&quot;响应状态码: {response.status_code}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># response.encoding会尝试猜测服务器返回内容的编码
+# 我们可以手动设置为 &#x27;utf-8&#x27; 以避免在某些情况下出现乱码
+response.encoding = &#x27;utf-8&#x27;
+
+# response.text 包含了响应体的文本内容（即HTML源码）
+# 我们只打印前500个字符作为预览
+print(response.text[:500])</code></pre><h3>教材说明</h3><pre><code>【例5-6】POST请求示例。</code></pre><h3>教材代码单元</h3><pre><code>import json
+
+# 目标URL，这个URL会将收到的POST请求信息返回
+url = &#x27;http://httpbin.org/post&#x27;
+
+# 定义要提交的表单数据
+# 这通常是用户在浏览器开发者工具中看到的 &quot;Form Data&quot;
+form_data = {
+    &#x27;username&#x27;: &#x27;my_user&#x27;,
+    &#x27;password&#x27;: &#x27;a_very_secret_password&#x27;
+}
+
+# 使用requests.post()方法发送POST请求
+# 通过data参数传递表单数据
+response = requests.post(url, data=form_data, headers=headers, timeout=5)
+response.raise_for_status()
+
+# 将返回的JSON格式响应解析为字典并美化打印
+response_data = response.json()
+print(json.dumps(response_data, indent=2))</code></pre></section><section id="5.2.2-BeautifulSoup库"><h2>5.2.2 BeautifulSoup库</h2><h3>教材说明</h3><pre><code>【例5-7】使用BeautifulSoup库解析获取到的古诗文网站HTML字符串。</code></pre><h3>教材代码单元</h3><pre><code>from bs4 import BeautifulSoup
+
+url = &#x27;https://www.gushiwen.cn/shiwens/&#x27;
+response = requests.get(url, headers=headers)
+response.encoding = &#x27;utf-8&#x27;
+
+# 1. 创建BeautifulSoup对象
+soup = BeautifulSoup(response.text, &#x27;lxml&#x27;)
+
+# 2. 使用 CSS 选择器 (首选方法)提取诗词信息
+poem_containers = soup.select(&#x27;div.sons &gt; div.cont&#x27;)
+print(f&quot;本页共找到 {len(poem_containers)} 首诗。&quot;)</code></pre><h3>教材代码单元</h3><pre><code>for i, container in enumerate(poem_containers):
+    if i &gt;= 3: break # 只展示前3首作为示例
+    # 在每个容器内部继续使用选择器进行精确定位
+    title_tag = container.select_one(&#x27;p &gt; a &gt; b&#x27;)
+    source_tag = container.select_one(&#x27;p.source&#x27;)
+    
+    title = title_tag.text if title_tag else &#x27;未找到标题&#x27;
+    # text属性获取标签内的所有文本
+    author_dynasty = source_tag.text.strip() if source_tag else &#x27;未找到来源&#x27;
+    print(f&quot;标题: {title}&quot;)
+    print(f&quot;来源: {author_dynasty}&quot;)
+    print(&quot;-&quot; * 20)</code></pre><h3>教材说明</h3><pre><code>【例5-8】在古诗文详情页，译文和赏析部分通常跟在\&lt;h2&gt;标题后面。我们利用这个“兄弟关系”来定位。</code></pre><h3>教材代码单元</h3><pre><code># 这是一个从古诗文详情页截取的HTML片段
+html_doc = &quot;&quot;&quot;
+&lt;div class=&quot;main3&quot;&gt;
+    &lt;div class=&quot;left&quot;&gt;
+        &lt;div class=&quot;cont&quot;&gt;
+             &lt;h1&gt;洛阳城外别皇甫湜&lt;/h1&gt;
+             &lt;p class=&quot;source&quot;&gt;李贺〔唐代〕&lt;/p&gt;
+             &lt;div class=&quot;contson&quot; id=&quot;contson..._1&quot;&gt;正文&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h2&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;译文及注释&lt;/span&gt;&lt;/h2&gt;
+        &lt;div class=&quot;contson&quot; id=&quot;contson..._2&quot;&gt;
+            &lt;p&gt;洛阳吹起那离别的风，龙门的烟霭似将你我间密切的来往断隔。&lt;/p&gt;
+            &lt;p&gt;冬天的枯枝，在朔风中瑟瑟颤动；晚烟凝映云天，呈现紫色。&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&quot;&quot;&quot;
+soup = BeautifulSoup(html_doc, &#x27;lxml&#x27;)
+
+# 1. 首先定位到 &quot;译文及注释&quot; 的 h2 标签
+h2_tag = soup.find(&#x27;h2&#x27;, string=lambda text: &#x27;译文及注释&#x27; in text)
+
+# 2. 使用find_next_sibling() 查找紧随其后的第一个div.contson
+if h2_tag:
+    translation_div = h2_tag.find_next_sibling(&#x27;div&#x27;, class_=&#x27;contson&#x27;)
+    if translation_div:
+        # 使用DOM树导航
+        # et_text()可以更好地处理多段落的文本
+        print(translation_div.get_text(strip=True, separator=&#x27;\n&#x27;))</code></pre></section><section id="5.2.3-XPath语法与结构化数据提取"><h2>5.2.3 XPath语法与结构化数据提取</h2><h3>教材说明</h3><pre><code>【例5-9】使用lxml库来解析和【例5-7】相同的网页。</code></pre><h3>教材代码单元</h3><pre><code># 导入lxml的etree模块
+from lxml import etree 
+
+url = &#x27;https://www.gushiwen.cn/shiwens/&#x27;
+response = requests.get(url, headers=headers)
+
+# 创建etree对象
+# 注意：lxml需要接收bytes类型，所以我们用response.content
+tree = etree.HTML(response.content)
+
+# 使用XPath提取数据
+# 提取页面标题
+# //head/title 表示根节点下的head标签下的title标签
+# /text() 表示提取其文本内容
+page_title = tree.xpath(&#x27;//head/title/text()&#x27;)[0] # xpath返回的是列表
+print(f&quot;页面标题: {page_title}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 提取所有的诗词和来源
+poem_containers = tree.xpath(&#x27;//div[@class=&quot;sons&quot;]/div[@class=&quot;cont&quot;]&#x27;)
+
+print(f&quot;本页共找到 {len(poem_containers)} 首诗。&quot;)</code></pre><h3>教材代码单元</h3><pre><code>for i, container in enumerate(poem_containers):
+    if i &gt;= 3: break # 只展示前3首作为示例
+    
+    # 在每个容器的上下文中继续使用xpath
+    # .// 表示从当前节点(container)开始查找后代
+    title = container.xpath(&#x27;.//p/a/b/text()&#x27;)[0]
+    author_dynasty = container.xpath(&#x27;.//p[@class=&quot;source&quot;]/a/text()&#x27;)
+    
+    print(f&quot;标题: {title}&quot;)
+    if len(author_dynasty) == 3:
+        print(f&quot;来源: {author_dynasty[1].strip()} {author_dynasty[2]}&quot;)
+    elif len(author_dynasty) == 2:
+        print(f&quot;来源: {author_dynasty[0].strip()} {author_dynasty[1]}&quot;)
+    else:
+        print(f&quot;{author_dynasty}&quot;)
+    print(&quot;-&quot; * 20)</code></pre><h3>教材说明</h3><pre><code>【例5-10】使用XPath的text()函数来精确定位“下一页”的链接。</code></pre><h3>教材代码单元</h3><pre><code>url = &#x27;https://www.gushiwen.cn/shiwens/&#x27;
+response = requests.get(url, headers=headers)
+tree = etree.HTML(response.content)
+
+# 使用text()精确定位“下一页”链接
+# //a[text()=&quot;下一页&quot;] 找到所有文本内容恰好是&quot;下一页&quot;的a标签
+next_page_url_relative = tree.xpath(&#x27;//a[text()=&quot;下一页&quot;]/@href&#x27;)
+
+if next_page_url_relative:
+    next_page_url = &#x27;https://www.gushiwen.cn&#x27; + next_page_url_relative[0]
+    # 使用XPath高级函数 
+    print(f&quot;“下一页”的链接是:\n {next_page_url}&quot;)
+else:
+    print(&quot;未找到“下一页”链接。&quot;)</code></pre></section><section id="5.2.4-正则表达式数据提取"><h2>5.2.4 正则表达式数据提取</h2><h3>教材说明</h3><pre><code>【例5-11】正则表达式网页信息提取。</code></pre><h3>教材代码单元</h3><pre><code>import re
+
+# 模拟的HTML，商品库存信息在JS代码中
+html_doc = &quot;&quot;&quot;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;h1&gt;超酷的T恤&lt;/h1&gt;
+    &lt;div id=&quot;price&quot;&gt;$25.00&lt;/div&gt;
+    &lt;script type=&quot;text/javascript&quot;&gt;
+        var productData = {
+            &quot;id&quot;: &quot;TSHIRT001&quot;,
+            &quot;name&quot;: &quot;Cool T-Shirt&quot;,
+            &quot;stock&quot;: 37,  // 我们要提取这个数字
+            &quot;available&quot;: true
+        };
+        // 其他一些JS代码...
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&gt;&gt;&gt; &quot;&quot;&quot;
+
+soup = BeautifulSoup(html_doc, &#x27;lxml&#x27;)
+
+# 1. 首先，定位到包含所需信息的&lt;script&gt;标签
+script_tag = soup.find(&#x27;script&#x27;)
+script_content = script_tag.text
+
+# 2. 编写正则表达式来匹配并提取库存数量
+pattern = r&#x27;&quot;stock&quot;:\s*(\d+)&#x27;
+
+# 3. 使用re.search()进行查找
+match = re.search(pattern, script_content)
+stock_quantity = match.group(1)
+print(f&quot;通过正则表达式提取到的库存数量是: {stock_quantity}&quot;)</code></pre></section><section id="5.2.5-复杂网页结构的解析策略"><h2>5.2.5 复杂网页结构的解析策略</h2><h3>教材说明</h3><pre><code>【例5-12】健壮的网页爬取代码。</code></pre><h3>教材代码单元</h3><pre><code># 模拟一个更复杂的、不规则的HTML
+html_doc = &quot;&quot;&quot;
+&lt;div class=&quot;products&quot;&gt;
+    &lt;div class=&quot;item&quot;&gt;&lt;h3&gt;智能手表&lt;/h3&gt;&lt;p class=&quot;price&quot;&gt;$199&lt;/p&gt;&lt;span class=&quot;rating&quot;&gt;4.5&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;item&quot;&gt;&lt;h3&gt;无线耳机&lt;/h3&gt;&lt;p class=&quot;price&quot;&gt;$79&lt;/p&gt;&lt;/div&gt; &lt;!-- 缺少评分 --&gt;
+    &lt;div class=&quot;item&quot;&gt;&lt;h3&gt;充电宝&lt;/h3&gt;&lt;p class=&quot;old-price&quot;&gt;$30&lt;/p&gt;&lt;p class=&quot;sale-price&quot;&gt;$25&lt;/p&gt;&lt;span class=&quot;rating&quot;&gt;4.8&lt;/span&gt;&lt;/div&gt; &lt;!-- 价格结构不同 --&gt;
+    &lt;div class=&quot;corrupted-item&quot;&gt;&lt;span&gt;无效数据&lt;/span&gt;&lt;/div&gt; &lt;!-- 结构完全不同 --&gt;
+&lt;/div&gt;
+&gt;&gt;&gt; &quot;&quot;&quot;
+soup = BeautifulSoup(html_doc, &#x27;lxml&#x27;)
+
+all_products_data = []
+product_items = soup.select(&#x27;.products &gt; .item&#x27;) # &gt; 表示直接子元素
+
+for item in product_items:
+    # 为每条记录的解析创建一个try-except块
+    try:
+        data = {}
+        # 提取名称 (假设总是存在)
+        data[&#x27;name&#x27;] = item.select_one(&#x27;h3&#x27;).text
+
+        # 策略：优先找折扣价，如果没有再找原价
+        sale_price_tag = item.select_one(&#x27;.sale-price&#x27;)
+        if sale_price_tag:
+            data[&#x27;price&#x27;] = sale_price_tag.text
+        else:
+            # 如果没有折扣价，则查找普通价格
+            data[&#x27;price&#x27;] = item.select_one(&#x27;.price&#x27;).text
+        
+        # 策略：先检查元素是否存在，再提取内容
+        rating_tag = item.select_one(&#x27;.rating&#x27;)
+        data[&#x27;rating&#x27;] = rating_tag.text if rating_tag else &#x27;N/A&#x27;
+        all_products_data.append(data)
+
+    except AttributeError:
+        # 如果在try块中发生任何AttributeError (例如对None调用.text)
+        # 我们就捕获它，并打印一条日志，然后继续下一个循环
+        print(f&quot;警告：跳过一个无法解析的条目。HTML: {item}&quot;)
+        continue
+
+import json
+print(json.dumps(all_products_data, indent=2, ensure_ascii=False))</code></pre></section><section id="5.3-动态网页爬取"><h2>5.3 动态网页爬取</h2></section><section id="5.3.1-异步加载原理解析"><h2>5.3.1 异步加载原理解析</h2><h3>教材代码单元</h3><pre><code># 异步加载网页的检测</code></pre></section><section id="5.3.2-逆向工程API"><h2>5.3.2 逆向工程API</h2><h3>教材说明</h3><pre><code>【例5-13】编写API爬虫，即使用requests库循环请求API，通过不断增加page参数获取名言。</code></pre><h3>教材代码单元</h3><pre><code>import requests
+import pandas as pd
+import time
+
+# 基础设置：API地址和请求头
+base_url = &#x27;http://quotes.toscrape.com/api/quotes&#x27;
+headers = {
+    &#x27;User-Agent&#x27;: &#x27;MyUniversityResearchScraper/1.0&#x27;,
+    &#x27;Accept&#x27;: &#x27;application/json&#x27;  # 告诉服务器想要JSON格式数据
+}
+
+# 准备存储数据的列表和页码计数器
+all_quotes = []
+page = 1
+
+# 循环爬取页面（直到没有下一页）
+while True:
+    # 1. 构建带页码的请求参数
+    params = {&#x27;page&#x27;: page}
+        
+    # 2. 发送请求获取数据
+    response = requests.get(base_url, headers=headers, params=params, timeout=10)
+    
+    # 3. 解析JSON数据
+    data = response.json()
+    
+    # 4. 提取当前页的名言
+    quotes_on_page = data.get(&#x27;quotes&#x27;, [])
+    if not quotes_on_page:
+        print(&quot;没有更多名言了，结束爬取&quot;)
+        break
+    
+    # 5. 保存当前页数据
+    for quote in quotes_on_page:
+        all_quotes.append({
+            &#x27;text&#x27;: quote[&#x27;text&#x27;],
+            &#x27;author&#x27;: quote[&#x27;author&#x27;][&#x27;name&#x27;],
+            &#x27;tags&#x27;: &#x27;, &#x27;.join(quote[&#x27;tags&#x27;])
+        })
+    #print(f&quot;第 {page} 页爬取完成，有 {len(quotes_on_page)} 条名言&quot;)
+    
+    # 6. 检查是否有下一页
+    if not data.get(&#x27;has_next&#x27;, False):
+        print(&quot;已到最后一页&quot;)
+        break
+    
+    # 7. 准备爬取下一页
+    page += 1
+    time.sleep(1)  # 等待1秒，礼貌爬取
+
+# 8. 展示结果
+df = pd.DataFrame(all_quotes)
+print(f&quot;共爬取 {len(df)} 条名言&quot;)
+print(df[[&#x27;text&#x27;,&#x27;author&#x27;]].head())</code></pre></section><section id="5.3.3-Selenium浏览器自动化"><h2>5.3.3 Selenium浏览器自动化</h2><h3>教材说明</h3><pre><code>【例5-14】使用Selenium再次爬取http://quotes.toscrape.com/scroll网站。</code></pre><h3>教材代码单元</h3><pre><code># 导入需要的工具库
+from selenium import webdriver  # 控制Chrome浏览器
+from selenium.webdriver.common.by import By  # 定位网页元素
+from selenium.webdriver.support.ui import WebDriverWait  # 等待内容加载
+from selenium.webdriver.support import expected_conditions as EC  # 等待条件
+from bs4 import BeautifulSoup 
+import time 
+import pandas as pd 
+
+# 1. 配置并启动浏览器
+# 创建浏览器配置对象
+chrome_options = webdriver.ChromeOptions()
+# 添加有头模式
+# chrome_options.add_argument(&quot;--headless&quot;)
+# 设置窗口大小（方便观察）
+chrome_options.add_argument(&quot;--window-size=1920,1080&quot;)
+# 启动浏览器（自动找驱动，无需手动填路径）
+driver = webdriver.Chrome(options=chrome_options)
+
+# 2. 访问目标网站-名言网站
+url = &#x27;http://quotes.toscrape.com/scroll&#x27;
+driver.get(url)  # 像人在浏览器输入网址并回车
+
+# 3. 准备工具：设置等待（等内容加载好再操作）
+wait = WebDriverWait(driver, 10)  # 最多等10秒
+
+# 4. 爬取前10页内容（核心演示步骤）
+page_count = 0  # 记录已加载的页数
+all_quotes = []  # 存爬取的名言
+
+# 循环加载10页
+while page_count &lt; 10:
+    # 等当前页的名言加载出来（确保有内容再继续）
+    wait.until(EC.presence_of_all_elements_located((By.CSS_SELECTOR, &quot;div.quote&quot;)))
+
+    page_count += 1
+    print(f&quot;已加载第 {page_count} 页&quot;)
+    
+    # 如果没到10页，就滚动到底部加载下一页（模拟用户滑动）
+    if page_count &lt; 10:
+        # 执行JS代码：滚动到最底部
+        driver.execute_script(&quot;window.scrollTo(0, document.body.scrollHeight);&quot;)
+        time.sleep(1.5)  # 等1.5秒让新内容加载</code></pre><h3>教材代码单元</h3><pre><code># 5. 解析爬取到的内容（提取名言、作者、标签）
+# 获取浏览器里完整的网页内容（包括动态加载的）
+page_html = driver.page_source
+# 用BeautifulSoup解析内容
+soup = BeautifulSoup(page_html, &#x27;lxml&#x27;)
+# 找到所有名言的容器（每个div对应一条名言）
+quote_divs = soup.select(&#x27;div.quote&#x27;)
+
+
+# 逐个提取数据
+for div in quote_divs:
+    text = div.select_one(&#x27;span.text&#x27;).text  # 名言文本
+    author = div.select_one(&#x27;small.author&#x27;).text  # 作者
+    tags = [tag.text for tag in div.select(&#x27;a.tag&#x27;)]  # 标签列表
+    # 存到列表里
+    all_quotes.append({
+        &#x27;名言&#x27;: text,
+        &#x27;作者&#x27;: author,
+        &#x27;标签&#x27;: &#x27;, &#x27;.join(tags)  # 标签用逗号拼起来
+})
+
+# 6. 关闭浏览器（操作完成）
+driver.quit()
+
+# 7. 展示结果
+quotes_df = pd.DataFrame(all_quotes)
+print(f&quot;共爬取到 {len(quotes_df)} 条名言&quot;)
+# 前5条示例
+print(quotes_df[[&#x27;名言&#x27;,&#x27;作者&#x27;]].head())</code></pre></section><section id="5.4-反爬机制与应对策略"><h2>5.4 反爬机制与应对策略</h2></section><section id="5.4.1-基于请求头的检测"><h2>5.4.1 基于请求头的检测</h2><h3>教材说明</h3><pre><code>【例5-15】手动获取与程序生成User-Agent。</code></pre><h3>教材代码单元</h3><pre><code>import requests
+from fake_useragent import UserAgent
+
+url = &#x27;http://httpbin.org/user-agent&#x27; # 这个网站会返回请求的User-Agent
+
+# 不带User-Agent的请求 (requests库的默认行为)
+response_default = requests.get(url)
+print(response_default.json())</code></pre><h3>教材代码单元</h3><pre><code># 使用fake-useragent库随机生成一个User-Agent
+ua = UserAgent()
+random_ua = ua.random # 获取一个随机的User-Agent字符串
+headers = {&#x27;User-Agent&#x27;: random_ua}
+
+response_fake = requests.get(url, headers=headers)
+
+# 伪装并轮换后的User-Agent
+print(f&quot;使用的随机User-Agent是: {random_ua}&quot;)
+print(response_fake.json())</code></pre></section><section id="5.4.2-IP地址频率限制"><h2>5.4.2 IP地址频率限制</h2><h3>教材说明</h3><pre><code>【例5-16】使用代理IP进行网络爬虫。</code></pre><h3>教材代码单元</h3><pre><code># 代理服务器的地址和端口
+# 格式通常是&#x27;ip:port&#x27;或&#x27;user:password@ip:port&#x27;
+# 注意：这是一个示例IP，实际使用时需要替换成自己的有效代理IP
+proxy_ip = &#x27;123.123.123.123:8888&#x27; 
+
+# 配置proxies字典
+# 键&#x27;http&#x27;和&#x27;https&#x27;分别对应这两种协议的请求将要使用的代理
+proxies = {
+    &#x27;http&#x27;: f&#x27;http://{proxy_ip}&#x27;,
+    &#x27;https&#x27; : f&#x27;https://{proxy_ip}&#x27;
+}
+
+# 目标URL，它会返回请求方的IP地址
+url = &#x27;https://httpbin.org/ip&#x27;
+headers = {
+    &#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36&#x27;
+}
+
+
+try:
+    # 在get请求中传入proxies参数
+    response = requests.get(url, headers=headers, proxies=proxies, timeout=10)
+    response.raise_for_status()
+    
+    # 解析返回的JSON，查看&#x27;origin&#x27;字段
+    origin_ip = response.json().get(&#x27;origin&#x27;)
+    
+    print(&quot;请求成功！&quot;)
+    print(f&quot;服务器看到的来源IP是: {origin_ip}&quot;)
+    
+    if origin_ip == proxy_ip.split(&#x27;:&#x27;)[0]:
+        print(&quot;验证成功：服务器看到的IP是代理IP，而不是我们的真实IP。&quot;)
+    else:
+        print(&quot;验证失败：服务器看到的IP不是我们设置的代理IP。&quot;)
+
+except requests.exceptions.RequestException as e:
+    print(f&quot;通过代理请求失败: {e}&quot;)
+    # 这通常意味着代理服务器无效、超时或被拒绝连接。</code></pre></section><section id="5.4.3-状态与会话跟踪"><h2>5.4.3 状态与会话跟踪</h2><h3>教材说明</h3><pre><code>【例5-17】演示使用Session对象来模拟一个需要保持会话的场景。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个Session对象
+session = requests.Session()
+
+# 像普通requests一样设置headers，这个session发出的所有请求都会使用它
+session.headers.update({
+    &#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36&#x27;
+})
+
+# 1. 第一个请求：访问一个会设置cookie的页面
+# httpbin.org/cookies/set 会设置一个名为&#x27;k1&#x27;值为&#x27;v1&#x27;的cookie
+url_set_cookie = &#x27;https://httpbin.org/cookies/set/k1/v1&#x27;
+# 步骤1: 访问 {url_set_cookie} 以设置Cookie... 
+response1 = session.get(url_set_cookie)
+
+# 我们可以查看session对象现在持有的cookies
+print(f&quot;Session中的Cookies: {session.cookies.get_dict()}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 2. 第二个请求：访问一个需要cookie的页面
+# httpbin.org/cookies 这个页面会返回客户端发送过来的所有cookies
+url_check_cookie = &#x27;https://httpbin.org/cookies&#x27;
+# 步骤2: 访问 {url_check_cookie} 以验证Cookie是否被自动发送... 
+response2 = session.get(url_check_cookie)
+
+# 打印返回结果，可以看到我们之前设置的cookie (&#x27;k1&#x27;: &#x27;v1&#x27;) 被自动带上了
+# 服务器收到的Cookies
+print(response2.json())</code></pre></section><section id="5.5-实战案例-自动化爬取巨潮资讯网泛ESG报告"><h2>5.5 实战案例：自动化爬取巨潮资讯网泛ESG报告</h2></section><section id="5.5.1-策略规划与代码结构"><h2>5.5.1 策略规划与代码结构</h2></section><section id="5.5.2-编写爬虫核心代码"><h2>5.5.2 编写爬虫核心代码</h2><h3>教材代码单元</h3><pre><code># 导入必要的模块
+import os, time, re, random
+import pandas as pd 
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from tqdm import tqdm # 引入tqdm用于显示进度条
+
+# 全局配置参数
+# 设置工作目录，确保CSV文件保存在正确的位置
+os.chdir(r&#x27;D:\Python\Python教材\数据与结果\第5章&#x27;)
+csv_path = &quot;近1年ESG报告统计.csv&quot;  # 最终结果保存文件
+keywords = [&#x27;ESG报告&#x27;]  # 关键词列表
+
+# 用于存储所有爬取结果的临时列表
+all_results = []
+
+# 浏览器配置与启动
+# 启动浏览器与显式等待配置
+wb = webdriver.Chrome()
+# 设置一个显式等待对象，后续所有等待操作都将使用它
+wait = WebDriverWait(wb, 15)  # 最长等待15秒，比隐式等待更灵活、更稳定
+# 访问目标网站
+wb.get(&#x27;http://www.cninfo.com.cn/new/commonUrl/pageOfSearch?url=disclosure/list/search&#x27;)</code></pre><h3>教材代码单元</h3><pre><code># 定义函数：设置时间范围
+def set_time_range():
+    &quot;&quot;&quot;封装设置搜索时间范围的操作&quot;&quot;&quot;
+    # 等待时间输入框变为可点击状态
+    time_input = wait.until(EC.element_to_be_clickable(
+        (By.XPATH, &#x27;//*[@id=&quot;main&quot;]/div[2]/div[1]/div[2]/div[1]/div[2]/form/div[1]/div/div/input[1]&#x27;)
+    ))
+    time_input.click()
+    time.sleep(random.uniform(1, 2)) # 短暂等待日历控件弹出
+    
+    # 点击预设的时间范围按钮（此处以第7个按钮为例，代表“最近1年”）
+    custom_btn = wait.until(EC.element_to_be_clickable(
+        (By.XPATH, &#x27;/html/body/div[5]/div[1]/div[1]/button[7]&#x27;)
+    ))
+    custom_btn.click()
+    time.sleep(random.uniform(1, 2)) # 等待选择生效
+
+
+# 定义函数：爬取单个关键词的所有结果
+def crawl_keyword(kw):
+    &quot;&quot;&quot;封装针对单个关键词的完整爬取流程&quot;&quot;&quot;
+    # 1. 清空并输入关键词
+    search_box = wait.until(EC.presence_of_element_located(
+        (By.XPATH, &#x27;//*[@id=&quot;main&quot;]/div[2]/div[1]/div[2]/div[1]/div[2]/form/div[2]/div[2]/div/div/div/input&#x27;)
+    ))
+    search_box.clear()  # 关键：清空之前的关键词
+    search_box.send_keys(kw)
+    time.sleep(random.uniform(1, 2))
+    
+    # 2. 点击搜索
+    search_btn = wait.until(EC.element_to_be_clickable(
+        (By.XPATH, &#x27;//*[@id=&quot;main&quot;]/div[2]/div[1]/div[2]/div[1]/div[2]/div[1]/button/span&#x27;)
+    ))
+    search_btn.click()
+    time.sleep(random.uniform(2, 4))  # 等待搜索结果初步加载
+    
+    # 3. 获取总页数
+    try:
+        # 等待结果总数元素出现
+        item_num_text = wait.until(EC.presence_of_element_located(
+            (By.XPATH, &#x27;//*[@id=&quot;main&quot;]/div[2]/div[1]/div[1]/div[3]/span&#x27;)
+        )).text
+        total_items = int(re.findall(r&#x27;\d+&#x27;, item_num_text)[0])
+        page_num = (total_items + 29) // 30  # 向上取整计算页数
+        print(f&quot;关键词「{kw}」共 {total_items} 条结果，需爬取 {page_num} 页&quot;)
+    except Exception:
+        print(f&quot;关键词「{kw}」无搜索结果或无法获取页数，跳过。&quot;)
+        return
+    
+    # 4. 循环爬取所有页
+    for page in tqdm(range(page_num), desc=f&quot;爬取「{kw}」&quot;):
+        # 提取当前页的30条记录
+        for i in range(1, 31):
+            try:
+                row_xpath = f&#x27;//*[@id=&quot;main&quot;]/div[2]/div[1]/div[1]/div[2]/div/div[3]/table/tbody/tr[{i}]&#x27;
+                code = wb.find_element(By.XPATH, f&#x27;{row_xpath}/td[1]/div/a/span&#x27;).text
+                shortname = wb.find_element(By.XPATH, f&#x27;{row_xpath}/td[2]/div/a/span&#x27;).text
+                title = wb.find_element(By.XPATH, f&#x27;{row_xpath}/td[3]/div/span/a&#x27;).text
+                date = wb.find_element(By.XPATH, f&#x27;{row_xpath}/td[4]/div/span&#x27;).text
+                
+                # 将提取到的数据（以字典形式）追加到总结果列表中
+                all_results.append({
+                    &#x27;code&#x27;: code, &#x27;shortname&#x27;: shortname, &#x27;title&#x27;: title, &#x27;date&#x27;: date, &#x27;source_keyword&#x27;: kw})
+            except Exception: # 使用更通用的Exception捕获找不到元素的错误
+                # 当前页不足30条，find_element报错并直接跳出内层循环
+                break
+        
+        # 翻页（最后一页不需要翻页）
+        if page &lt; page_num - 1:
+            try:
+                next_btn = wait.until(EC.element_to_be_clickable(
+                    (By.XPATH, &#x27;//*[@id=&quot;main&quot;]/div[2]/div[1]/div[1]/div[3]/div/button[2]/i&#x27;)
+                ))
+                next_btn.click()
+                time.sleep(random.uniform(2, 4)) # 等待新页面加载
+            except Exception as e:
+                print(f&quot;在第 {page+1}页翻页时出错: {e}，终止爬取「{kw}」&quot;)
+                break</code></pre><h3>教材代码单元</h3><pre><code># 核心执行流程
+try:
+    # 由于本示例只有一个关键词，直接调用
+    set_time_range()  # 设置时间范围
+    crawl_keyword(keywords[0])  # 爬取该关键词的所有结果
+finally:
+    # 所有关键词爬取完毕，正在关闭浏览器
+    wb.quit()  # 关键：确保浏览器在程序结束或中途出错时都会被关闭</code></pre><h3>教材代码单元</h3><pre><code># 去重并保存结果
+if not all_results:
+    print(&quot;未能收集到任何数据，程序结束。&quot;)
+else:
+    # 1. 将字典列表转换为Pandas DataFrame
+    df = pd.DataFrame(all_results)
+    print(f&quot;去重前总记录数：{len(df)}&quot;)
+    
+    # 2. 执行去重操作
+    # 因为不同关键词可能搜到同一份报告，所以去重是必要的
+    # 我们定义，股票代码、报告标题、发布日期都相同，就视为同一条记录
+    df_unique = df.drop_duplicates(subset=[&#x27;code&#x27;, &#x27;title&#x27;, &#x27;date&#x27;], 
+                                   keep=&#x27;first&#x27;)
+    print(f&quot;去重后总记录数：{len(df_unique)}&quot;)
+
+    # 3. 保存到CSV文件
+    # 移除辅助列
+    df_unique.drop(columns=[&#x27;source_keyword&#x27;], inplace=True, 
+                   errors=&#x27;ignore&#x27;)
+    df_unique.to_csv(csv_path, index=False, encoding=&#x27;utf-8-sig&#x27;)
+    print(f&quot;结果已成功保存至：{csv_path}&quot;)</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

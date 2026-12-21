@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第01次实训｜上机材料</title><style>*{box-sizing:border-box}body{margin:0;color:#172f45;background:#eef3f6;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.7}a{color:#087388}button{font:inherit;cursor:pointer}.toolbar{position:sticky;top:0;z-index:3;background:#102f49;color:#fff;display:flex;gap:.6rem;align-items:center;padding:.55rem 1rem;flex-wrap:wrap}.toolbar button{border:1px solid #9bcbd2;background:transparent;color:white;border-radius:6px;padding:.2rem .7rem}.toolbar a{color:#bceff1}.deck{max-width:1200px;margin:auto;padding:1rem}.slide{background:white;border-radius:14px;margin:1rem auto;padding:clamp(1.3rem,3.5vw,3rem);min-height:50vh;box-shadow:0 4px 24px #17324d14}.slide h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.25}.slide h2{font-size:clamp(1.5rem,2.8vw,2.3rem);color:#125f70;line-height:1.3}.kicker{color:#ad681a;font-weight:bold;letter-spacing:.08em}.lead{font-size:1.18rem}.box{background:#eef8f7;border-left:5px solid #168575;padding:.8rem 1rem;margin:1rem 0}.warn{background:#fff6e8;border-left-color:#d6942d}.tip{background:#f0edff;border-left-color:#6b4ce6}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#142b3d;color:#f4fafb;border-radius:8px;padding:1rem;line-height:1.5;font-size:.94rem}code{font-family:Consolas,monospace}details{background:#f0f6f9;padding:.6rem 1rem;border-radius:8px;margin:.6rem 0}.note{color:#506779}.small{font-size:.9rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.split>div{background:#f4f8fa;padding:1rem;border-radius:8px}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid #cbd5e0;padding:.5rem .8rem;text-align:left}th{background:#e8f0f6}ul,ol{margin:.4rem 0;padding-left:1.3rem}footer{max-width:1100px;margin:auto;padding:2rem;color:#536c7b}.hidden{display:none!important}@media(max-width:700px){.split{grid-template-columns:1fr}.slide{min-height:45vh}}@media print{.toolbar{display:none}.slide{display:block!important;min-height:0;break-after:page;box-shadow:none}}</style></head><body><nav class="toolbar"><a href="本课导航.html">← 本课导航</a> <a href="在线演示课件.html">在线演示课件</a> <a href="上机材料.html">上机材料</a> <a href="常见问题.html">常见问题</a></nav><main class="deck">
+
+<section class="slide"><h1>实训上机材料 · 课程导论与AI环境</h1><p class="lead">第01次实训配套练习。五个练习，逐一完成，每步自查。</p><p><a href="#lab1">练习一：环境验收</a> · <a href="#lab2">练习二：数据全貌</a> · <a href="#lab3">练习三：订单真相</a> · <a href="#lab4">练习四：自主分析</a> · <a href="#lab5">练习五：AI协作与提交</a></p></section>
+
+<section class="slide" id="lab0"><div class="kicker">实训导航</div><h2>练习一览与运行纪律</h2><table><tr><th>练习</th><th>做什么</th><th>产出</th><th>自查标志</th></tr><tr><td><a href="#lab1">一：环境验收</a></td><td>Python/pandas/路径/Cline四件套</td><td>四项全部通过</td><td>都能跑通</td></tr><tr><td><a href="#lab2">二：数据全貌</a></td><td>shape/info/describe/head/tail</td><td>完整的数据探索输出</td><td>shape=(5000,8)</td></tr><tr><td><a href="#lab3">三：订单真相</a></td><td>order_id去重、抽查重复内容</td><td>统计+抽查+文字分析</td><td>唯一订单<5000</td></tr><tr><td><a href="#lab4">四：自主分析</a></td><td>提问题→编代码→写结论</td><td>完整分析流水线</td><td>结论含样本限制</td></tr><tr><td><a href="#lab5">五：AI协作与提交</a></td><td>AI解释+改进+记录+提交</td><td>AI记录+完整Notebook</td><td>无密钥无报错</td></tr></table><div class="box warn"><strong>纪律：</strong>打开本课文件夹→打开学生实训.ipynb→从头到尾自己跑。不要复制别人的回答，教师抽查时现场运行。</div></section>
+
+<!-- ====== 练习一 ====== -->
+<section class="slide" id="lab1"><div class="kicker">练习一</div><h2>环境验收：四件套逐一通过</h2>
+
+<h3>1️⃣ Python解释器</h3><pre><code>import sys
+print(sys.version)       # 版本号，应≥3.9
+print(sys.executable)    # 解释器路径</code></pre><div class="box"><strong>✅ 版本号第一个数字是3，第二个≥9。</strong></div>
+
+<h3>2️⃣ pandas库</h3><pre><code>import pandas as pd
+print(pd.__version__)    # 输出版本号即通过</code></pre><div class="box"><strong>✅ 输出pandas版本号，如"2.1.0"。如果报错ModuleNotFoundError：终端运行pip install pandas。</strong></div>
+
+<h3>3️⃣ 工作目录</h3><pre><code>import os
+print(os.getcwd())
+# 应该输出类似 .../第01次实训_课程导论与AI环境</code></pre><div class="box"><strong>✅ 路径末尾是"第01次实训_课程导论与AI环境"。不是→VS Code "File→Open Folder"选本课文件夹。</strong></div>
+
+<h3>4️⃣ Cline可用性</h3><p>打开Cline面板，输入"你好，请回复一句确认收到" → 收到回复即通过。若不可用，先完成前三项，向教师报告。</p>
+</section>
+
+<!-- ====== 练习二 ====== -->
+<section class="slide" id="lab2"><div class="kicker">练习二</div><h2>数据全貌：把数据"扫描"一遍</h2>
+
+<h3>第一步：读取与基本信息</h3><pre><code>import pandas as pd
+df = pd.read_csv('数据/电商平台销售数据.csv')
+
+print('形状:', df.shape)
+print('列名:', df.columns.tolist())</code></pre><div class="box"><strong>✅ shape为(5000, 8)，列名包含order_id等8个字段。</strong></div>
+
+<h3>第二步：数据类型与缺失值</h3><pre><code>print(df.info())         # 每列的dtype和非空数量
+print('\n缺失值:', df.isnull().sum())  # 各列缺失数</code></pre><div class="box"><strong>✅ info显示各列类型（object=文本，float64/int64=数值），缺失值不为0也正常。</strong></div>
+
+<h3>第三步：数值统计</h3><pre><code>print(df.describe())     # amount和rating的统计量</code></pre><div class="box"><strong>✅ 检查min是否为负数，max是否合理。</strong></div>
+</section>
+
+<section class="slide"><div class="kicker">练习二（续）</div><h2>数据全貌（续）</h2>
+
+<h3>第四步：前10行与后5行</h3><pre><code>print('=== 前10行 ===')
+print(df.head(10))
+print('\n=== 后5行 ===')
+print(df.tail())</code></pre><div class="box"><strong>✅ 前后行数据结构一致，没有明显的格式错误。</strong></div>
+
+<h3>记录你的发现</h3><table><tr><th>观察项</th><th>我的发现</th></tr><tr><td>amount最小值</td><td>（填空）</td></tr><tr><td>amount最大值</td><td>（填空）</td></tr><tr><td>rating范围</td><td>（填空）</td></tr><tr><td>缺失值最多的列</td><td>（填空）</td></tr><tr><td>数据类型的异常</td><td>（填空：有没有数字被读成文本？）</td></tr></table>
+</section>
+
+<!-- ====== 练习三 ====== -->
+<section class="slide" id="lab3"><div class="kicker">练习三</div><h2>订单真相：5000行≠5000个订单</h2>
+
+<h3>第一步：数量对比</h3><pre><code>total = len(df)
+uniq = df['order_id'].nunique()
+dup = df['order_id'].duplicated().sum()
+
+print(f'总记录: {total}')
+print(f'独立订单: {uniq}')
+print(f'重复记录: {dup}')
+print(f'结论: 5000行 ≠ {uniq}个独立订单')</code></pre><div class="box"><strong>✅ uniq < total。算出重复比例（dup/total）。</strong></div>
+
+<h3>第二步：查看重复频率分布</h3><pre><code>vc = df['order_id'].value_counts()
+print('出现次数分布:')
+print(vc.value_counts().sort_index())
+# 输出如: 1 4800次, 2 95次, 3 5次——表示4800个订单只出现1次，95个出现2次...
+print('\n出现最多的订单:', vc.head(3))</code></pre><div class="box"><strong>✅ 理解分布：大部分订单只出现1次，少量重复。重复最多的是几次？</strong></div>
+</section>
+
+<section class="slide"><div class="kicker">练习三（续）</div><h2>订单真相（续）</h2>
+
+<h3>第三步：解剖一个重复订单</h3><pre><code># 选出现次数最多的那个order_id
+most = vc.index[0]
+print(f'订单 {most} 出现了 {vc.iloc[0]} 次:')
+print(df[df['order_id'] == most].to_string())</code></pre><div class="box"><strong>✅ 仔细看这个订单的所有行：amount一样吗？date一样吗？user_id一样吗？这能帮你判断重复的原因。</strong></div>
+
+<h3>第四步：记录分析</h3><p>在Notebook写一段分析文字（不少于100字）：</p><ul><li>重复的总体情况（多少订单重复、重复多少次）</li><li>重复的可能原因（至少列出2种猜测）</li><li>你对重复的处理决定及其理由</li></ul>
+</section>
+
+<!-- ====== 练习四 ====== -->
+<section class="slide" id="lab4"><div class="kicker">练习四</div><h2>自主分析：提问题→编代码→写结论</h2>
+
+<h3>第一步：提出你的问题</h3><p class="lead">满足：①只能依据本课数据回答 ②有明确的观察单位和指标 ③有经济含义</p><div class="box tip"><strong>参考问题方向：</strong><br>• 不同payment_method的使用频率和平均金额有何差异？<br>• rating与amount是否存在某种关系？<br>• 不同region的记录构成差异大吗？</div>
+
+<h3>第二步：编写分析代码</h3><pre><code># 在此编写你自己的分析代码
+# 要求：至少使用一次groupby或条件筛选
+# 输出清晰的表格或统计量
+</code></pre>
+
+<h3>第三步：写出结论</h3><p>在Notebook中用markdown写出你的结论，必须包含：①数据来源 ②样本范围 ③核心数字 ④不能推断的范围</p>
+</section>
+
+<!-- ====== 练习五 ====== -->
+<section class="slide" id="lab5"><div class="kicker">练习五</div><h2>AI协作与提交</h2>
+
+<h3>第一步：让AI解释你的分析</h3><p>把你练习四的代码发给Cline：</p><pre><code>请解释以下代码，并指出可能的改进点：
+[粘贴你的代码]
+不要修改文件，用中文回答。</code></pre>
+
+<h3>第二步：记录AI协作</h3><pre><code>## AI协作记录
+- 提示词原文：（粘贴）
+- AI回复要点：（2-3句话摘要）
+- 我的核验：（AI说得对吗？有没有遗漏？）
+- 我采取的行动：（接受/修改/拒绝及原因）</code></pre>
+
+<h3>第三步：提交前最终检查</h3><table><tr><th>✓</th><th>检查项</th></tr><tr><td>☐</td><td>Restart & Run All → 无报错</td></tr><tr><td>☐</td><td>所有练习有输出</td></tr><tr><td>☐</td><td>"学生记录"区已填写</td></tr><tr><td>☐</td><td>无API密钥或密码</td></tr><tr><td>☐</td><td>结论含样本限制</td></tr></table></section>
+
+<section class="slide"><div class="kicker">完成</div><h2>本课自查总表</h2><ol><li>☐ Python/pandas/路径/Cline全部可用</li><li>☐ 成功读取CSV，shape为(5000,8)，完成info/describe/head检查</li><li>☐ 订单唯一性检查：写出统计数字+抽查+分析文字</li><li>☐ 自主问题：问题明确、代码可运行、结论含局限</li><li>☐ AI协作：提示词+AI要点+人工核验</li><li>☐ 从新内核Run All无报错，无密钥泄露</li></ol><p><a href="在线演示课件.html">返回实训课件</a> · <a href="常见问题.html">遇到问题？查看FAQ</a></p></section>
+
+</main><footer>经济大数据分析本科课程｜参考郭峰教材配套数据；教学示例仅对所附文件有效。</footer></body></html>

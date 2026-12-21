@@ -1,0 +1,527 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第9章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第9章内容索引</h1></header><main><section><p>来源：第9章_文本数据处理入门.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第9章_文本数据处理入门.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第9章-文本数据处理入门"><h2>第9章 文本数据处理入门</h2><h3>教材说明</h3><pre><code>本章目录：  
+9.1 词频统计    
+9.2 正则表达式    
+9.3 分词    
+9.4 文本指标计算        
+9.5 实战案例：管理层讨论与分析的文本分析</code></pre></section><section id="9.1-词频统计"><h2>9.1 词频统计</h2></section><section id="9.1.1-文本词频统计"><h2>9.1.1 文本词频统计</h2><h3>教材说明</h3><pre><code>【例9-1】文本词频统计。</code></pre><h3>教材代码单元</h3><pre><code># 设置默认工作路径
+import os
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第9章/&quot;)
+
+# 读取文件并统计关键词词频
+with open(&#x27;平安银行2007年管理层讨论与分析.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    content = f.read()
+print(content)</code></pre><h3>教材代码单元</h3><pre><code># 目标关键词
+target_keywords = [&quot;业务&quot;, &quot;资本&quot;]
+
+# 关键词词频统计为一个字典
+keyword_counts = {}
+for keyword in target_keywords:
+    count = content.count(keyword)
+    keyword_counts[keyword] = count
+
+# 结果展示
+for keyword, count in keyword_counts.items():
+   print(f&quot;关键词&#x27;{keyword}&#x27;出现了{count}次。&quot;)</code></pre></section><section id="9.1.2-关键词所在句子提取"><h2>9.1.2 关键词所在句子提取</h2><h3>教材说明</h3><pre><code>【例9-2】关键词所在句子提取。</code></pre><h3>教材代码单元</h3><pre><code>import re
+
+keyword = &quot;贷款&quot;
+
+# 使用正则表达式切割句子
+sentences = re.split(r&quot;[。！？；]&quot;, content)
+
+# 列表生成式筛选
+keyword_sentences = [sent.strip() for sent in sentences if keyword in sent]
+for i, sent in enumerate(keyword_sentences[:5]):
+    print(f&quot;{i+1}.{sent}&quot;)</code></pre></section><section id="9.1.3-关键词前后N个字提取"><h2>9.1.3 关键词前后N个字提取</h2><h3>教材说明</h3><pre><code>【例9-3】关键词前后N个字提取。</code></pre><h3>教材代码单元</h3><pre><code>keyword = &quot;贷款&quot;
+window = 10
+positions = [m.start() for m in re.finditer(keyword, content)]
+contexts = []
+for pos in positions:
+    start = max(0, pos - window)
+    end = min(len(text), pos + len(keyword) + window)
+    contexts.append(text[start:end])
+
+for i, context in enumerate(contexts[:5]):
+    print(f&quot;{i+1}. {context}&quot;)</code></pre></section><section id="9.2-正则表达式"><h2>9.2 正则表达式</h2></section><section id="9.2.1-正则表达式简介"><h2>9.2.1 正则表达式简介</h2><h3>教材说明</h3><pre><code>【例9-4】简单的正则表达式示例。</code></pre><h3>教材代码单元</h3><pre><code>import re
+text = &quot;客服热线：400-12345678，技术支持电话：010-88886666，备用电话：0123-12345678。&quot;
+pattern = r&quot;\d{3,4}-\d{7,8}&quot;
+phones = re.findall(pattern, text)
+print(phones)</code></pre></section><section id="9.2.2-正则表达式匹配规则"><h2>9.2.2 正则表达式匹配规则</h2><h3>教材说明</h3><pre><code>【例9-5】字符类匹配示例。</code></pre><h3>教材代码单元</h3><pre><code>test_string = &quot;Hello World 123! This is a test string containing abc and xyz.&quot;
+
+# 匹配[abc]：即匹配字符&#x27;a&#x27;&#x27;b&#x27;或&#x27;c&#x27;中的任意一个
+pattern1 = r&quot;[abc]&quot;
+matches1 = re.findall(pattern1, test_string)
+
+# 模式r&#x27;[abc]&#x27;的匹配结果
+print(matches1)</code></pre><h3>教材代码单元</h3><pre><code># 匹配[^abc]，即匹配除了&#x27;a&#x27;、&#x27;b&#x27;、&#x27;c&#x27;以外的任意单个字符。
+pattern2 = r&quot;[^abc]&quot;
+matches2 = re.findall(pattern2, test_string)
+
+# 为了简洁，只显示前30个匹配结果
+print(matches2[:30], &quot;...&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 匹配[a-zA-Z]，即匹配任意一个大写或小写字母。
+pattern3 = r&quot;[a-zA-Z]&quot;
+matches3 = re.findall(pattern3, test_string)
+print(matches3)</code></pre><h3>教材说明</h3><pre><code>【例9-6】元字符匹配示例。</code></pre><h3>教材代码单元</h3><pre><code>text_1 = &quot;产品ID: 8035, 名称: 无线鼠标, 价格: 199元, 库存: 500件.&quot;
+
+# \d+匹配一个或多个连续的数字
+numbers = re.findall(r&#x27;\d+&#x27;, text_1) 
+print(f&quot;匹配到的所有数字: {numbers}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># \D+匹配一个或多个连续的非数字字符
+non_numbers = re.findall(r&#x27;\D+&#x27;, text_1)
+print(f&quot;匹配到的所有非数字部分: {non_numbers}&quot;)</code></pre><h3>教材代码单元</h3><pre><code>text_2 = &quot;Hello world!  Python is a great language for regular expressions (regex).&quot;
+
+# \w+匹配一个或多个连续的单词字符 (字母, 数字, 下划线)
+words = re.findall(r&#x27;\w+&#x27;, text_2)
+print(f&quot;匹配到的所有单词: {words}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># \s匹配任何空白字符 (空格, 制表符, 换行符等)
+spaces = re.findall(r&#x27;\s&#x27;, text_2)
+print(f&quot;匹配到的空白字符数量: {len(spaces)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code>text_3 = &quot;python, pycharm, pytorch, and ruby are popular.&quot;
+
+# 单词边界\b的使用 
+pattern = r&#x27;\bpy..n\b&#x27;
+matches = re.findall(pattern, text_3)
+print(f&quot;查找到的匹配项: {matches}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例9-7】边界符匹配示例。</code></pre><h3>教材代码单元</h3><pre><code># 准备一个用于测试的多行字符串
+text = &quot;&quot;&quot;hello world
+python regex
+hello python&quot;&quot;&quot;</code></pre><h3>教材代码单元</h3><pre><code># 默认模式(非多行模式)，^只匹配整个字符串的开头
+# 在默认模式下，只会找到第一个&#x27;hello&#x27;
+match_start_default = re.findall(r&quot;^hello&quot;, text)
+print(f&quot;默认模式下使用&#x27;^hello&#x27;匹配: {match_start_default}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># $只匹配整个字符串的结尾
+# 在默认模式下，只会找到最后一个&#x27;python&#x27;
+match_end_default = re.findall(r&quot;python$&quot;, text)
+print(f&quot;默认模式下使用&#x27;python$&#x27;匹配: {match_end_default}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 组合使用^和$进行精确匹配，要求整个字符串完全匹配
+# 下面的匹配会失败，因为整个text字符串不仅仅是&#x27;hello world&#x27;
+match_exact_fail = re.search(r&quot;^hello world$&quot;, text)
+print(f&quot;默认模式下精确匹配&#x27;^hello world$&#x27;: {match_exact_fail}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 这个会成功，因为我们只测试第一行
+match_exact_success = re.search(r&quot;^hello world&quot;, text)
+print(f&quot;默认模式下匹配&#x27;^hello world&#x27;: {match_exact_success.group(0)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 多行模式 (re.MULTILINE)
+# 在多行模式下，^会匹配每一行的开头
+match_start_multiline = re.findall(r&quot;^hello&quot;, text, re.MULTILINE)
+print(f&quot;多行模式下使用&#x27;^hello&#x27;匹配: {match_start_multiline}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 在多行模式下，$会匹配每一行的结尾
+match_end_multiline = re.findall(r&quot;python$&quot;, text, re.MULTILINE)
+print(f&quot;多行模式下使用&#x27;python$&#x27;匹配: {match_end_multiline}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 在多行模式下，组合使用可以精确匹配一整行
+# 例如，我们想找到内容恰好是&#x27;python regex&#x27;的那一行
+match_line_exact = re.findall(r&quot;^python regex$&quot;, text, re.MULTILINE)
+print(f&quot;多行模式下精确匹配&#x27;^python regex$&#x27;: {match_line_exact}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例9-8】量词匹配示例。</code></pre><h3>教材代码单元</h3><pre><code>text = &quot;文件编号 123, 订单号 45, 商品号 6, 这是一个 gd good goood goooood 的例子。&quot;
+
+# 使用&#x27;+&#x27;量词：匹配一个或多个连续的数字(\d)
+pattern_plus = r&quot;\d+&quot;
+numbers = re.findall(pattern_plus, text)
+print(f&quot;匹配结果: {numbers}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 使用&#x27;*&#x27;量词，匹配&#x27;g&#x27;后面跟着零个或多个&#x27;o&#x27;, 然后是&#x27;d&#x27;
+pattern_star = r&quot;go*d&quot;
+star_matches = re.findall(pattern_star, text)
+print(f&quot;匹配结果: {star_matches}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 使用&#x27;{n}&#x27;量词，精确匹配长度为4的单词
+text = &quot;This is a simple text for regular expression testing and demonstration.&quot;
+pattern_exact = r&quot;\b\w{4}\b&quot;
+exact_matches = re.findall(pattern_exact, text)
+print(f&quot;匹配结果: {exact_matches}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 使用&#x27;{n,m}&#x27;量词，匹配长度在5到7之间的单词
+pattern_range = r&quot;\b\w{5,7}\b&quot;
+range_matches = re.findall(pattern_range, text)
+print(f&quot;匹配结果: {range_matches}&quot;)</code></pre><h3>教材说明</h3><pre><code>【例9-9】其他几个常用的正则表达式函数。</code></pre><h3>教材代码单元</h3><pre><code># sub()函数
+test_string = &#x27;上海财经大学200433&#x27;
+pattern = r&#x27;\d&#x27;
+print(f&quot;sub()函数删除字符串中的所有数字：{re.sub(pattern,&quot;&quot;,test_string)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># search()函数：提取第一个符合规律的内容
+test_string = &#x27;123abc456def789abc&#x27;
+pattern = r&#x27;\D+&#x27;
+match = re.search(pattern,test_string)
+print(f&quot;search()函数寻找第一个符号规律的内容：{match.group()}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># split()函数：根据正则表达式分割字符串
+test_string = &#x27;2室2厅 | 101.62平 | 低区/7层 | 朝南 #上海未来 - 浦东 - 金杨 - 2005年建&#x27;
+result = re.split(r&#x27;[-|/#]&#x27;, test_string)
+result = [r.strip() for r in result]  # 删除多余空格
+print(f&quot;分割结果:{result}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># fullmatch()函数：验证字符串是否完全是5位数字
+pattern = r&#x27;\d{5}&#x27;
+print(re.fullmatch(pattern, &quot;12345&quot;))     # 成功匹配
+print(re.fullmatch(pattern, &quot;123456&quot;))    # 不成功：超过5位
+print(re.fullmatch(pattern, &quot;1234&quot;))      # 不成功：不足5位
+print(re.fullmatch(pattern, &quot;12a45&quot;))     # 不成功：包含字母</code></pre></section><section id="9.2.3-正则表达式校验规则"><h2>9.2.3 正则表达式校验规则</h2><h3>教材说明</h3><pre><code>【例9-10】正则表达式校验规则示例。</code></pre><h3>教材代码单元</h3><pre><code># 数字类校验：校验字符串是否为m到n位数字。
+pattern = r&#x27;^\d{3,6}$&#x27;
+test_string = &#x27;12345&#x27;
+match=re.match(pattern, test_string)
+print(f&quot;&#x27;{test_string}&#x27; 是3到6位数字吗? {bool(match)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 字符类校验：校验字符串是否只包含汉字
+pattern = r&#x27;^[\u4e00-\u9fa5]+$&#x27;
+test_string = &#x27;你好世界&#x27;
+match=re.match(pattern, test_string)
+print(f&quot;&#x27;{test_string}&#x27;只包含汉字吗? {bool(match)}&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 特殊格式类校验：校验是否为合法的Email地址
+pattern = r&#x27;^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$&#x27;
+test_string =&#x27;test.user@example.com&#x27;
+match=re.match(pattern, test_string)
+print(f&quot;&#x27;{test_string}&#x27;是合法Email地址吗? {bool(match)}&quot;)</code></pre></section><section id="9.2.4-正则表达式的AI辅助使用"><h2>9.2.4 正则表达式的AI辅助使用</h2><h3>教材说明</h3><pre><code>【例9-11】正则表达式的AI辅助使用。</code></pre><h3>教材代码单元</h3><pre><code>test_string = &quot;报名截止时间是2023年6月15日，请于2023-06-10前提交材料；如果在01/06/2023前提交，则可以优惠200元。&quot;
+
+# 向AI大模型提出如下Prompt：
+# Prompt示例：
+# “我有一段文本，里面可能包含如下日期格式：‘2023年6月15日’、‘2023-06-10’、‘01/06/2023’。请帮我写一个能匹配所有这些格式的正则表达式。”
+
+# AI大模型根据上述Prompt给出回答如下（不同大模型回答结果可能不稳定）：
+pattern = r&quot;\d{4}年\d{1,2}月\d{1,2}日|\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4}&quot;
+
+# 应用该正则表达式进行匹配
+matches = re.findall(pattern, test_string)
+print(matches)</code></pre></section><section id="9.3-分词"><h2>9.3 分词</h2></section><section id="9.3.1-分词基本方法"><h2>9.3.1 分词基本方法</h2><h3>教材说明</h3><pre><code>【例9-12】普通分词示例。</code></pre><h3>教材代码单元</h3><pre><code>import jieba
+text = &quot;&quot;&quot;
+    新能源汽车产业近年来发展迅猛，成为推动国家战略转型和绿色发展的重要力量。
+    尤其是在电池技术、驱动系统和智能控制等关键领域不断取得突破，带动了整个产业链的升级。
+    目前，众多企业纷纷加大研发投入，提升产品竞争力，同时政策扶持和市场需求也为产业发展提供了良好环境。
+    然而，技术瓶颈、基础设施建设滞后以及标准体系不完善仍是制约因素，需要多方协同推进。
+    &quot;&quot;&quot;
+words = jieba.lcut(text)
+print(words[5: 10])</code></pre></section><section id="9.3.2-停用词与自定义词典"><h2>9.3.2 停用词与自定义词典</h2><h3>教材说明</h3><pre><code>【例9-13】添加停用词。</code></pre><h3>教材代码单元</h3><pre><code>from collections import Counter
+path = &quot;D:/Python/Python教材/数据与结果/第9章/&quot;
+text = &quot;&quot;&quot;
+    本报告从整体战略、业务结构、市场表现、财务数据等方面对公司的年度运营情况进行了系统梳理。
+    公司始终坚持以客户为中心的经营理念，不断优化产品与服务结构。
+    报告期间，我们在多个重点市场取得突破，持续增强核心竞争力。
+    &quot;&quot;&quot;
+
+# 分词处理
+words = jieba.lcut(text)
+
+# 加载默认停用词表
+with open(path+&quot;stopwords.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    stopwords = set(f.read().splitlines())
+
+# 新增自定义停用词
+custom_stopwords = {&quot;报告&quot;, &quot;公司&quot;, &quot;我们&quot;}
+stopwords.update(custom_stopwords)
+
+# 去除停用词
+filtered_words = [word for word in words if word.strip() and word not in stopwords]
+print(filtered_words[0: 5])</code></pre><h3>教材说明</h3><pre><code>【例9-14】添加自定义词典。</code></pre><h3>教材代码单元</h3><pre><code>text = &quot;&quot;&quot;
+    本公司重点投资方向包括人工智能、机器学习与大数据分析等前沿技术领域。
+    在财务报表中，我们详细披露了研发支出和技术成果转化情况。
+    &quot;&quot;&quot;
+
+# 未添加自定义词典的分词结果
+words_default = jieba.lcut(text)
+print(words_default)</code></pre><h3>教材代码单元</h3><pre><code># 添加自定义词典
+jieba.add_word(&quot;人工智能&quot;)
+jieba.add_word(&quot;机器学习&quot;)
+jieba.add_word(&quot;大数据分析&quot;)
+jieba.add_word(&quot;财务报表&quot;)
+
+# 添加自定义词典后的分词结果
+words_custom = jieba.lcut(text)
+print(words_custom)</code></pre><h3>教材代码单元</h3><pre><code># 添加自定义词典后的政府工作报告分词
+path2=&#x27;D:/Python/Python教材/数据与结果/第9章/政府工作报告/&#x27;
+
+# 加载一下自定义词典即可
+jieba.load_userdict(path+&quot;自定义词典.txt&quot;) 
+
+with open(path2+&quot;七台河2017.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    report=f.read()  
+report=report[200:400]
+seg1 = jieba.cut(report)
+print(&#x27;  &#x27;.join(seg1))</code></pre><h3>教材说明</h3><pre><code>【例9-15】词性识别。</code></pre><h3>教材代码单元</h3><pre><code>import jieba.posseg as pseg
+text = &quot;&quot;&quot;
+小明早上起床后去公园跑步，然后买了早餐带回家吃。天气晴朗，阳光明媚，是锻炼身体的好时机。
+&quot;&quot;&quot;
+words = pseg.cut(text)
+for word, flag in list(words)[:20]:
+    print(f&quot;{word}({flag})&quot;, end=&quot; &quot;)</code></pre></section><section id="9.4-文本指标计算"><h2>9.4 文本指标计算</h2></section><section id="9.4.1-文本可读性"><h2>9.4.1 文本可读性</h2><h3>教材说明</h3><pre><code>【例9-16】计算文本可读性指标。</code></pre><h3>教材代码单元</h3><pre><code>import re
+from itertools import chain
+import jieba
+import os
+os.chdir(&quot;D:/Python/Python教材/数据与结果/第9章/&quot;)
+
+# 读取文件内容
+with open(&quot;平安银行2007年管理层讨论与分析.txt&quot;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+    text_content = file.read()
+
+# 文本预处理：分句和分词
+# 使用中文句号、问号、感叹号以及换行符作为句子分隔符
+sentences_list = re.split(r&#x27;[。！？\n]&#x27;, text_content)
+
+# 去除分句后可能产生的空字符串
+sentences_list = [s.strip() for s in sentences_list if s.strip()]
+
+# 对每个句子进行分词，构建一个包含词语列表的列表
+doc = [list(jieba.cut(sentence)) for sentence in sentences_list]
+
+print(doc)</code></pre><h3>教材代码单元</h3><pre><code># 根据迷雾指数公式计算可读性指数
+# 计算总词数(Words)
+all_words_list = list(chain(*doc))
+Words = len(all_words_list)
+
+# 计算总句数 (Sentences)
+Sentences = len(doc)
+  
+# 计算复杂词数量(ComplexWords)，即长度大于3的词的数量
+# 注意：这个定义源于英文可读性分析，在中文语境下可能需要调整
+ComplexWords = len([word for word in all_words_list if len(word) &gt; 3])
+   
+# 应用公式计算Gunning Fog Index
+# 再次检查以避免除以零
+if Words == 0 or Sentences == 0:
+    fog_index = 0
+    print(&quot;未能在文本中找到有效的词语或句子。&quot;)
+else:
+    fog_index = 0.4 * (Words / Sentences + 100 * ComplexWords / Words)
+
+# 打印计算结果
+print(f&quot;总句数(Sentences): {Sentences}&quot;)
+print(f&quot;总词数(Words): {Words}&quot;)
+print(f&quot;复杂词数 (长度&gt;3的词): {ComplexWords}&quot;)
+print(f&quot;平均句长: {Words / Sentences:.2f} 词/句&quot;)
+print(f&quot;复杂词占比: {100 * ComplexWords / Words:.2f}%&quot;)
+print(f&quot;文本可读性指数(Fog Index): {fog_index:.2f}&quot;)</code></pre></section><section id="9.4.2-管理层短视主义"><h2>9.4.2 管理层短视主义</h2><h3>教材说明</h3><pre><code>【例9-17】管理层短视主义计算。</code></pre><h3>教材代码单元</h3><pre><code>from collections import Counter
+
+# 定义需要统计的管理层短视主义相关词语
+myopia_words = [
+    &quot;严峻考验&quot;, &quot;之时&quot;, &quot;关头&quot;, &quot;前夕&quot;, &quot;之际&quot;, &quot;即刻&quot;, &quot;压力&quot;, &quot;双重压力&quot;, 
+    &quot;困境&quot;, &quot;在即&quot;, &quot;天内&quot;, &quot;契机&quot;, &quot;尽快&quot;, &quot;年内&quot;, &quot;恰逢&quot;, &quot;数天&quot;, &quot;数月&quot;, 
+    &quot;日内&quot;, &quot;最晚&quot;, &quot;最迟&quot;, &quot;来临之际&quot;, &quot;正逢&quot;, &quot;立刻&quot;, &quot;考验&quot;, &quot;适逢&quot;, 
+     &quot;通胀压力&quot;, &quot;遇上&quot;, &quot;随即&quot;, &quot;难度&quot;, &quot;马上&quot;
+]
+
+# 读取文件并进行分词
+with open(&quot;平安银行2007年管理层讨论与分析.txt&quot;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+    text_content = file.read()
+
+# 使用jieba进行分词
+all_words = list(jieba.cut(text_content))
+
+# 统计词频：计算文本中所有词语的出现次数
+word_counts = Counter(all_words)
+ 
+# 筛选出我们关心的短视主义词语的计数
+myopia_word_counts = {}
+total_myopia_count = 0
+for word in myopia_words:
+    count = word_counts.get(word, 0) # 如果词语不存在，则计数为0
+    if count &gt; 0:
+        myopia_word_counts[word] = count
+        total_myopia_count += count
+         
+# 计算并输出结果
+total_word_count = len(all_words)
+
+# 计算管理层短视主义指标（比例），避免除以零的错误
+if total_word_count &gt; 0:
+    managerial_myopia_index = (total_myopia_count / total_word_count)
+else:
+    managerial_myopia_index = 0
+
+# 管理层短视主义词语统计结果
+if not myopia_word_counts:
+    print(&quot;文本中未发现任何指定的词语。&quot;)
+else:
+    for word, count in myopia_word_counts.items():
+        print(f&quot;&#x27;{word}&#x27;: {count} 次&quot;)
+
+# 综合指标统计
+print(f&quot;指定词语总出现次数: {total_myopia_count}&quot;)
+print(f&quot;文本总词语数量: {total_word_count}&quot;)
+print(f&quot;管理层短视主义指标 (总次数/总词语): {managerial_myopia_index:.4%}&quot;)</code></pre></section><section id="9.5-实战案例-管理层讨论与分析的文本分析"><h2>9.5 实战案例：管理层讨论与分析的文本分析</h2></section><section id="9.5.1-管理层讨论与分析文本提取"><h2>9.5.1 管理层讨论与分析文本提取</h2><h3>教材代码单元</h3><pre><code># 导入必要模块
+import re
+from pathlib import Path
+import tqdm
+
+# 定义源文件、输出文件的路径
+path = &quot;D:/Python/Python教材/数据与结果/第9章/&quot;
+SOURCE_DIRECTORY = Path(path+&quot;/年报文本&quot;)  
+OUTPUT_DIRECTORY = Path(path+&quot;/管理层讨论与分析&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 正则表达式模式定义
+EXTRACTION_PATTERNS = [
+    &quot;第.节\s*?管理层讨论与分析(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?股份变动及股东情况(?!\”)(?!\s*?\.)\s+?)&quot;,
+    &quot;第.节\s*?管理层讨论与分析(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?重要事项(?!\”)(?!\s*?\.)\s+?)&quot;,
+    &quot;第.节\s*?经营情况讨论与分析(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?重要事项(?!\”)(?!\s*?\.)\s+?)&quot;,
+    &quot;第.节\s*?董事会报告(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?重要事项(?!\”)(?!\s*?\.)\s+?)&quot;,
+    &quot;第.节\s*?董事局报告(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?重要事项(?!\”)(?!\s*?\.)\s+?)&quot;,
+    &quot;第.节\s*?董事会报告(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?监事会报告(?!\”)(?!\s*?\.)\s+?)&quot;,
+    &quot;第.节\s*?董事局报告(?!\s*?\.)(?!\w)(?!”)[\s\S]+?(?=第.*?监事会报告(?!\”)(?!\s*?\.)\s+?)&quot;,
+]</code></pre><h3>教材代码单元</h3><pre><code># 定义MD&amp;A章节的几种可能的标题，用于清理目录
+MDA_HEADINGS = [&quot;管理层讨论与分析&quot;, &quot;经营情况讨论与分析&quot;,
+                &quot;董事会报告&quot;, &quot;董事局报告&quot;]
+
+# 定义提取内容应满足的最小文件大小（单位：字节），小于此大小被认为是失败的
+MIN_FILE_SIZE_BYTES = 5 * 1024</code></pre><h3>教材代码单元</h3><pre><code># 正则表达式匹配核心功能函数
+def extract_mda_content(text, patterns):
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            return match.group(0)
+    return None</code></pre><h3>教材代码单元</h3><pre><code># 尝试从文本中移除目录部分
+def clean_table_of_contents(text, headings):
+    cleaned_text = text
+    for heading in headings:
+        # 构建一个正则表达式，查找 &quot;标题...内容...标题&quot; 的模式
+        # 这通常能匹配到目录项和章节正文的标题
+        toc_pattern = re.escape(heading) + r&quot;[\s\S]+?&quot; + re.escape(heading)
+        match = re.search(toc_pattern, cleaned_text)
+        if match:
+            # 如果找到，则移除从匹配开始到第二个标题之前的所有内容
+            # 这相当于删除了目录部分
+            content_to_remove = match.group(0)[: -len(heading)]
+            cleaned_text = cleaned_text.replace(content_to_remove, &quot;&quot;)
+            # 找到一个匹配后即可，避免过度清理
+            break
+    return cleaned_text</code></pre><h3>教材代码单元</h3><pre><code># 单个文件处理函数
+def process_single_file(source_file_path, output_dir):
+    try:
+        # 读取文件内容
+        text = source_file_path.read_text(encoding=&quot;utf-8&quot;)
+
+        # 第一次尝试：直接提取
+        extracted_data = extract_mda_content(text, EXTRACTION_PATTERNS)
+        
+        # 第二次尝试：如果第一次失败，清理目录后重试
+        if not extracted_data:
+            cleaned_text = clean_table_of_contents(text, MDA_HEADINGS)
+            extracted_data = extract_mda_content(cleaned_text, 
+                                                 EXTRACTION_PATTERNS)
+        # 检查提取结果是否有效
+        len_temp = len(extracted_data.encode(&#x27;utf-8&#x27;)) 
+        if extracted_data and len_temp&gt; MIN_FILE_SIZE_BYTES:
+            output_file_path = output_dir / source_file_path.name
+            output_file_path.write_text(extracted_data, encoding=&quot;utf-8&quot;)
+            return True
+        else:
+            print(f&quot;\n提取文件{source_file_path.name}信息时发生错误&quot;) 
+            return False
+            
+    except Exception as e:
+        # 捕获并打印处理过程中可能发生的任何错误
+        print(f&quot;\n处理文件{source_file_path.name}时发生错误: {e}&quot;)
+  
+    return False</code></pre><h3>教材代码单元</h3><pre><code># 主程序入口
+def main():
+    print(&quot;开始处理年报文件...&quot;)
+    
+    # 确保输出目录存在
+    OUTPUT_DIRECTORY.mkdir(exist_ok=True)
+    # 获取所有源文件列表
+    source_files = list(SOURCE_DIRECTORY.glob(&quot;*.txt&quot;))
+    if not source_files:
+        print(f&quot;错误：在目录&#x27;{SOURCE_DIRECTORY}&#x27;中没有找到任何.txt文件。&quot;)
+        return
+    print(f&quot;共找到{len(source_files)}个文件待处理。&quot;)
+    # 初始化计数器
+    success_count = 0
+    fail_count = 0
+    # 使用 tqdm 创建进度条并遍历文件
+    for file_path in tqdm.tqdm(source_files, desc=&quot;提取MD&amp;A进度&quot;):
+        if process_single_file(file_path, OUTPUT_DIRECTORY):
+            success_count += 1
+        else:
+            fail_count += 1
+   
+    # 打印最终统计结果
+    print(&quot;\n--- 处理完成 ---&quot;)
+    print(f&quot;成功提取: {success_count}个文件&quot;)
+    print(f&quot;提取失败或文件过小:{fail_count}个文件&quot;)
+    print(f&quot;提取结果已保存至:{OUTPUT_DIRECTORY.resolve()}&quot;)
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></section><section id="9.5.2-数字化转型指标构造"><h2>9.5.2 数字化转型指标构造</h2><h3>教材代码单元</h3><pre><code># 导入必要模块并定义文件路径
+import os
+import pandas as pd
+directory_path = r&quot;D:\Python\Python教材\数据与结果\第9章\管理层讨论与分析&quot;</code></pre><h3>教材代码单元</h3><pre><code># 定义五个维度的数字化转型的关键词
+keywords_map = {
+    &quot;人工智能技术&quot;: [
+        &quot;人工智能&quot;, &quot;商业智能&quot;, &quot;图像理解&quot;, &quot;投资决策辅助系统&quot;, &quot;智能数据分析&quot;, 
+        &quot;智能机器人&quot;, &quot;机器学习&quot;, &quot;深度学习&quot;, &quot;语义搜索&quot;, &quot;生物识别技术&quot;, 
+        &quot;人脸识别&quot;, &quot;语音识别&quot;, &quot;身份验证&quot;, &quot;自动驾驶&quot;, &quot;自然语言处理&quot;
+    ],
+    &quot;区块链技术&quot;: [
+        &quot;区块链&quot;, &quot;数字货币&quot;, &quot;分布式计算&quot;, &quot;差分隐私技术&quot;, &quot;智能金融合约&quot;
+    ],
+    &quot;云计算技术&quot;: [
+        &quot;云计算&quot;, &quot;流计算&quot;, &quot;图计算&quot;, &quot;内存计算&quot;, &quot;多方安全计算&quot;, 
+        &quot;类脑计算&quot;, &quot;绿色计算&quot;, &quot;认知计算&quot;, &quot;融合架构&quot;, &quot;亿级并发&quot;, 
+        &quot;EB级存储&quot;, &quot;物联网&quot;, &quot;信息物理系统&quot;
+    ],
+    &quot;大数据技术&quot;: [
+        &quot;大数据&quot;, &quot;数据挖掘&quot;, &quot;文本挖掘&quot;, &quot;数据可视化&quot;, &quot;异构数据&quot;, 
+       &quot;征信&quot;, &quot;增强现实&quot;, &quot;混合现实&quot;, &quot;虚拟现实&quot;
+    ],
+    &quot;数字技术应用&quot;: [
+        &quot;移动互联网&quot;, &quot;工业互联网&quot;, &quot;移动互联&quot;, &quot;互联网医疗&quot;, &quot;电子商务&quot;, 
+        &quot;移动支付&quot;, &quot;第三方支付&quot;, &quot;NFC支付&quot;, &quot;智能能源&quot;, &quot;B2B&quot;, &quot;B2C&quot;, 
+        &quot;C2B&quot;, &quot;C2C&quot;, &quot;O2O&quot;, &quot;网联&quot;, &quot;智能穿戴&quot;, &quot;智慧农业&quot;, &quot;智能交通&quot;, 
+        &quot;智能医疗&quot;, &quot;智能客服&quot;, &quot;智能家居&quot;, &quot;智能投顾&quot;, &quot;智能文旅&quot;, 
+       &quot;智能环保&quot;, &quot;智能电网&quot;, &quot;智能营销&quot;, &quot;数字营销&quot;, &quot;无人零售&quot;, 
+       &quot;互联网金融&quot;, &quot;数字金融&quot;, &quot;Fintech&quot;, &quot;金融科技&quot;, &quot;量化金融&quot;, &quot;开放银行&quot;
+   ]
+}</code></pre><h3>教材代码单元</h3><pre><code>def identify_name(filename):
+    base_name = os.path.splitext(filename)[0]
+    pattern = re.compile(r&#x27;^(\d{6}).*?：(\d{4})年年度报告&#x27;) 
+    match = pattern.match(base_name)
+    
+    if match:
+        # 如果匹配成功，提取捕获的组
+        stock_code = match.group(1)
+        year = match.group(2)
+        return stock_code, year
+    else:
+        # 如果格式不匹配，打印一条警告并返回 None
+        # 注意：这里不再使用&#x27;continue&#x27;，因为它只能在循环内部使用。
+        # 返回(None, None)是一个更清晰的函数设计。
+        print(f&quot;跳过不符合格式的文件: {filename}&quot;)
+        return None, None</code></pre><h3>教材代码单元</h3><pre><code># 存储最终结果的列表
+results_list = []
+# 遍历目录下的所有文件
+for filename in os.listdir(directory_path):
+    # 假设文件名格式为 &quot;SH股票代码_年份.txt&quot;或类似格式，这里简单处理
+    # 我们只处理符合&quot;SHxxxxxx_yyyy&quot;格式的文件
+    try:
+        stock_code, year = identify_name(filename)
+    except Exception as e:
+        print(f&quot;解析文件名{filename}时出错，已跳过: {e}&quot;)
+        continue
+
+    print(f&quot;正在处理文件: {filename}&quot;)
+    # 构建文件的完整路径
+    file_path = os.path.join(directory_path, filename)
+    try:
+       # 读取文件内容
+       # 使用&#x27;utf-8&#x27;编码读取，如果文件是其他编码，请在此处修改
+        with open(file_path, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+           content = f.read()
+    except Exception as e:
+        print(f&quot;读取文件{filename}时出错，已跳过:{e}&quot;)
+        continue
+        
+    # 用于存储当前文件的词频统计结果
+    current_file_stats = {
+        &quot;上市公司&quot;: stock_code,
+       &quot;年份&quot;: year
+    }
+   
+    total_digital_transformation_score = 0
+    
+    # 遍历五个维度进行词频统计
+    for dimension, keywords in keywords_map.items():
+        dimension_frequency = 0
+        for keyword in keywords:
+            # 使用str.count()方法进行简单的词频统计
+            dimension_frequency += content.count(keyword)
+        
+        # 将当前维度的总词频存入字典
+        current_file_stats[dimension] = dimension_frequency
+        # 累加到总分
+        total_digital_transformation_score += dimension_frequency
+        
+    # 存入“企业数字化转型”指数
+    current_file_stats[&quot;企业数字化转型&quot;] = total_digital_transformation_score
+     
+    # 将当前文件的统计结果添加到总列表中
+    results_list.append(current_file_stats)</code></pre></section><section id="9.5.3-管理层讨论与分析高频词汇统计"><h2>9.5.3 管理层讨论与分析高频词汇统计</h2><h3>教材代码单元</h3><pre><code># 导入必要模块
+import jieba
+from collections import Counter
+
+# 加载停用词
+with open(path+&quot;stopwords.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    stopwords = set(f.read().splitlines())
+
+# 加载自定义词典
+jieba.load_userdict(path + &quot;自定义词典.txt&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 批量获取文件名
+files= os.listdir(path + &#x27;管理层讨论与分析/&#x27;) 
+print(files[0:3])</code></pre><h3>教材代码单元</h3><pre><code># 分词并展示高频词
+for file in files:
+    with open(path+&#x27;管理层讨论与分析/&#x27;+file, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+       text = f.read()
+    # 去除无关符号
+    text_clean = re.sub(r&quot;[^\u4e00-\u9fa5a-zA-Z0-9\s]&quot;, &quot;&quot;, text)
+        # 分词,已加载自定义词典
+    words = jieba.lcut(text_clean)
+        # 停用词过滤
+    filtered_words = [w for w in words if w.strip() and w not in stopwords]
+        # 统计某公司的高频词汇
+    word_freq = Counter(filtered_words)
+    word_sorted = sorted(word_freq.items(), key=lambda d:d[1], 
+                         reverse=True )
+    print(f&quot;{file[0:6]}_{file[-13:-9]}高频词：{word_sorted[0:5]}&quot;)</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>

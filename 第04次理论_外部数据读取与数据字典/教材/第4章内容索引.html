@@ -1,0 +1,326 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材第4章内容索引</title><style>body{margin:0;background:#f4f7fb;color:#172b43;font-family:Microsoft YaHei,system-ui,sans-serif;line-height:1.8}header{background:#153b5b;color:white;padding:2rem max(6vw,1rem)}main{max-width:1040px;margin:auto;padding:1rem}section{background:white;border-radius:12px;padding:1.3rem 1.7rem;margin:1rem 0;box-shadow:0 2px 14px #18334b0c}h1{font-size:clamp(1.5rem,4vw,2.6rem)}h2{color:#17637a}pre{overflow:auto;background:#11273b;color:#e8f5fa;padding:1rem;border-radius:8px;line-height:1.55}code{font-family:Consolas,monospace}a{color:#136c86}details{background:#edf7f8;padding:.6rem 1rem;border-radius:8px}footer{max-width:1040px;margin:auto;padding:2rem;color:#5b6b76}@media print{body{background:white}section{box-shadow:none;break-inside:avoid}}</style></head><body><header><p>经济大数据分析 · 郭峰教材配套资料</p><h1>教材第4章内容索引</h1></header><main><section><p>来源：第4章_外部数据读取.ipynb。按原Notebook单元顺序展示教材原文和源代码（保留Markdown文本，不自动执行、不包含运行输出）；课件章节链接直达相应小节。原代码可能含网络请求、文件读写或其他服务示范，运行前先检查。</p><p><a href="第4章_外部数据读取.ipynb">下载或打开教材Notebook副本</a></p></section><section id="第4章-本地数据读取"><h2>第4章 本地数据读取</h2><h3>教材说明</h3><pre><code>本章目录：    
+4.1 TXT文件读取    
+4.2 CSV文件读取    
+4.3 Excel文件读取    
+4.4 Word文件读取   
+4.5 Json文件读取</code></pre></section><section id="4.1-TXT文件读取"><h2>4.1 TXT文件读取</h2></section><section id="4.1.1-TXT文件基本处理"><h2>4.1.1 TXT文件基本处理</h2><h3>教材说明</h3><pre><code>【例4-1】打开和关闭TXT文件。</code></pre><h3>教材代码单元</h3><pre><code># 普通读取模式
+path = &quot;F:\A课程\经济大数据分析python\郭峰教材\第4章\&quot;
+file = open(path + &quot;example.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;)  
+print(&quot;文件已打开&quot;)
+file.close()  # 关闭文件
+print(&quot;文件已关闭&quot;)</code></pre><h3>教材代码单元</h3><pre><code># 使用with语句打开文本文件。
+import os
+os.chdir(&quot;F:\A课程\经济大数据分析python\郭峰教材\第4章\&quot;)
+with open(&quot;example.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as file:
+    content = file.read()  # 在with块内进行文件操作，read()含义详见下例</code></pre><h3>教材说明</h3><pre><code>【例4-2】读取TXT文件的内容。</code></pre><h3>教材代码单元</h3><pre><code># read()方法
+file = open(path + &quot;example.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;)
+content = file.read()
+print(content)
+file.close()</code></pre><h3>教材代码单元</h3><pre><code># readlines()方法
+file = open(path + &quot;example.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;)
+lines = file.readlines()
+print(lines)</code></pre><h3>教材代码单元</h3><pre><code># readline()方法
+file = open(path + &quot;example.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;)
+line = file.readline()  # 先读取第一行内容
+while line:  # 如果该行不为空，执行下述语句块
+    print(&quot;读取到的该行：&quot;, line.strip())  
+    line = file.readline()  # 再读入下一行，如果为空，不再循环，否则重新循环
+file.close()</code></pre><h3>教材说明</h3><pre><code>【例4-3】将文本内容写入TXT文件。</code></pre><h3>教材代码单元</h3><pre><code># write()方法
+with open(path + &quot;output.txt&quot;, &quot;w&quot;) as file:
+    file.write(&quot;这是一个测试文件。&quot;)</code></pre><h3>教材代码单元</h3><pre><code># writelines()方法：一次性将一个字符串列表写入文件
+lines = [&quot;第一行\n&quot;, &quot;第二行\n&quot;, &quot;第三行\n&quot;]
+with open(path + &quot;output2.txt&quot;, &quot;w&quot;) as file:
+    file.writelines(lines)</code></pre><h3>教材说明</h3><pre><code>【例4-4】追加文件内容。</code></pre><h3>教材代码单元</h3><pre><code>with open(path + &quot;output.txt&quot;, &quot;a&quot;) as file:
+    file.write(&quot;\n这就是追加的内容。&quot;)   # 追加内容</code></pre></section><section id="4.1.2-TXT文件其他操作"><h2>4.1.2 TXT文件其他操作</h2><h3>教材说明</h3><pre><code>【例4-5】文件指针操作。</code></pre><h3>教材代码单元</h3><pre><code>with open(path + &quot;example.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as file:
+    content = file.read(10)   # 读取前10个字符
+    print(&quot;前10个字符：&quot;, content)
+    position = file.tell()   # 获取当前文件指针位置
+    print(&quot;当前文件指针位置：&quot;, position)
+    file.seek(0)        # 移动文件指针到文件开头
+    content = file.read(10)    # 读取前10个字符
+    print(&quot;重新读取前10个字符：&quot;, content)</code></pre><h3>教材说明</h3><pre><code>【例4-6】读取大型文件。</code></pre><h3>教材代码单元</h3><pre><code>with open(path + &quot;large_file.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as file:
+    for line in file:
+        print(line, end = &#x27;&#x27;)</code></pre><h3>教材说明</h3><pre><code>【例4-7】读取二进制文件。</code></pre><h3>教材代码单元</h3><pre><code>with open(path + &quot;example.jpg&quot;, &quot;rb&quot;) as file:
+    content = file.read()     # 读取二进制文件内容
+    print(&quot;读取二进制文件内容成功&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-8】写入二进制文件。</code></pre><h3>教材代码单元</h3><pre><code>with open(path + &quot;example_binary.jpg&quot;, &quot;wb&quot;) as file:
+    file.write(content)  # 写入二进制文件内容
+    print(&quot;写入二进制文件内容成功&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-9】文件操作异常处理。</code></pre><h3>教材代码单元</h3><pre><code>try:
+    with open(path + &quot;nonexistent_file.txt&quot;, &quot;r&quot;) as file:
+        content = file.read()
+except FileNotFoundError:
+    print(&quot;文件未找到&quot;)
+except PermissionError:
+    print(&quot;没有权限访问文件&quot;)
+except Exception as e:
+    print(&quot;发生了一个意外的错误：&quot;, e)</code></pre><h3>教材说明</h3><pre><code>【例4-10】文件的存在性检查。</code></pre><h3>教材代码单元</h3><pre><code># os.path方法
+import os
+if os.path.exists(path + &quot;example.txt&quot;):
+    print(&quot;文件存在&quot;)
+else:
+    print(&quot;文件不存在&quot;)</code></pre><h3>教材代码单元</h3><pre><code># pathlib方法
+from pathlib import Path
+file_path = Path(path + &quot;example.txt&quot;)
+if file_path.exists():
+    print(&quot;文件存在&quot;)
+else:
+    print(&quot;文件不存在&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-11】批量读取和写入TXT文件。</code></pre><h3>教材代码单元</h3><pre><code>import os
+path = &#x27;F:\A课程\经济大数据分析python\郭峰教材\第4章\政府工作报告/&#x27;
+path_new = &#x27;F:\A课程\经济大数据分析python\郭峰教材\第4章\政府工作报告_new/&#x27;
+
+# 得到文件夹下的所有文件名称  
+files = os.listdir(path)  
+print(files[0:5])</code></pre><h3>教材代码单元</h3><pre><code># 通过for循环，逐一读取数据
+for file in files:    #遍历文件夹
+    with open(path + file,encoding=&#x27;utf-8&#x27;, errors=&quot;replace&quot;) as f:    #打开文件  
+        text = f.read()
+
+    # 将数据重新写入一个新的文件夹，文件名优化处理
+    fn = open(path_new + file[0:-8] + &quot;_&quot; + file[-8:-4] + &#x27;.txt&#x27;,&#x27;w+&#x27;) 
+    fn.write(text[0:20]) # 仅写入前20个字
+    fn.close()</code></pre></section><section id="4.2-CSV文件读取"><h2>4.2 CSV文件读取</h2></section><section id="4.2.1-CSV-文件基本处理"><h2>4.2.1 CSV 文件基本处理</h2><h3>教材说明</h3><pre><code>【例4-12】逐行读取CSV文件。</code></pre><h3>教材代码单元</h3><pre><code>import os
+import csv
+os.chdir(&quot;F:\A课程\经济大数据分析python\郭峰教材\第4章\&quot;)
+with open(&quot;example.csv&quot;, encoding=&quot;utf-8&quot;) as csvfile:
+    csvreader = csv.reader(csvfile)
+    for row in csvreader:
+        print(&quot;行内容: &quot;, row)</code></pre><h3>教材代码单元</h3><pre><code># 使用字典读取CSV文件
+with open(&quot;example.csv&quot;, encoding=&quot;utf-8&quot;) as csvfile:
+    csvreader = csv.DictReader(csvfile)
+    for row in csvreader:
+        print(&quot;行内容: &quot;, row)</code></pre><h3>教材代码单元</h3><pre><code># read()读取方式
+with open(&quot;example.csv&quot;, encoding=&quot;utf-8&quot;) as csvfile:
+    data = csvfile.read()
+print(data)</code></pre><h3>教材说明</h3><pre><code>【例4-13】写入CSV文件。</code></pre><h3>教材代码单元</h3><pre><code># 逐行写入
+with open(&quot;output.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8-sig&quot;) as csvfile:
+    csvwriter = csv.writer(csvfile)
+    csvwriter.writerow([&quot;列1&quot;, &quot;列2&quot;, &quot;列3&quot;])
+    csvwriter.writerow([&quot;值1&quot;, &quot;值2&quot;, &quot;值3&quot;])
+    csvwriter.writerow([&quot;值4&quot;, &quot;值5&quot;, &quot;值6&quot;])</code></pre><h3>教材代码单元</h3><pre><code># 使用字典写入
+with open(&quot;output2.csv&quot;, &quot;w&quot;, encoding=&quot;utf-8-sig&quot;) as csvfile:
+    fieldnames = [&quot;列1&quot;, &quot;列2&quot;, &quot;列3&quot;]
+    csvwriter = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    csvwriter.writeheader()
+    csvwriter.writerow({&quot;列1&quot;: &quot;值1&quot;, &quot;列2&quot;: &quot;值2&quot;, &quot;列3&quot;: &quot;值3&quot;})
+    csvwriter.writerow({&quot;列1&quot;: &quot;值4&quot;, &quot;列2&quot;: &quot;值5&quot;, &quot;列3&quot;: &quot;值6&quot;})</code></pre></section><section id="4.2.2-CSV文件其他处理"><h2>4.2.2 CSV文件其他处理</h2><h3>教材说明</h3><pre><code>【例4-14】处理不同分隔符。</code></pre><h3>教材代码单元</h3><pre><code>with open(&quot;example_sep.csv&quot;, encoding=&quot;utf-8&quot;) as csvfile:
+    csvreader = csv.reader(csvfile, delimiter=&quot;;&quot;)
+    for row in csvreader:
+        print(&quot;行内容: &quot;, row)</code></pre><h3>教材说明</h3><pre><code>【例4-15】处理嵌套字段。</code></pre><h3>教材代码单元</h3><pre><code>import json
+with open(&quot;example_nest.csv&quot;, encoding=&quot;utf-8&quot;) as file:
+     for line in file:
+         line = line.strip()
+         if line:  # 避免空行
+             nested_data = json.loads(line)
+             print(&quot;嵌套数据: &quot;, nested_data)</code></pre><h3>教材说明</h3><pre><code>【例4-16】高效读取大型文件。</code></pre><h3>教材代码单元</h3><pre><code># 考虑到文件大小限制，此案例数据不提供，此代码仅作参考
+with open(&quot;large_file.csv&quot;, encoding=&quot;utf-8&quot;) as csvfile:
+    csvreader = csv.reader(csvfile)
+    for index, row in enumerate(csvreader):
+        if index % 1000 == 0:
+             print(f&quot;已读取 {index} 行&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-17】Pandas库读取和写入CSV 文件。</code></pre><h3>教材代码单元</h3><pre><code># 读取数据
+import pandas as pd
+df = pd.read_csv(&quot;example.csv&quot;)
+print(df)</code></pre><h3>教材代码单元</h3><pre><code># Pandas库写入 CSV 文件。
+df[&#x27;新列&#x27;] = df[&quot;列2&quot;] * 2
+df.to_csv(&quot;output2.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)</code></pre></section><section id="4.3-Excel文件读取"><h2>4.3 Excel文件读取</h2></section><section id="4.3.1-Pandas-库处理Excel-文件"><h2>4.3.1 Pandas 库处理Excel 文件</h2><h3>教材说明</h3><pre><code>【例4-18】利用Pandas 库读取 Excel 文件。</code></pre><h3>教材代码单元</h3><pre><code># 读取默认的Sheet
+import pandas as pd
+path = &quot;F:\A课程\经济大数据分析python\郭峰教材\第4章\&quot;
+df = pd.read_excel(path + &quot;example.xlsx&quot;)
+print(df.head())</code></pre><h3>教材代码单元</h3><pre><code># 读取指定的工作表。
+df = pd.read_excel(path + &quot;example.xlsx&quot;, sheet_name=&quot;Sheet1&quot;)
+print(df.head())</code></pre><h3>教材代码单元</h3><pre><code># 同时读取多个工作表
+xls = pd.ExcelFile(path + &quot;example.xlsx&quot;)
+df1 = pd.read_excel(xls, &quot;Sheet1&quot;)
+df2 = pd.read_excel(xls, &quot;Sheet2&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-19】Pandas 库写入 Excel 文件。</code></pre><h3>教材代码单元</h3><pre><code>df.to_excel(path + &quot;output.xlsx&quot;, index=False)</code></pre></section><section id="4.3.2-Openpyxl-库处理-Excel-文件"><h2>4.3.2 Openpyxl 库处理 Excel 文件</h2><h3>教材说明</h3><pre><code>【例4-20】创建一个新的 Excel 文件。</code></pre><h3>教材代码单元</h3><pre><code>from openpyxl import Workbook
+wb = Workbook()
+ws = wb.active
+ws[&#x27;A1&#x27;] = &quot;姓名&quot;
+ws[&#x27;B1&#x27;] = &quot;年龄&quot;
+ws.append([&quot;张三&quot;, 28])
+ws.append([&quot;李四&quot;, 24])
+wb.save(path + &quot;output2.xlsx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-21】Openpyxl读取 Excel 文件。</code></pre><h3>教材代码单元</h3><pre><code>from openpyxl import load_workbook
+wb = load_workbook(path + &quot;example.xlsx&quot;)
+ws = wb.active
+for row in ws.iter_rows(min_row=1, max_col=2, max_row=2, values_only=True):
+    for cell in row:
+        print(cell)</code></pre><h3>教材说明</h3><pre><code>【例4-22】Openpyxl修改 Excel 文件。</code></pre><h3>教材代码单元</h3><pre><code>ws[&quot;A1&quot;] = &quot;名字&quot;
+wb.save(path + &quot;example_new.xlsx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-23】Openpyxl修改 Excel 应用样式。</code></pre><h3>教材代码单元</h3><pre><code>from openpyxl.styles import Font, PatternFill
+bold_font = Font(bold=True)
+fill = PatternFill(start_color=&quot;FFFF00&quot;, end_color=&quot;FFFF00&quot;, 
+                   fill_type=&quot;solid&quot;)
+ws[&quot;A1&quot;].font = bold_font
+ws[&quot;A1&quot;].fill = fill
+wb.save(&quot;example_new2.xlsx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-24】使用 Openpyxl 添加公式。</code></pre><h3>教材代码单元</h3><pre><code>wb = load_workbook(path + &quot;cleaned_sales_data.xlsx&quot;)
+ws = wb.active
+ws[&quot;E1&quot;] = &quot;总销售额&quot;
+ws[&quot;E2&quot;] = &quot;=SUM(C2:C4) &quot;
+wb.save(path+&quot;final_sales_data.xlsx&quot;)</code></pre></section><section id="4.4-Word文件读取"><h2>4.4 Word文件读取</h2></section><section id="4.4.1-Word文件基本处理"><h2>4.4.1 Word文件基本处理</h2><h3>教材说明</h3><pre><code>【例4-25】python-docx创建Word文档。</code></pre><h3>教材代码单元</h3><pre><code>from docx import Document
+path = &quot;F:\A课程\经济大数据分析python\郭峰教材\第4章\&quot;
+# 创建一个新的Word文档对象
+doc = Document()
+
+# 添加标题
+doc.add_heading(&quot;这是一个标题&quot;, level=1)
+
+# 添加段落
+paragraph = doc.add_paragraph(&quot;这是一个段落&quot;)
+
+# 添加带有样式的段落
+paragraph.add_run(&quot;这是加粗的文本&quot;).bold = True
+paragraph.add_run(&quot;这是斜体的文本&quot;).italic = True
+
+# 保存文档
+doc.save(path + &quot;example.docx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-26】python-docx读取Word文档。</code></pre><h3>教材代码单元</h3><pre><code># 打开现有的Word文档
+doc = Document(path + &quot;example.docx&quot;)
+
+# 读取所有段落的文本
+for paragraph in doc.paragraphs:
+    print(paragraph.text)</code></pre><h3>教材说明</h3><pre><code>【例4-27】python-docx修改Word文档。</code></pre><h3>教材代码单元</h3><pre><code># 打开现有的Word文档
+doc = Document(path + &quot;example.docx&quot;)
+
+# 添加一个新的段落
+doc.add_paragraph(&quot;这是一个新的段落&quot;)
+
+# 修改第一个段落的文本
+doc.paragraphs[0].text = &quot;这是修改后的第一个段落&quot;
+
+# 保存修改后的文档
+doc.save(path + &quot;modified_example.docx&quot;)</code></pre></section><section id="4.4.2-表格与图片处理"><h2>4.4.2 表格与图片处理</h2><h3>教材说明</h3><pre><code>【例4-28】python-docx操作word中的表格。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个新的Word文档对象
+doc = Document()
+
+# 添加一个表格，2行3列
+table = doc.add_table(rows=2, cols=3)
+
+# 获取第一个单元格，并设置内容
+cell = table.cell(0, 0)
+cell.text = &#x27;这是第一个单元格&#x27;
+
+# 添加更多内容到表格中
+table.cell(0, 1).text = &quot;这是第二个单元格&quot;
+table.cell(1, 0).text = &quot;这是第三个单元格&quot;
+
+# 保存文档
+doc.save(path + &quot;table_example.docx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-29】python-docx操作word中的图片。</code></pre><h3>教材代码单元</h3><pre><code>from docx.shared import Inches
+
+# 创建一个新的Word文档对象
+doc = Document()
+
+# 添加一个段落
+doc.add_paragraph(&quot;下面是一张图片：&quot;)
+
+# 添加图片
+doc.add_picture(path + &quot;example.jpg&quot;, width=Inches(4))
+
+# 保存文档
+doc.save(path + &quot;image_example.docx&quot;)</code></pre></section><section id="4.4.3-Word文件其他处理"><h2>4.4.3 Word文件其他处理</h2><h3>教材说明</h3><pre><code>【例4-30】python-docx设置段落样式。</code></pre><h3>教材代码单元</h3><pre><code>from docx.enum.text import WD_PARAGRAPH_ALIGNMENT
+
+# 创建一个新的Word文档对象
+doc = Document()
+
+# 添加一个段落
+paragraph = doc.add_paragraph(&quot;这是一个居中对齐的段落&quot;)
+
+# 设置段落的对齐方式为居中
+paragraph.alignment = WD_PARAGRAPH_ALIGNMENT.CENTER
+
+# 保存文档
+doc.save(path + &quot;styled_paragraph.docx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-31】python-docx格式化文本。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个新的Word文档对象
+doc = Document()
+
+# 添加一个段落
+paragraph = doc.add_paragraph()
+
+# 添加格式化文本
+run = paragraph.add_run(&quot;这是加粗且带有下划线的文本&quot;)
+run.bold = True
+run.underline = True
+
+# 保存文档
+doc.save(path + &quot;formatted_text.docx&quot;)</code></pre><h3>教材说明</h3><pre><code>【例4-32】python-docx添加页眉和页脚。</code></pre><h3>教材代码单元</h3><pre><code># 创建一个新的Word文档对象
+doc = Document()
+
+# 添加页眉
+header = doc.sections[0].header
+header_paragraph = header.paragraphs[0]
+header_paragraph.text = &quot;这是页眉内容&quot;
+
+# 添加页脚
+footer = doc.sections[0].footer
+footer_paragraph = footer.paragraphs[0]
+footer_paragraph.text = &quot;这是页脚内容&quot;
+
+# 保存文档
+doc.save(path + &quot;header_footer.docx&quot;)</code></pre></section><section id="4.5-JSON文件读取"><h2>4.5 JSON文件读取</h2></section><section id="4.5.1-JSON文件基本处理"><h2>4.5.1 JSON文件基本处理</h2><h3>教材说明</h3><pre><code>【例4-33】读取 JSON 文件。</code></pre><h3>教材代码单元</h3><pre><code>import json
+path = &quot;F:\A课程\经济大数据分析python\郭峰教材\第4章\&quot;
+# 打开并读取JSON文件
+with open(path + &#x27;data.json&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+    data = json.load(file)
+
+# 打印读取的数据
+print(data)</code></pre><h3>教材说明</h3><pre><code>【例4-34】写入 JSON 文件。</code></pre><h3>教材代码单元</h3><pre><code>data = {
+    &quot;name&quot;: &quot;Xiaowang&quot;,
+    &quot;age&quot;: 28,
+    &quot;city&quot;: &quot;Beijing&quot;,
+    &quot;hobbies&quot;: [&quot;painting&quot;, &quot;cycling&quot;, &quot;hiking&quot;]
+}
+
+# 将Python对象写入JSON文件
+with open(path+&#x27;output.json&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+    json.dump(data, file, ensure_ascii=False, indent=4)</code></pre><h3>教材说明</h3><pre><code>【例4-35】Python对象和JSON对象的互相转换。</code></pre><h3>教材代码单元</h3><pre><code>json_string = &#x27;{&quot;name&quot;: &quot;XiaoLi&quot;, &quot;age&quot;: 25, &quot;city&quot;: &quot;Shanghai&quot;}&#x27;
+# 将JSON字符串转换为Python对象
+data = json.loads(json_string)
+print(data)</code></pre><h3>教材代码单元</h3><pre><code># 将Python对象转换为JSON字符串
+data = {
+    &quot;name&quot;: &quot;David&quot;,
+    &quot;age&quot;: 35,
+    &quot;city&quot;: &quot;San Francisco&quot;
+}
+json_string = json.dumps(data, ensure_ascii=False, indent=4)
+print(json_string)</code></pre><h3>教材说明</h3><pre><code>【例4-36】处理嵌套的 JSON 数据。</code></pre><h3>教材代码单元</h3><pre><code>with open(path + &#x27;nested_data.json&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+    data = json.load(file)
+
+# 打印读取的数据
+print(&quot;读取的嵌套JSON数据：&quot;, data)</code></pre><h3>教材代码单元</h3><pre><code># 访问嵌套的JSON数据
+print(&quot;姓名：&quot;, data[&quot;name&quot;])
+print(&quot;城市：&quot;, data[&quot;address&quot;][&quot;city&quot;])
+print(&quot;第一个学位：&quot;, data[&quot;education&quot;][0][&quot;degree&quot;])</code></pre><h3>教材说明</h3><pre><code>【例4-37】使用 ijson 逐行解析 JSON 数据。</code></pre><h3>教材代码单元</h3><pre><code># 由于数据大小限制，仅提供代码而不提供样例数据
+import ijson
+
+# 打开并读取大规模JSON文件
+with open(path + &#x27;large_data.json&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+    parser = ijson.parse(file)
+    for prefix, event, value in parser:
+        if prefix == &#x27;item.name&#x27;:
+            print(&quot;项目名称：&quot;, value)</code></pre><h3>教材说明</h3><pre><code>【例4-38】JSON 数据的格式化与美化。</code></pre><h3>教材代码单元</h3><pre><code>data = {
+    &quot;name&quot;: &quot;Xiaowang&quot;,
+    &quot;age&quot;: 40,
+    &quot;city&quot;: &quot;Beijing&quot;,
+    &quot;hobbies&quot;: [&quot;fishing&quot;, &quot;photography&quot;]
+}
+
+# 将Python对象转换为美化的JSON字符串
+json_string = json.dumps(data, ensure_ascii=False, indent=4)
+
+# 美化的JSON字符串
+print(json_string)</code></pre><h3>教材说明</h3><pre><code>【例4-39】JSON Schema 验证。</code></pre><h3>教材代码单元</h3><pre><code>from jsonschema import validate, ValidationError
+
+# 定义JSON数据
+data = {
+    &quot;name&quot;: &quot;XiaoLi&quot;,
+    &quot;age&quot;: 27,
+    &quot;city&quot;: &quot;Shenzhen&quot;
+}</code></pre><h3>教材代码单元</h3><pre><code># 定义JSON Schema
+schema = {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;name&quot;: {&quot;type&quot;: &quot;string&quot;},
+        &quot;age&quot;: {&quot;type&quot;: &quot;integer&quot;},
+        &quot;city&quot;: {&quot;type&quot;: &quot;string&quot;}
+    },
+    &quot;required&quot;: [&quot;name&quot;, &quot;age&quot;, &quot;city&quot;]
+}
+
+# 验证JSON数据
+try:
+    validate(instance=data, schema=schema)
+    print(&quot;JSON数据验证通过&quot;)
+except ValidationError as e:
+    print(&quot;JSON数据验证失败：&quot;, e)</code></pre></section></main><footer>基于教材配套数据改编的课程材料；正式对外发布前核实使用权限。</footer></body></html>
